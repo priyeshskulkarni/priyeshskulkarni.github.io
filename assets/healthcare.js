@@ -356,4 +356,48 @@
     copyDpdpBtn.addEventListener('click', () => copyTextWithFeedback(CLAUSES[clauseLang].dpdpBody, copyDpdpBtn));
   }
   renderClausePreview('en');
+
+  /* ── 6. Direct AJAX Website Email Form (Zero mailto popup!) ────────────── */
+  const hcForm = document.getElementById('hcDirectForm');
+  if (hcForm) {
+    hcForm.addEventListener('submit', async e => {
+      e.preventDefault();
+      const fd = new FormData(hcForm);
+      if (fd.get('_honey')) return;
+      const name = String(fd.get('name') || '').trim();
+      const contact = String(fd.get('contact') || '').trim();
+      const message = String(fd.get('message') || '').trim();
+      const btn = document.getElementById('hcDirectSubmit');
+      const status = document.getElementById('hcDirectStatus');
+
+      if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+      if (status) {
+        status.hidden = false;
+        status.style.borderColor = 'var(--line-hi)';
+        status.style.color = 'var(--muted)';
+        status.textContent = 'Delivering directly to te.priyesh@gmail.com…';
+      }
+
+      const ok = window.PKDirectMail
+        ? await window.PKDirectMail.send({ name, contact, category: 'Maharashtra Hospital Compliance Enquiry', message })
+        : false;
+
+      if (ok) {
+        if (status) {
+          status.style.borderColor = '#10b981';
+          status.style.color = '#34d399';
+          status.textContent = `Sent directly to te.priyesh@gmail.com! Preview for ${name} will be prepared within 24 hours.`;
+        }
+        if (btn) btn.textContent = 'Sent';
+        hcForm.reset();
+      } else {
+        if (status) {
+          status.style.borderColor = '#f59e0b';
+          status.style.color = '#f59e0b';
+          status.textContent = 'Direct email relay could not be reached right now. Tap WhatsApp +91 7030079638 for immediate delivery.';
+        }
+        if (btn) { btn.disabled = false; btn.textContent = 'Send Directly to Email →'; }
+      }
+    });
+  }
 })();

@@ -477,18 +477,39 @@
         </div>
       </section>
 
-      <!-- Bottom Direct CTA -->
-      <section class="block">
-        <div class="compliance-bar">
-          <div>
+      <!-- Bottom Direct CTA + Direct Email Enquiry Form (Zero mailto popup!) -->
+      <section class="block" id="direct-enquiry">
+        <div class="two" style="align-items:start">
+          <div class="card">
             <div class="eyebrow">Pune &amp; All-Maharashtra Delivery</div>
-            <h2 style="font-size:22px;margin:8px 0 6px">Send your clinic name and reception rate photo for a free preview.</h2>
-            <p class="muted small" style="margin:0">Working Marathi, Hindi &amp; English preview link delivered within 24 hours — zero obligation.</p>
+            <h2 style="font-size:22px;margin:8px 0 8px">Request a free Marathi, Hindi &amp; English preview for your facility.</h2>
+            <p class="muted small" style="margin:0 0 14px">Submit your clinic or hospital details on the right to send directly to <strong>te.priyesh@gmail.com</strong> — no email app popup required. Working preview link delivered within 24 hours.</p>
+            <div class="actions">
+              <a class="button primary" href="https://wa.me/917030079638?text=Hi%20Priyesh%2C%20sending%20our%20clinic%2Fhospital%20details%20for%20a%20free%20trilingual%20website%20preview." target="_blank" rel="noopener noreferrer">WhatsApp +91 7030079638</a>
+              <a class="button" href="hospital-demo.html">Inspect Live Demo ↗</a>
+            </div>
           </div>
-          <div class="actions">
-            <a class="button primary" href="https://wa.me/917030079638?text=Hi%20Priyesh%2C%20sending%20our%20clinic%2Fhospital%20details%20for%20a%20free%20trilingual%20website%20preview." target="_blank" rel="noopener noreferrer">WhatsApp +91 7030079638</a>
-            <a class="button" href="mailto:te.priyesh@gmail.com">te.priyesh@gmail.com</a>
-          </div>
+
+          <form id="hcDirectForm" class="card" style="display:grid;gap:10px">
+            <div class="eyebrow">Direct Website Email Form</div>
+            <div class="formgrid">
+              <label>Hospital / Clinic Name
+                <input name="name" required maxlength="90" placeholder="Sahyadri Clinic, Pune" />
+              </label>
+              <label>Email or Phone Number
+                <input name="contact" required maxlength="100" placeholder="doctor@clinic.com / +91 98..." />
+              </label>
+            </div>
+            <label>Facility Tier &amp; Requirement
+              <textarea name="message" required rows="2" maxlength="800" placeholder="e.g. 20-bed hospital in Kothrud needing Bill 2026 trilingual rate card + Doctor QR codes"></textarea>
+            </label>
+            <input type="text" name="_honey" style="display:none" tabindex="-1" autocomplete="off" />
+            <div class="actions">
+              <button type="submit" id="hcDirectSubmit" class="primary">Send Directly to Email →</button>
+              <span class="muted mini">Direct inbox: te.priyesh@gmail.com</span>
+            </div>
+            <div id="hcDirectStatus" class="notice" hidden style="white-space:normal;margin:0"></div>
+          </form>
         </div>
       </section>
     </div>
@@ -506,5 +527,6 @@
   </footer>
 
   <script src="assets/healthcare.js" defer></script>
+  <script src="assets/assistant.js" defer></script>
 </body>
 </html>

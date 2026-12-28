@@ -790,23 +790,74 @@
     const f = new FormData(form);
     return {
       name: String(f.get('name') || '').trim(),
+      contact: String(f.get('contact') || '').trim(),
       area: String(f.get('area') || '').trim(),
       brief: String(f.get('brief') || '').trim(),
+      honey: String(f.get('_honey') || '').trim(),
     };
   }
 
   document.getElementById('sendWhatsappBtn')?.addEventListener('click', () => {
     if (!form.reportValidity()) return;
-    const { name, area, brief } = readBrief();
-    const text = `Hi Priyesh,\n\nName/Org: ${name}\nCategory: ${area}\nDetails: ${brief}`;
+    const { name, contact, area, brief } = readBrief();
+    const text = `Hi Priyesh,\n\nName/Org: ${name}\nContact: ${contact}\nCategory: ${area}\nDetails: ${brief}`;
     window.open(`https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(text)}`, '_blank', 'noopener,noreferrer');
     dialog.close();
   });
 
-  form?.addEventListener('submit', e => {
+  form?.addEventListener('submit', async e => {
     e.preventDefault();
-    const { name, area, brief } = readBrief();
-    window.location.href = `mailto:${EMAIL}?subject=${encodeURIComponent(`Project Enquiry — ${area} (${name})`)}&body=${encodeURIComponent(`Hello Priyesh,\n\nCategory: ${area}\n\n${brief}\n\nRegards,\n${name}`)}`;
-    dialog.close();
+    const { name, contact, area, brief, honey } = readBrief();
+    if (honey) return;
+    const btn = document.getElementById('sendEmailDirectBtn');
+    const status = document.getElementById('contactStatus');
+    if (btn) { btn.disabled = true; btn.textContent = 'Sending…'; }
+    if (status) {
+      status.hidden = false;
+      status.style.borderColor = 'var(--line-hi)';
+      status.style.color = 'var(--muted)';
+      status.textContent = `Sending directly to ${EMAIL}…`;
+    }
+
+    let ok = false;
+    try {
+      if (window.PKDirectMail && typeof window.PKDirectMail.send === 'function') {
+        ok = await window.PKDirectMail.send({ name, contact, category: area, message: brief });
+      } else {
+        const res = await fetch(`https://formsubmit.co/ajax/${EMAIL}`, {
+          method: 'POST',
+          headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+          body: JSON.stringify({
+            _subject: `[Website Lead] ${area} — ${name}`,
+            _template: 'table',
+            _captcha: 'false',
+            Name: name,
+            Contact: contact,
+            Category: area,
+            Message: brief,
+          }),
+        });
+        ok = res.ok;
+      }
+    } catch (_) {
+      ok = false;
+    }
+
+    if (ok) {
+      if (status) {
+        status.style.borderColor = '#10b981';
+        status.style.color = '#34d399';
+        status.textContent = `Message delivered directly to ${EMAIL}. Thank you, ${name} — I will reply shortly.`;
+      }
+      if (btn) { btn.textContent = 'Sent'; }
+      form.reset();
+    } else {
+      if (status) {
+        status.style.borderColor = '#f59e0b';
+        status.style.color = '#f59e0b';
+        status.textContent = 'Could not reach the direct mail relay from this network. Click "Send via WhatsApp" for instant delivery.';
+      }
+      if (btn) { btn.disabled = false; btn.textContent = 'Send Directly to Email →'; }
+    }
   });
 })();
