@@ -899,7 +899,7 @@
     }
 
     // 5. Pricing / Packages (INR & USD — 100% Trilingual)
-    if (/\b(price|pricing|cost|fee|rates|package|budget|how much|inr|usd|dollar|rupee|kharcha|kimmat)\b/i.test(raw) || /(दर|किंमत|कीमत|पैकेज|पॅकेजेस|खर्च)/i.test(raw)) {
+    if (/\b(prices?|pricing|costs?|fees?|rates?|packages?|budget|how much|inr|usd|dollars?|rupees?|kharcha|kimmat)\b/i.test(raw) || /(दर|किंमत|कीमत|पैकेज|पॅकेजेस|खर्च)/i.test(raw)) {
       const txt = lang === 'mr'
         ? 'स्पष्ट निश्चित दर (५०% सुरुवातीला, ५०% लाइव्ह वेबसाइट तपासल्यानंतर):\n• क्लिनिक कंप्लायन्स वेबसाइट: ₹12,999 (२४ ते ४८ तास)\n• पॅथॉलॉजी लॅब वेबसाइट: ₹14,999\n• हॉस्पिटल (३० बेडपर्यंत) / कस्टम वेब अॅप: ₹29,999\n• एंटरप्राइझ + २४×७ AI फोन रिसेप्शनिस्ट: ₹65,000+\n• आंतरराष्ट्रीय क्लायंट्स (USD): $750 बग फिक्स | $1,500–$2,500 AI/वेब स्प्रिंट | $4,000 संपूर्ण MVP.'
         : lang === 'hi'
