@@ -3,6 +3,7 @@
 (() => {
   const WHATSAPP_NUM = '917030079638';
   const EMAIL = 'te.priyesh@gmail.com';
+  const ASSET_PREFIX = 'assets';
 
   // 1. Custom Glowing Lavender Orb Cursor
   const cursor = document.getElementById('cursorMain');
@@ -13,7 +14,7 @@
       cursor.classList.add('visible');
     }, { passive: true });
     document.addEventListener('pointerover', e => {
-      if (e.target.closest('a, button, .what-content, .tech-tile')) cursor.classList.add('expanded');
+      if (e.target.closest('a, button, .what-content, .tech-tile, .stream-tab')) cursor.classList.add('expanded');
       else cursor.classList.remove('expanded');
     });
     const tickCursor = () => {
@@ -39,26 +40,133 @@
     });
   });
 
-  // 3. Kinetic Dual-Layer Hero Role Rotator
-  const ROLES = [
-    ['FULL-STACK & WEB BUILDER', 'AI & SOFTWARE<br />ENGINEER'],
-    ['ENERGY & HEALTHCARE TECH', 'FULL-STACK &amp; WEB<br />DEVELOPER'],
-    ['AI & SOFTWARE ENGINEER', 'HEALTHCARE &amp; ENERGY<br />SYSTEMS BUILDER'],
+  // 3. Animated 5-Stream Real Visual Showcase (Petroleum · AI · Software · Web Dev · Healthcare)
+  const STREAMS = [
+    {
+      num: '01',
+      tab: 'Petroleum',
+      role: 'PETROLEUM & SCIENTIFIC ML',
+      title: 'Petroleum Technology & Energy Analytics',
+      desc: 'Physics-informed drilling, reservoir analytics, well-log ML & geothermal optimization · 8 public repositories.',
+      img: `${ASSET_PREFIX}/streams/petroleum.webp`,
+      href: 'https://github.com/priyeshskulkarni?tab=repositories',
+      external: true,
+    },
+    {
+      num: '02',
+      tab: 'AI & Agents',
+      role: 'AI AGENTS & VOICE SYSTEMS',
+      title: 'Multi-Agent AI Offices & Voice Receptionists',
+      desc: 'Autonomous 9-agent desktop software (Revenue_OS) & Twilio ConversationRelay streaming phone agents (96/96 tests).',
+      img: `${ASSET_PREFIX}/streams/ai.webp`,
+      href: '#work',
+      external: false,
+    },
+    {
+      num: '03',
+      tab: 'Software',
+      role: 'SOFTWARE & SECURITY ENGINEER',
+      title: 'Production Backends & Static Code Audits',
+      desc: 'shipcheck zero-dependency Python security auditor (27/27 tests, green CI), FastAPI services & 48h bug rescues.',
+      img: `${ASSET_PREFIX}/streams/software.webp`,
+      href: 'https://github.com/priyeshskulkarni/shipcheck',
+      external: true,
+    },
+    {
+      num: '04',
+      tab: 'Web & Apps',
+      role: 'FULL-STACK WEB & MOBILE',
+      title: 'SaaS Dashboards, Cloud & Android Apps',
+      desc: 'TypeScript, Next.js, Python, Kotlin Android, PostgreSQL, Docker & AWS infrastructure deployed cleanly.',
+      img: `${ASSET_PREFIX}/streams/webdev.webp`,
+      href: '#packages',
+      external: false,
+    },
+    {
+      num: '05',
+      tab: 'Healthcare',
+      role: 'MAHARASHTRA HEALTHCARE WEB',
+      title: 'Bill 2026 Trilingual Hospital Portals',
+      desc: 'Marathi, Hindi & English web-text rate cards, Doctor NMC/MMC QR verification, DPDP consent & synced reception print.',
+      img: `${ASSET_PREFIX}/streams/healthcare.webp`,
+      href: 'hospital-demo.html',
+      external: false,
+    },
   ];
-  let roleIdx = 0;
+
+  const stageEl = document.getElementById('streamStage');
+  const tabsEl = document.getElementById('streamTabs');
+  const progFill = document.getElementById('streamProgressFill');
   const rotBox = document.getElementById('roleRotator');
-  const roleGhost = document.getElementById('roleGhost');
   const roleMain = document.getElementById('roleMain');
-  if (rotBox && roleGhost && roleMain) {
-    setInterval(() => {
-      rotBox.classList.add('swapping');
-      setTimeout(() => {
-        roleIdx = (roleIdx + 1) % ROLES.length;
-        roleGhost.textContent = ROLES[roleIdx][0];
-        roleMain.innerHTML = ROLES[roleIdx][1];
-        rotBox.classList.remove('swapping');
-      }, 360);
-    }, 3600);
+
+  let activeStream = 0;
+  let slideStart = performance.now();
+  const SLIDE_MS = 4800;
+
+  if (stageEl && tabsEl) {
+    STREAMS.forEach((s, idx) => {
+      const slide = document.createElement('div');
+      slide.className = `stream-slide${idx === 0 ? ' active' : ''}`;
+      const extAttr = s.external ? 'target="_blank" rel="noopener noreferrer"' : '';
+      slide.innerHTML = `
+        <img src="${s.img}" alt="${s.title}" />
+        <div class="stream-scrim"></div>
+        <div class="stream-caption">
+          <div>
+            <span class="s-tag">${s.num} · ${s.role}</span>
+            <h3>${s.title}</h3>
+            <p>${s.desc}</p>
+          </div>
+          <a class="stream-open-btn" href="${s.href}" ${extAttr} aria-label="Explore ${s.title}">↗</a>
+        </div>
+      `;
+      stageEl.insertBefore(slide, stageEl.querySelector('.stream-progress'));
+
+      const tab = document.createElement('button');
+      tab.type = 'button';
+      tab.className = `stream-tab${idx === 0 ? ' active' : ''}`;
+      tab.setAttribute('role', 'tab');
+      tab.setAttribute('aria-selected', String(idx === 0));
+      tab.innerHTML = `<span>${s.num}</span><strong>${s.tab}</strong>`;
+      tab.addEventListener('click', () => setStream(idx));
+      tabsEl.appendChild(tab);
+    });
+
+    const slides = Array.from(stageEl.querySelectorAll('.stream-slide'));
+    const tabs = Array.from(tabsEl.querySelectorAll('.stream-tab'));
+
+    function setStream(idx) {
+      activeStream = idx % STREAMS.length;
+      slideStart = performance.now();
+      slides.forEach((el, i) => el.classList.toggle('active', i === activeStream));
+      tabs.forEach((el, i) => {
+        el.classList.toggle('active', i === activeStream);
+        el.setAttribute('aria-selected', String(i === activeStream));
+      });
+      if (rotBox && roleMain) {
+        rotBox.classList.add('swapping');
+        setTimeout(() => {
+          roleMain.textContent = STREAMS[activeStream].role;
+          rotBox.classList.remove('swapping');
+        }, 180);
+      }
+    }
+
+    let pausedHover = false;
+    stageEl.addEventListener('mouseenter', () => { pausedHover = true; });
+    stageEl.addEventListener('mouseleave', () => { pausedHover = false; slideStart = performance.now(); });
+
+    function tickStreams(now) {
+      if (!pausedHover) {
+        const elapsed = now - slideStart;
+        const pct = Math.min(100, (elapsed / SLIDE_MS) * 100);
+        if (progFill) progFill.style.width = `${pct}%`;
+        if (elapsed >= SLIDE_MS) setStream(activeStream + 1);
+      }
+      requestAnimationFrame(tickStreams);
+    }
+    requestAnimationFrame(tickStreams);
   }
 
   // 4. WHAT I DO Accordion Cards
@@ -85,118 +193,59 @@
     updateBeam();
   }
 
-  // 6. MY WORK — Alternating Horizontal Showcase with Bespoke Dark-Violet Vector Plates
+  // 6. MY WORK — Alternating Horizontal Showcase Using Real High-Res Stream Photography & Screenshots
   const PROJECTS = [
     {
       num: '01',
       title: 'Maharashtra Hospital Compliance Suite',
       cat: 'Healthcare Web · Bill 2026 · DPDP',
-      tools: 'HTML5 · Marathi / Hindi / English · Offline ISO QR SVG · Print-Synced Reception Standee',
+      tools: 'Marathi / Hindi / English Rate Cards · ISO QR Doctor Verification · Synced Reception Print',
+      chips: ['Bill 2026', 'ISO QR', 'Trilingual'],
+      img: `${ASSET_PREFIX}/streams/healthcare.webp`,
       href: 'hospital-demo.html',
       external: false,
-      svg: `
-        <svg class="work-preview-svg" viewBox="0 0 460 235" xmlns="http://www.w3.org/2000/svg">
-          <defs><linearGradient id="g1" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#1d1130"/><stop offset="100%" stop-color="#0b080c"/></linearGradient></defs>
-          <rect width="460" height="235" fill="url(#g1)"/>
-          <rect x="24" y="24" width="412" height="187" rx="10" fill="#120c19" stroke="#363636"/>
-          <rect x="42" y="42" width="110" height="14" rx="4" fill="#c2a4ff" opacity="0.9"/>
-          <rect x="312" y="40" width="106" height="20" rx="10" fill="#231932" stroke="#c2a4ff" stroke-opacity="0.5"/>
-          <text x="365" y="54" fill="#eae5ec" font-size="9.5" text-anchor="middle" font-family="Geist,sans-serif">EN · मराठी · हिंदी</text>
-          <line x1="42" y1="74" x2="418" y2="74" stroke="#2c2436"/>
-          <text x="42" y="96" fill="#eae5ec" font-size="11" font-family="Geist,sans-serif">OPD-01  General Consultation</text>
-          <text x="320" y="96" fill="#c2a4ff" font-size="11" font-family="monospace">₹500</text>
-          <text x="42" y="122" fill="#adacac" font-size="11" font-family="Geist,sans-serif">LAB-01  Complete Blood Count (CBC)</text>
-          <text x="320" y="122" fill="#c2a4ff" font-size="11" font-family="monospace">₹350</text>
-          <text x="42" y="148" fill="#adacac" font-size="11" font-family="Geist,sans-serif">WRD-03  ICU Bed + Multipara Monitor</text>
-          <text x="320" y="148" fill="#c2a4ff" font-size="11" font-family="monospace">₹6,500</text>
-          <rect x="358" y="156" width="46" height="46" rx="4" fill="#fff"/>
-          <rect x="364" y="162" width="12" height="12" fill="#0b080c"/><rect x="386" y="162" width="12" height="12" fill="#0b080c"/><rect x="364" y="184" width="12" height="12" fill="#0b080c"/><rect x="380" y="178" width="8" height="8" fill="#0b080c"/>
-          <text x="42" y="186" fill="#7f40ff" font-size="10" font-family="monospace">CLAUSE 11 · DOCTOR QR VERIFIED · DPDP CONSENT</text>
-        </svg>`,
     },
     {
       num: '02',
-      title: 'shipcheck — Static Code Auditor',
-      cat: 'Open Source · Security & AI Readiness',
-      tools: 'Python 3.12 Stdlib · AST Scanning · Secret Detection · 27/27 Tests · Green CI',
+      title: 'shipcheck — Static Security Auditor',
+      cat: 'Open Source · Software & AI Readiness',
+      tools: 'Python 3.12 Stdlib · AST Scanning · Secret Detection · 27/27 Tests · Green GitHub CI',
+      chips: ['Python', '27 Tests', '100/100'],
+      img: `${ASSET_PREFIX}/streams/software.webp`,
       href: 'https://github.com/priyeshskulkarni/shipcheck',
       external: true,
-      svg: `
-        <svg class="work-preview-svg" viewBox="0 0 460 235" xmlns="http://www.w3.org/2000/svg">
-          <rect width="460" height="235" fill="#100b16"/>
-          <rect x="24" y="24" width="412" height="187" rx="10" fill="#0b080c" stroke="#363636"/>
-          <circle cx="44" cy="42" r="4" fill="#c2a4ff"/><circle cx="58" cy="42" r="4" fill="#7f40ff"/><circle cx="72" cy="42" r="4" fill="#363636"/>
-          <text x="42" y="76" fill="#c2a4ff" font-size="11" font-family="monospace">$ python shipcheck.py --repo target</text>
-          <text x="42" y="102" fill="#eae5ec" font-size="11" font-family="monospace">SHIP-READINESS SCORE: 100/100 [Ship-ready]</text>
-          <rect x="42" y="114" width="370" height="8" rx="4" fill="#1e1726"/>
-          <rect x="42" y="114" width="370" height="8" rx="4" fill="#c2a4ff"/>
-          <text x="42" y="148" fill="#adacac" font-size="10.5" font-family="monospace">Critical: 0   High: 0   Medium: 0   Secrets: CLEAN</text>
-          <text x="42" y="172" fill="#adacac" font-size="10.5" font-family="monospace">Checks: Prompt Injection · LLM Timeouts · Shell=True</text>
-          <text x="42" y="196" fill="#7f40ff" font-size="10" font-family="monospace">27/27 UNIT TESTS PASSING · ZERO DEPENDENCIES</text>
-        </svg>`,
     },
     {
       num: '03',
-      title: 'AI Inbound Voice Receptionist',
-      cat: 'Voice AI · Real-Time Telephony',
-      tools: 'Twilio ConversationRelay · FastAPI · Streaming LLMs · Barge-In · SQLite · 96/96 Tests',
-      href: '#contact',
-      external: false,
-      prefill: 'AI Agent / Voice AI Phone Receptionist',
-      svg: `
-        <svg class="work-preview-svg" viewBox="0 0 460 235" xmlns="http://www.w3.org/2000/svg">
-          <rect width="460" height="235" fill="#130c1c"/>
-          <rect x="24" y="24" width="412" height="187" rx="10" fill="#0b080c" stroke="#363636"/>
-          <text x="42" y="52" fill="#c2a4ff" font-size="11" font-family="monospace">WS /ws/relay · LIVE STREAMING CALL</text>
-          <g fill="#c2a4ff" opacity="0.88">
-            <rect x="60" y="96" width="8" height="36" rx="4"/><rect x="80" y="76" width="8" height="76" rx="4"/>
-            <rect x="100" y="64" width="8" height="100" rx="4"/><rect x="120" y="84" width="8" height="60" rx="4"/>
-            <rect x="140" y="72" width="8" height="84" rx="4"/><rect x="160" y="92" width="8" height="44" rx="4"/>
-          </g>
-          <rect x="210" y="74" width="204" height="34" rx="6" fill="#1b1424" stroke="#7f40ff"/>
-          <text x="222" y="95" fill="#eae5ec" font-size="10.5" font-family="monospace">check_availability() → OK</text>
-          <rect x="210" y="118" width="204" height="34" rx="6" fill="#1b1424" stroke="#c2a4ff"/>
-          <text x="222" y="139" fill="#c2a4ff" font-size="10.5" font-family="monospace">book_appointment() → SAVED</text>
-          <text x="42" y="194" fill="#adacac" font-size="10" font-family="monospace">96 TESTS OK · 100/100 AUDIT · BARGE-IN ENABLED</text>
-        </svg>`,
+      title: 'Petroleum & Scientific ML Suite',
+      cat: 'Applied AI · Energy Engineering',
+      tools: 'Physics-Informed Drilling · Reservoir Analytics · Well-Log ML · Equipment Failure Prediction',
+      chips: ['8 Public Repos', 'SciML', 'Petroleum'],
+      img: `${ASSET_PREFIX}/streams/petroleum.webp`,
+      href: 'https://github.com/priyeshskulkarni?tab=repositories',
+      external: true,
     },
     {
       num: '04',
-      title: 'Petroleum & Scientific ML Suite',
-      cat: 'Applied AI · Energy Engineering',
-      tools: 'Python · Physics-Informed ML · Drilling · Reservoir · Well-Log · 8 Public Repos',
-      href: 'https://github.com/priyeshskulkarni?tab=repositories',
-      external: true,
-      svg: `
-        <svg class="work-preview-svg" viewBox="0 0 460 235" xmlns="http://www.w3.org/2000/svg">
-          <rect width="460" height="235" fill="#0f0a17"/>
-          <rect x="24" y="24" width="412" height="187" rx="10" fill="#0b080c" stroke="#363636"/>
-          <path d="M44 176 L416 176 M44 134 L416 134 M44 92 L416 92" stroke="#231c2e" stroke-width="1"/>
-          <path d="M44 172 Q120 162 178 128 T305 84 T416 56" fill="none" stroke="#c2a4ff" stroke-width="3"/>
-          <path d="M44 178 Q128 156 190 140 T320 106 T416 82" fill="none" stroke="#7f40ff" stroke-width="2" stroke-dasharray="5 5"/>
-          <text x="44" y="52" fill="#eae5ec" font-size="11" font-family="monospace">SCIENTIFIC ML · ENERGY FRONTIER</text>
-          <text x="44" y="198" fill="#adacac" font-size="10" font-family="monospace">DRILLING · RESERVOIR · WELL-LOG · GEOTHERMAL</text>
-        </svg>`,
+      title: 'Revenue_OS — Multi-Agent AI Office',
+      cat: 'Autonomous Software · Desktop .EXE',
+      tools: '9 Real-Time AI Agents · PyWebView Browser · SQLite WAL · Standalone Windows Executable',
+      chips: ['9 Agents', 'Desktop .EXE', 'Auto-Pilot'],
+      img: `${ASSET_PREFIX}/streams/ai.webp`,
+      href: '#contact',
+      external: false,
+      prefill: 'AI Agent / Voice AI Phone Receptionist',
     },
     {
       num: '05',
-      title: 'Revenue_OS — Multi-Agent AI Office',
-      cat: 'Autonomous Software · 3D WebGL Desktop App',
-      tools: 'Python · Three.js 3D Studio · PyWebView · SQLite WAL · Standalone Windows .EXE',
+      title: 'AI Voice Receptionist & Web Dashboards',
+      cat: 'Full-Stack Web · Twilio Voice AI',
+      tools: 'Twilio ConversationRelay · FastAPI · Streaming LLMs · Barge-In · Live WebSockets · 96 Tests',
+      chips: ['Voice AI', 'FastAPI', '96 Tests'],
+      img: `${ASSET_PREFIX}/streams/webdev.webp`,
       href: '#contact',
       external: false,
       prefill: 'Full-Stack Web App / SaaS / Mobile',
-      svg: `
-        <svg class="work-preview-svg" viewBox="0 0 460 235" xmlns="http://www.w3.org/2000/svg">
-          <rect width="460" height="235" fill="#120c1a"/>
-          <rect x="24" y="24" width="412" height="187" rx="10" fill="#0b080c" stroke="#363636"/>
-          <circle cx="230" cy="116" r="56" fill="none" stroke="#7f40ff" stroke-width="1.5" stroke-dasharray="4 4"/>
-          <circle cx="230" cy="116" r="24" fill="#211632" stroke="#c2a4ff" stroke-width="2"/>
-          <circle cx="136" cy="86" r="11" fill="#181124" stroke="#c2a4ff"/><circle cx="324" cy="86" r="11" fill="#181124" stroke="#c2a4ff"/>
-          <circle cx="136" cy="148" r="11" fill="#181124" stroke="#7f40ff"/><circle cx="324" cy="148" r="11" fill="#181124" stroke="#7f40ff"/>
-          <text x="42" y="50" fill="#c2a4ff" font-size="10.5" font-family="monospace">9 AUTONOMOUS AGENTS · REAL-TIME 3D OFFICE</text>
-          <text x="42" y="196" fill="#adacac" font-size="10" font-family="monospace">LOOPBACK SECURED · IN-APP BROWSER · AUTO-PILOT</text>
-        </svg>`,
     },
   ];
 
@@ -215,10 +264,11 @@
               <p>${p.cat}</p>
             </div>
           </div>
-          <div class="work-tools"><strong>Tools &amp; Architecture</strong>${p.tools}</div>
+          <div class="work-tools"><strong>Architecture &amp; Proof</strong>${p.tools}</div>
         </div>
         <a class="work-image" href="${p.href}" ${targetAttr} ${p.prefill ? `data-prefill="${p.prefill}"` : ''} aria-label="Open ${p.title}">
-          ${p.svg}
+          <img class="work-photo" src="${p.img}" alt="${p.title}" loading="lazy" />
+          <div class="work-img-chips">${p.chips.map(c => `<span class="work-img-chip">${c}</span>`).join('')}</div>
           <span class="work-link-badge" aria-hidden="true">↗</span>
         </a>
       `;
@@ -229,9 +279,9 @@
     ctaBox.className = 'work-cta-box';
     ctaBox.innerHTML = `
       <span class="eyebrow">Maharashtra &amp; Worldwide</span>
-      <h3>Want to see the Hospital Compliance Spec?</h3>
-      <p class="muted small" style="margin:0">Interactive Bill 2026 penalty tier checker, Marathi/Hindi/English checklists, and instant personalized demo generator.</p>
-      <a class="cta-btn cta-btn-hire" href="healthcare.html">Explore Hospital Compliance →</a>
+      <h3>Hospital or Clinic in Maharashtra?</h3>
+      <p class="muted small" style="margin:0">Check your exact Bill 2026 tier &amp; penalty caps, and open a custom Marathi/Hindi/English preview with your clinic name.</p>
+      <a class="cta-btn cta-btn-hire" href="healthcare.html">Hospital Compliance Guide →</a>
     `;
     workFlex.appendChild(ctaBox);
   }
@@ -240,25 +290,26 @@
   document.getElementById('workPrev')?.addEventListener('click', () => track?.scrollBy({ left: -520, behavior: 'smooth' }));
   document.getElementById('workNext')?.addEventListener('click', () => track?.scrollBy({ left: 520, behavior: 'smooth' }));
 
-  // 7. TECH STACK — Symmetrical Inverted Pyramid (10 - 8 - 6 - 4 - 2 = 30 tiles)
+  // 7. TECH STACK — Inverted Pyramid of 30 REAL Official Brand SVG Logos (10 - 8 - 6 - 4 - 2)
+  const DARK_ICONS = new Set(['nextjs', 'threejs', 'github', 'pandas']);
   const PYRAMID_ROWS = [
     [
-      ['Py', 'Python'], ['FA', 'FastAPI'], ['TS', 'TypeScript'], ['JS', 'JavaScript'], ['Nx', 'Next.js'],
-      ['Re', 'React'], ['Nd', 'Node.js'], ['Kt', 'Kotlin'], ['C++', 'C++'], ['SQL', 'SQL'],
+      ['python', 'Python'], ['fastapi', 'FastAPI'], ['typescript', 'TypeScript'], ['javascript', 'JavaScript'], ['react', 'React'],
+      ['nextjs', 'Next.js'], ['nodejs', 'Node.js'], ['kotlin', 'Kotlin'], ['cplusplus', 'C++'], ['android', 'Android'],
     ],
     [
-      ['AI', 'LLMs'], ['Tw', 'Twilio AI'], ['3D', 'Three.js'], ['PT', 'PyTorch'],
-      ['RG', 'RAG'], ['WS', 'WebSockets'], ['H5', 'HTML5'], ['C3', 'CSS3'],
+      ['pytorch', 'PyTorch'], ['tensorflow', 'TensorFlow'], ['numpy', 'NumPy'], ['pandas', 'Pandas'],
+      ['threejs', 'Three.js'], ['html5', 'HTML5'], ['css3', 'CSS3'], ['tailwindcss', 'Tailwind'],
     ],
     [
-      ['AWS', 'AWS Cloud'], ['Dk', 'Docker'], ['K8s', 'Kubernetes'],
-      ['TF', 'Terraform'], ['CI', 'GH Actions'], ['Lx', 'Linux'],
+      ['aws', 'AWS'], ['docker', 'Docker'], ['kubernetes', 'Kubernetes'],
+      ['terraform', 'Terraform'], ['githubactions', 'GH Actions'], ['linux', 'Linux'],
     ],
     [
-      ['PG', 'PostgreSQL'], ['Sq', 'SQLite'], ['Sc', 'AppSec'], ['ML', 'SciML'],
+      ['postgresql', 'PostgreSQL'], ['sqlite', 'SQLite'], ['redis', 'Redis'], ['git', 'Git'],
     ],
     [
-      ['QR', 'ISO QR'], ['SEO', 'DPDP / SEO'],
+      ['github', 'GitHub'], ['vscode', 'VS Code'],
     ],
   ];
 
@@ -267,10 +318,11 @@
     PYRAMID_ROWS.forEach(row => {
       const rDiv = document.createElement('div');
       rDiv.className = 'pyramid-row';
-      row.forEach(([abbr, label]) => {
+      row.forEach(([slug, label]) => {
         const tile = document.createElement('div');
         tile.className = 'tech-tile';
-        tile.innerHTML = `<div class="tech-abbr">${abbr}</div><span>${label}</span>`;
+        const inv = DARK_ICONS.has(slug) ? ' class="icon-invert"' : '';
+        tile.innerHTML = `<img src="${ASSET_PREFIX}/icons/${slug}.svg" alt="${label}"${inv} loading="lazy" /><span>${label}</span>`;
         rDiv.appendChild(tile);
       });
       pyrEl.appendChild(rDiv);
