@@ -1654,8 +1654,8 @@ html[data-theme="day"] .pk-ai-fab:hover { color: #ffffff; }
   right: 24px;
   bottom: 138px;
   z-index: 96;
-  width: min(410px, calc(100vw - 24px));
-  height: min(560px, calc(100vh - 160px));
+  width: min(444px, calc(100vw - 24px));
+  height: min(565px, calc(100vh - 160px));
   display: flex;
   flex-direction: column;
   border-radius: 14px;
@@ -1666,8 +1666,8 @@ html[data-theme="day"] .pk-ai-fab:hover { color: #ffffff; }
   overflow: hidden;
 }
 .pk-ai-head {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 12px 14px;
+  display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap;
+  padding: 11px 14px;
   border-bottom: 1px solid var(--line);
   background: var(--surface-2);
 }
