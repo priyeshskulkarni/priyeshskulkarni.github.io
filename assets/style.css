@@ -1689,20 +1689,9 @@ html[data-theme="day"] .pk-ai-fab:hover { color: #ffffff; }
 .pk-ai-lang button.active { background: var(--accentColor); color: #060b12; font-weight: 700; }
 html[data-theme="day"] .pk-ai-lang button.active { color: #ffffff; }
 .pk-ai-icon-btn {
-  padding: 5px 8px; font-size: 11.5px; border-radius: 7px;
+  padding: 5px 9px; font-size: 13px; border-radius: 7px;
   display: inline-flex; align-items: center; gap: 5px;
 }
-.pk-ai-icon-btn.active {
-  border-color: var(--accentColor);
-  background: rgba(125, 211, 252, 0.14);
-  color: var(--accentColor);
-}
-.pk-ai-voice-bar {
-  display: flex; align-items: center; justify-content: space-between; gap: 10px;
-  padding: 6px 14px; font-size: 12px; color: var(--accentColor);
-  background: rgba(14, 165, 233, 0.12); border-bottom: 1px solid var(--line);
-}
-.pk-ai-voice-bar .wave-bars { height: 18px; }
 .pk-ai-msgs {
   flex: 1; overflow-y: auto; padding: 14px;
   display: flex; flex-direction: column; gap: 10px;
@@ -1751,13 +1740,6 @@ html[data-theme="day"] .pk-ai-msg.user { color: #ffffff; }
   background: var(--surface-2);
 }
 .pk-ai-inputbar input { flex: 1; padding: 8px 11px; font-size: 13px; }
-.pk-ai-mic {
-  width: 36px; height: 36px; padding: 0; border-radius: 9px; flex-shrink: 0;
-}
-.pk-ai-mic.listening {
-  background: #ef4444; border-color: #ef4444; color: #ffffff;
-  box-shadow: 0 0 0 6px rgba(239, 68, 68, 0.25);
-}
 .pk-ai-send { padding: 8px 14px; font-size: 13px; }
 
 @media (max-width: 640px) {
