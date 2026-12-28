@@ -12,6 +12,8 @@
     const wordsWrap = document.getElementById('loadingWords');
     const wordEl = document.getElementById('loadingWord');
     const metaEl = document.getElementById('loadingLangMeta');
+    const progEl = document.getElementById('loadingProgressBar');
+    const skipBtn = document.getElementById('loadingSkipBtn');
     const heroContainer = document.querySelector('.landing-container');
     if (!container || !screen || !wordEl) {
       document.body.classList.remove('is-loading');
@@ -83,7 +85,7 @@
       clearTimeout(stepTimer);
       clearTimeout(swapTimer);
 
-      const duration = 900;
+      const duration = 1050;
       const start = performance.now();
       const STEPS = 32;
 
@@ -135,34 +137,54 @@
         const num = String(idx + 1).padStart(2, '0');
         metaEl.textContent = `${num} / ${GREETINGS.length} · ${item.lang}`;
       }
+      if (progEl) {
+        progEl.style.width = `${(((idx + 1) / GREETINGS.length) * 100).toFixed(1)}%`;
+      }
       wordEl.classList.remove('is-fading');
 
       const isFirst = idx === 0;
       const isLast = idx === GREETINGS.length - 1;
 
       if (isLast) {
-        stepTimer = setTimeout(runCurvedCurtainExit, 360);
+        // Hold Marathi finale for 1.15s before 1.05s curved curtain lift (~18s total showcase)
+        stepTimer = setTimeout(runCurvedCurtainExit, 1150);
         return;
       }
 
-      const holdMs = isFirst ? 220 : 105;
+      // 18-second unhurried showcase across all 20 greetings (10 international + 10 regional)
+      const holdMs = isFirst ? 1050 : 660;
       stepTimer = setTimeout(() => {
         if (finished || exiting) return;
         wordEl.classList.add('is-fading');
-        swapTimer = setTimeout(() => showWord(idx + 1), 32);
+        swapTimer = setTimeout(() => showWord(idx + 1), 160);
       }, holdMs);
     }
 
-    // Allow instant skip by click or Escape key
+    // Allow instant skip via button, click anywhere, or Escape key
+    skipBtn?.addEventListener('click', e => { e.stopPropagation(); runCurvedCurtainExit(); });
     container.addEventListener('click', runCurvedCurtainExit, { once: true });
     window.addEventListener('keydown', e => {
       if (e.key === 'Escape' && !finished) runCurvedCurtainExit();
     });
 
-    // Hard failsafe so body can never remain locked
-    setTimeout(finishLoader, 5200);
+    // Hard failsafe (24s > ~18s showcase) so body can never remain locked
+    setTimeout(finishLoader, 24000);
     showWord(0);
   })();
+
+  // Subtle interactive 3D tilt on Hero 5-stream stage (desktop pointer)
+  const stageCard = document.querySelector('.stream-stage');
+  if (stageCard && window.matchMedia('(pointer: fine)').matches) {
+    stageCard.addEventListener('pointermove', e => {
+      const r = stageCard.getBoundingClientRect();
+      const rx = ((e.clientY - r.top) / r.height - 0.5) * -5;
+      const ry = ((e.clientX - r.left) / r.width - 0.5) * 6;
+      stageCard.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg)`;
+    });
+    stageCard.addEventListener('pointerleave', () => {
+      stageCard.style.transform = '';
+    });
+  }
 
   // 0. Scroll Progress Bar + Smooth Reveal Observer + Subtle Stage Tilt
   const scrollBar = document.getElementById('scrollProgress');

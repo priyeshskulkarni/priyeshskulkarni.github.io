@@ -1,11 +1,12 @@
-/* PK AI Assistant — ₹0 Cost Two-Way Voice + Text ("Talk-Back") Website Assistant
+/* Ask Kelly — ₹0 Cost Two-Way Voice + Text ("Talk-Back") Website Assistant
  * Runs 100% client-side across index.html, healthcare.html, and hospital-demo.html.
  * Features:
- * - Free Speech-to-Text voice input (Web Speech Recognition: en-IN / mr-IN / hi-IN)
- * - Free Text-to-Speech talk-back voice replies (Web Speech Synthesis with barge-in stop)
+ * - Warm, friendly professional voice selection (Web Speech Synthesis: en-IN / mr-IN / hi-IN)
+ * - Free Speech-to-Text microphone input (Web Speech Recognition) with barge-in stop
  * - Full coverage: Maharashtra Bill 2026 & DPDP Act, dynamic fine calculator, live clinic
  *   preview link builder, Petroleum/SciML, AI/Voice Agents, shipcheck/Software, Web/Mobile,
- *   INR/USD pricing, homepage demo launchers, and direct AJAX email submission to te.priyesh@gmail.com.
+ *   INR/USD pricing, homepage demo triggers, site navigation, and rate-limited AJAX email
+ *   delivery straight to te.priyesh@gmail.com (zero mailto popup, zero exposed secrets).
  */
 'use strict';
 
@@ -18,6 +19,7 @@
   const LIVE_ORIGIN = 'https://priyeshskulkarni.github.io';
   const DEMO_REL_PATH = 'hospital-demo.html';
   const HC_REL_PATH = 'healthcare.html';
+  const HOME_REL_PATH = 'index.html';
 
   const path = (window.location.pathname || '/').toLowerCase();
   const pageKind = path.includes('hospital-demo')
@@ -33,23 +35,35 @@
   let isOpen = false;
   let isListening = false;
   let recognition = null;
+  let cachedVoices = [];
+  let lastMailTs = 0;
 
   const SpeechRec = window.SpeechRecognition || window.webkitSpeechRecognition || null;
   const hasTTS = 'speechSynthesis' in window;
 
+  if (hasTTS) {
+    const loadVoices = () => {
+      try { cachedVoices = window.speechSynthesis.getVoices() || []; } catch (_) {}
+    };
+    loadVoices();
+    if (typeof window.speechSynthesis.addEventListener === 'function') {
+      window.speechSynthesis.addEventListener('voiceschanged', loadVoices);
+    }
+  }
+
   const UI = {
     en: {
-      fab: 'Ask PK AI',
-      title: 'PK Voice & Chat AI',
-      sub: 'Free Voice Talk-Back · EN / मराठी / हिंदी',
-      placeholder: 'Ask anything or tap the mic to speak…',
+      fab: 'Ask Kelly',
+      title: 'Kelly · AI Assistant',
+      sub: 'Friendly Voice & Chat · EN / मराठी / हिंदी',
+      placeholder: 'Ask Kelly anything or tap the mic to talk…',
       voiceOn: 'Voice ON',
       voiceOff: 'Muted',
-      listening: 'Listening… speak now',
-      speaking: 'Speaking… tap Mute or send to interrupt',
-      welcomeHome: 'Hi! I am Priyesh’s free Voice & Chat AI Assistant. Ask me about Maharashtra Bill 2026 hospital websites, Petroleum ML, AI/Voice receptionists, software audits, INR/USD pricing, or tap the mic to talk with me.',
-      welcomeHC: 'Hi! Ask me about Maharashtra Clinical Establishments Bill 2026 fines by bed count, Marathi/Hindi/English requirements, DPDP Act consent, pricing, or say "preview for [Clinic Name]" to build a live demo link.',
-      welcomeDemo: 'Hi! You are viewing the live Maharashtra Bill 2026 Hospital Demo. Ask me about Clause 11 rate cards, Doctor QR verification, how to deploy this for your hospital in 24–48 hours, or request a quote.',
+      listening: 'Kelly is listening… speak now',
+      speaking: 'Kelly is speaking… tap Mute or send to interrupt',
+      welcomeHome: 'Hi there! I am Kelly, Priyesh Kulkarni’s AI assistant. Feel free to type or tap the mic to talk with me — I can help with Maharashtra Bill 2026 hospital websites, Petroleum ML, AI & Voice receptionists, software audits, INR/USD pricing, or send a direct enquiry to Priyesh.',
+      welcomeHC: 'Hi, I am Kelly! Ask me about Maharashtra Clinical Establishments Bill 2026 fines by bed count, Marathi/Hindi/English rate cards, DPDP Act consent, pricing — or say "Preview for [Clinic Name]" and I will build a live demo link for you.',
+      welcomeDemo: 'Hi, I am Kelly! You are exploring our live Maharashtra Bill 2026 Hospital Demo. Ask me about Clause 11 rate cards, Doctor QR verification, or how Priyesh can launch this for your hospital in 24–48 hours.',
       chipsHome: [
         'Pricing (₹ / $)',
         'Hospital Bill 2026 fines',
@@ -66,17 +80,17 @@
       ],
     },
     mr: {
-      fab: 'PK AI ला विचारा',
-      title: 'PK व्हॉइस आणि चॅट AI',
-      sub: 'मोफत बोलणारे AI · EN / मराठी / हिंदी',
-      placeholder: 'मराठीत टाइप करा किंवा माईक दाबून बोला…',
+      fab: 'केलीला विचारा',
+      title: 'केली · AI सहाय्यक',
+      sub: 'मोफत व्हॉइस आणि चॅट · EN / मराठी / हिंदी',
+      placeholder: 'केलीला मराठीत विचारा किंवा माईक दाबून बोला…',
       voiceOn: 'आवाज सुरू',
       voiceOff: 'म्यूट',
-      listening: 'ऐकत आहे… आता बोला',
-      speaking: 'बोलत आहे… थांबवण्यासाठी म्यूट दाबा',
-      welcomeHome: 'नमस्कार! मी प्रियेश कुलकर्णी यांचा मोफत व्हॉइस व चॅट AI सहाय्यक आहे. महाराष्ट्र रुग्णालय वेबसाइट कायदा २०२६, पेट्रोलियम ML, AI व्हॉइस रिसेप्शनिस्ट, सॉफ्टवेअर किंवा दरांबद्दल विचारा, किंवा थेट माईक दाबून बोला.',
-      welcomeHC: 'नमस्कार! महाराष्ट्र क्लिनिकल एस्टॅब्लिशमेंट्स बिल २०२६ दंड, मराठी/हिंदी/इंग्रजी दरपत्रक, डॉक्टर QR कोड, DPDP संमती किंवा तुमच्या क्लिनिकसाठी मोफत डेमो लिंकबद्दल विचारा.',
-      welcomeDemo: 'नमस्कार! हा महाराष्ट्र बिल २०२६ त्रिभाषिक रुग्णालय डेमो आहे. २४–४८ तासांत तुमच्या रुग्णालयासाठी अशी वेबसाइट कशी सुरू करायची ते विचारा.',
+      listening: 'केली ऐकत आहे… आता बोला',
+      speaking: 'केली बोलत आहे… थांबवण्यासाठी म्यूट दाबा',
+      welcomeHome: 'नमस्कार! मी केली, प्रियेश कुलकर्णी यांची AI सहाय्यक आहे. महाराष्ट्र रुग्णालय वेबसाइट बिल २०२६, पेट्रोलियम ML, AI व्हॉइस रिसेप्शनिस्ट, सॉफ्टवेअर किंवा दरांबद्दल विचारा, किंवा थेट माईक दाबून बोला.',
+      welcomeHC: 'नमस्कार! मी केली आहे. महाराष्ट्र क्लिनिकल एस्टॅब्लिशमेंट्स बिल २०२६ दंड, मराठी/हिंदी/इंग्रजी दरपत्रक, डॉक्टर QR कोड, DPDP संमती किंवा मोफत डेमो लिंकबद्दल विचारा.',
+      welcomeDemo: 'नमस्कार! मी केली आहे. हा महाराष्ट्र बिल २०२६ त्रिभाषिक रुग्णालय डेमो आहे. २४–४८ तासांत तुमच्या रुग्णालयासाठी अशी वेबसाइट कशी सुरू करायची ते विचारा.',
       chipsHome: [
         'दर व पॅकेजेस (₹ / $)',
         '३० बेड हॉस्पिटल दंड',
@@ -91,17 +105,17 @@
       ],
     },
     hi: {
-      fab: 'PK AI से पूछें',
-      title: 'PK वॉइस और चैट AI',
-      sub: 'फ्री वॉइस टॉक-बैक · EN / मराठी / हिंदी',
-      placeholder: 'हिंदी में लिखें या माइक दबाकर बोलें…',
+      fab: 'केली से पूछें',
+      title: 'केली · AI असिस्टेंट',
+      sub: 'फ्री वॉइस और चैट · EN / मराठी / हिंदी',
+      placeholder: 'केली से हिंदी में पूछें या माइक दबाकर बोलें…',
       voiceOn: 'आवाज़ चालू',
       voiceOff: 'म्यूट',
-      listening: 'सुन रहा हूँ… अब बोलें',
-      speaking: 'बोल रहा हूँ… रोकने के लिए म्यूट दबाएँ',
-      welcomeHome: 'नमस्ते! मैं प्रियेश कुलकर्णी का फ्री वॉइस और चैट AI असिस्टेंट हूँ। महाराष्ट्र अस्पताल वेबसाइट बिल 2026, पेट्रोलियम ML, AI वॉइस रिसेप्शनिस्ट, सॉफ्टवेयर या कीमत के बारे में पूछें, या माइक दबाकर सीधे बात करें।',
-      welcomeHC: 'नमस्ते! महाराष्ट्र क्लिनिकल एस्टैब्लिशमेंट्स बिल 2026 जुर्माना, मराठी/हिंदी/अंग्रेज़ी रेट कार्ड, डॉक्टर QR कोड, DPDP सहमति या फ्री डेमो लिंक के बारे में पूछें।',
-      welcomeDemo: 'नमस्ते! आप महाराष्ट्र बिल 2026 त्रिभाषी अस्पताल डेमो देख रहे हैं। अपने क्लिनिक या अस्पताल के लिए इसे 24–48 घंटे में लाइव करने के बारे में पूछें।',
+      listening: 'केली सुन रही है… अब बोलें',
+      speaking: 'केली बोल रही है… रोकने के लिए म्यूट दबाएँ',
+      welcomeHome: 'नमस्ते! मैं केली, प्रियेश कुलकर्णी की AI असिस्टेंट हूँ। महाराष्ट्र अस्पताल वेबसाइट बिल 2026, पेट्रोलियम ML, AI वॉइस रिसेप्शनिस्ट, सॉफ्टवेयर या कीमत के बारे में पूछें, या माइक दबाकर सीधे बात करें।',
+      welcomeHC: 'नमस्ते! मैं केली हूँ। महाराष्ट्र क्लिनिकल एस्टैब्लिशमेंट्स बिल 2026 जुर्माना, मराठी/हिंदी/अंग्रेज़ी रेट कार्ड, डॉक्टर QR कोड, DPDP सहमति या फ्री डेमो लिंक के बारे में पूछें।',
+      welcomeDemo: 'नमस्ते! मैं केली हूँ। आप महाराष्ट्र बिल 2026 त्रिभाषी अस्पताल डेमो देख रहे हैं। अपने क्लिनिक या अस्पताल के लिए इसे 24–48 घंटे में लाइव करने के बारे में पूछें।',
       chipsHome: [
         'कीमत और पैकेज (₹ / $)',
         '30 बेड अस्पताल जुर्माना',
@@ -122,24 +136,24 @@
   root.id = 'pkAiRoot';
   root.className = 'no-print';
   root.innerHTML = `
-    <button type="button" id="pkAiFab" class="pk-ai-fab" aria-expanded="false" aria-controls="pkAiPanel" aria-label="Open PK AI Voice & Chat Assistant">
+    <button type="button" id="pkAiFab" class="pk-ai-fab" aria-expanded="false" aria-controls="pkAiPanel" aria-label="Open Ask Kelly Voice and Chat AI Assistant">
       <span class="pk-ai-pulse" aria-hidden="true"></span>
       <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
         <path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/>
         <path d="M19 10v2a7 7 0 0 1-14 0v-2"/>
         <line x1="12" y1="19" x2="12" y2="22"/>
       </svg>
-      <span id="pkAiFabText">Ask PK AI</span>
+      <span id="pkAiFabText">Ask Kelly</span>
     </button>
 
-    <section id="pkAiPanel" class="pk-ai-panel" role="dialog" aria-label="PK Voice and Chat AI Assistant" hidden>
+    <section id="pkAiPanel" class="pk-ai-panel" role="dialog" aria-label="Ask Kelly Voice and Chat AI Assistant" hidden>
       <header class="pk-ai-head">
         <div>
           <div style="display:flex;align-items:center;gap:7px">
             <span class="pk-ai-dot" aria-hidden="true"></span>
-            <strong id="pkAiTitle">PK Voice &amp; Chat AI</strong>
+            <strong id="pkAiTitle">Kelly · AI Assistant</strong>
           </div>
-          <small id="pkAiSub">Free Voice Talk-Back · EN / मराठी / हिंदी</small>
+          <small id="pkAiSub">Friendly Voice &amp; Chat · EN / मराठी / हिंदी</small>
         </div>
         <div class="pk-ai-head-acts">
           <div class="pk-ai-lang" role="group" aria-label="Assistant language">
@@ -147,17 +161,17 @@
             <button type="button" data-ai-lang="mr">म</button>
             <button type="button" data-ai-lang="hi">हि</button>
           </div>
-          <button type="button" id="pkAiVoiceBtn" class="pk-ai-icon-btn active" title="Toggle spoken talk-back voice" aria-pressed="true">
+          <button type="button" id="pkAiVoiceBtn" class="pk-ai-icon-btn active" title="Toggle Kelly spoken voice replies" aria-pressed="true">
             <svg viewBox="0 0 24 24" width="15" height="15" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/><path d="M19.07 4.93a10 10 0 0 1 0 14.14"/></svg>
             <span id="pkAiVoiceLbl">Voice ON</span>
           </button>
-          <button type="button" id="pkAiClose" class="pk-ai-icon-btn" aria-label="Close assistant">×</button>
+          <button type="button" id="pkAiClose" class="pk-ai-icon-btn" aria-label="Close Ask Kelly">×</button>
         </div>
       </header>
 
       <div id="pkAiVoiceStatus" class="pk-ai-voice-bar" hidden>
         <div class="wave-bars speaking" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i></div>
-        <span id="pkAiVoiceStatusText">Listening…</span>
+        <span id="pkAiVoiceStatusText">Kelly is listening…</span>
         <button type="button" id="pkAiStopVoice" class="btn-mini">Stop</button>
       </div>
 
@@ -166,10 +180,10 @@
       <div id="pkAiChips" class="pk-ai-chips"></div>
 
       <form id="pkAiForm" class="pk-ai-inputbar">
-        <button type="button" id="pkAiMicBtn" class="pk-ai-mic" title="Speak with your microphone (English, Marathi, Hindi)" aria-label="Voice input">
+        <button type="button" id="pkAiMicBtn" class="pk-ai-mic" title="Speak to Kelly (English, Marathi, Hindi)" aria-label="Voice input">
           <svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 2a3 3 0 0 0-3 3v7a3 3 0 0 0 6 0V5a3 3 0 0 0-3-3Z"/><path d="M19 10v2a7 7 0 0 1-14 0v-2"/><line x1="12" y1="19" x2="12" y2="22"/></svg>
         </button>
-        <input id="pkAiInput" type="text" maxlength="400" autocomplete="off" placeholder="Ask anything or tap the mic to speak…" />
+        <input id="pkAiInput" type="text" maxlength="400" autocomplete="off" placeholder="Ask Kelly anything or tap the mic to talk…" />
         <button type="submit" class="primary pk-ai-send" aria-label="Send message">Send</button>
       </form>
     </section>
@@ -194,7 +208,7 @@
     micBtn.style.opacity = '0.5';
   }
 
-  /* ── Free Speech Synthesis ("Talk-Back") Engine ────────────────────────── */
+  /* ── Friendly Professional Female Voice Selector ("Kelly") ─────────────── */
   function stopSpeaking() {
     if (hasTTS) {
       try { window.speechSynthesis.cancel(); } catch (_) {}
@@ -205,21 +219,45 @@
   function cleanForSpeech(text) {
     return String(text || '')
       .replace(/https?:\/\/\S+/g, '')
-      .replace(/[•·→↗↓←|]/g, ' ')
+      .replace(/[•·→↗↓←|]/g, ', ')
       .replace(/₹\s?([\d,]+)/g, '$1 rupees')
       .replace(/\$\s?([\d,]+)/g, '$1 dollars')
       .replace(/\s+/g, ' ')
       .trim()
-      .slice(0, 420);
+      .slice(0, 440);
   }
 
-  function pickVoice(targetLang) {
+  function pickFriendlyVoice(targetLang) {
     if (!hasTTS) return null;
-    const voices = window.speechSynthesis.getVoices() || [];
-    const want = targetLang === 'mr' ? ['mr-IN', 'mr', 'hi-IN'] : targetLang === 'hi' ? ['hi-IN', 'hi'] : ['en-IN', 'en-GB', 'en-US', 'en'];
-    for (const prefix of want) {
-      const found = voices.find(v => (v.lang || '').toLowerCase().startsWith(prefix.toLowerCase()));
-      if (found) return found;
+    const voices = (window.speechSynthesis.getVoices() || []).length
+      ? window.speechSynthesis.getVoices()
+      : cachedVoices;
+    if (!voices.length) return null;
+
+    // Ranked friendly professional voices (prioritizes warm natural female neural voices)
+    const preferredByName = targetLang === 'mr'
+      ? ['aarohi', 'marathi', 'swara', 'kalpana', 'hindi', 'neerja']
+      : targetLang === 'hi'
+        ? ['swara', 'kalpana', 'google हिन्दी', 'hindi', 'heera', 'neerja']
+        : ['neerja', 'aria', 'jenny', 'sonia', 'samantha', 'google uk english female', 'heera', 'zira', 'ava', 'emma', 'google us english', 'natural', 'neural'];
+
+    const langPrefixes = targetLang === 'mr'
+      ? ['mr-in', 'mr', 'hi-in', 'hi']
+      : targetLang === 'hi'
+        ? ['hi-in', 'hi', 'en-in']
+        : ['en-in', 'en-gb', 'en-us', 'en'];
+
+    for (const kw of preferredByName) {
+      const match = voices.find(v => {
+        const nm = (v.name || '').toLowerCase();
+        const lg = (v.lang || '').toLowerCase();
+        return nm.includes(kw) && langPrefixes.some(p => lg.startsWith(p));
+      });
+      if (match) return match;
+    }
+    for (const prefix of langPrefixes) {
+      const match = voices.find(v => (v.lang || '').toLowerCase().startsWith(prefix));
+      if (match) return match;
     }
     return voices[0] || null;
   }
@@ -233,9 +271,10 @@
       const u = new SpeechSynthesisUtterance(cleaned);
       const useLang = forceLang || lang;
       u.lang = useLang === 'mr' ? 'mr-IN' : useLang === 'hi' ? 'hi-IN' : 'en-IN';
-      const v = pickVoice(useLang);
+      const v = pickFriendlyVoice(useLang);
       if (v) u.voice = v;
-      u.rate = 1.02;
+      u.rate = 0.97;   // Calm, clear, approachable pace
+      u.pitch = 1.05;  // Warm, friendly professional tone
       u.onstart = () => {
         if (voiceBar && !isListening) {
           voiceBarTxt.textContent = UI[lang].speaking;
@@ -269,7 +308,7 @@
       return;
     }
     if (!SpeechRec) {
-      addBotMsg('Your browser does not expose Speech Recognition. Type your question below — voice talk-back output still works when Voice ON is enabled.');
+      addBotMsg('Voice input requires Chrome or Edge. You can type your question below and I will still speak my replies whenever Voice ON is enabled.');
       return;
     }
     stopSpeaking();
@@ -298,7 +337,7 @@
       recognition.onerror = ev => {
         stopListening();
         if (ev.error === 'not-allowed') {
-          addBotMsg('Microphone permission was blocked by the browser. Allow mic access in your browser address bar, or type your question directly below.');
+          addBotMsg('Microphone access was blocked by the browser. Allow mic permission in the address bar, or type your message below — happy to help either way!');
         }
       };
       recognition.onend = () => {
@@ -315,7 +354,7 @@
     }
   }
 
-  /* ── Message Rendering & Inline Actions ────────────────────────────────── */
+  /* ── Safe DOM Message Rendering (Zero Untrusted innerHTML) ─────────────── */
   function appendMsg(role, text, actions) {
     const wrap = document.createElement('div');
     wrap.className = `pk-ai-msg ${role}`;
@@ -357,12 +396,60 @@
     if (speakText !== false) speak(speakText || text);
   }
 
-  /* ── Direct AJAX Lead Capture Card Inside Chat (Zero mailto popup!) ────── */
+  /* ── Sanitized, Rate-Limited Direct AJAX Email Relay -> te.priyesh@gmail.com */
+  function sanitizeField(val, maxLen) {
+    return String(val || '')
+      .replace(/[\u0000-\u0008\u000B\u000C\u000E-\u001F\u007F]/g, '')
+      .trim()
+      .slice(0, maxLen);
+  }
+
+  async function sendDirectEmail(payload) {
+    const now = Date.now();
+    if (now - lastMailTs < 15000) {
+      return { ok: false, reason: 'cooldown' };
+    }
+    const name = sanitizeField(payload.name, 100);
+    const contact = sanitizeField(payload.contact, 120);
+    const category = sanitizeField(payload.category || 'Website Enquiry', 120);
+    const message = sanitizeField(payload.message, 2000);
+    if (name.length < 2 || contact.length < 5 || message.length < 4) {
+      return { ok: false, reason: 'invalid' };
+    }
+
+    try {
+      const body = {
+        _subject: `[Website Lead] ${category} — ${name}`,
+        _template: 'table',
+        _captcha: 'false',
+        Name: name,
+        Contact: contact,
+        Category: category,
+        Page: window.location.href.slice(0, 300),
+        Message: message,
+      };
+      if (contact.includes('@')) body.email = contact;
+      const res = await fetch(FORMSUBMIT_AJAX, {
+        method: 'POST',
+        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
+        body: JSON.stringify(body),
+      });
+      if (!res.ok) return { ok: false, reason: 'network' };
+      const data = await res.json().catch(() => ({}));
+      const ok = data.success === 'true' || data.success === true || res.status === 200;
+      if (ok) lastMailTs = Date.now();
+      return { ok, reason: ok ? 'ok' : 'relay' };
+    } catch (_) {
+      return { ok: false, reason: 'network' };
+    }
+  }
+
+  /* ── Direct In-Chat Enquiry Form (Zero mailto popup!) ──────────────────── */
   function appendInlineEnquiryForm(prefillTopic) {
     const card = document.createElement('form');
     card.className = 'pk-ai-msg bot pk-ai-inline-form';
     card.innerHTML = `
-      <strong style="display:block;margin-bottom:6px;color:var(--text-strong)">Direct Enquiry -> te.priyesh@gmail.com</strong>
+      <strong style="display:block;margin-bottom:4px;color:var(--text-strong)">Direct Enquiry -> te.priyesh@gmail.com</strong>
       <input type="text" name="name" required maxlength="80" placeholder="Your Name / Hospital / Company" />
       <input type="text" name="contact" required maxlength="100" placeholder="Your Email or WhatsApp Number" />
       <textarea name="message" rows="2" required maxlength="800" placeholder="What do you want built or audited?"></textarea>
@@ -373,7 +460,7 @@
       </div>
       <div class="mini muted pk-form-status" style="margin-top:6px" hidden></div>
     `;
-    if (prefillTopic) card.querySelector('textarea').value = prefillTopic;
+    if (prefillTopic) card.querySelector('textarea').value = sanitizeField(prefillTopic, 400);
 
     const statusEl = card.querySelector('.pk-form-status');
     card.querySelector('.pk-wa-btn').addEventListener('click', () => {
@@ -396,21 +483,26 @@
       statusEl.hidden = false;
       statusEl.textContent = 'Delivering directly to te.priyesh@gmail.com…';
 
-      const ok = await sendDirectEmail({
+      const res = await sendDirectEmail({
         name,
         contact,
-        category: `AI Assistant (${pageKind})`,
+        category: `Ask Kelly (${pageKind})`,
         message,
       });
 
-      if (ok) {
+      if (res.ok) {
         statusEl.style.color = '#34d399';
         statusEl.textContent = `Delivered directly to ${EMAIL}. Priyesh usually responds within a few hours.`;
         btn.textContent = 'Sent';
-        speak('Your enquiry has been sent directly to Priyesh Kulkarni. You can also tap WhatsApp for an instant reply.');
+        speak('Your enquiry has been sent directly to Priyesh Kulkarni. Feel free to ask me anything else!');
+      } else if (res.reason === 'cooldown') {
+        statusEl.style.color = '#f59e0b';
+        statusEl.textContent = 'Please wait 15 seconds before sending another enquiry.';
+        btn.disabled = false;
+        btn.textContent = 'Send Email Directly ->';
       } else {
         statusEl.style.color = '#f59e0b';
-        statusEl.textContent = 'Direct email service is temporarily unreachable from this network. Tap "WhatsApp Instead" above for instant delivery.';
+        statusEl.textContent = 'Direct email relay could not be reached right now. Tap "WhatsApp Instead" above for instant delivery.';
         btn.disabled = false;
         btn.textContent = 'Retry Send';
       }
@@ -418,32 +510,6 @@
 
     msgsEl.appendChild(card);
     msgsEl.scrollTop = msgsEl.scrollHeight;
-  }
-
-  async function sendDirectEmail(payload) {
-    try {
-      const body = {
-        _subject: `[Website Lead] ${payload.category || 'Enquiry'} — ${payload.name}`,
-        _template: 'table',
-        _captcha: 'false',
-        Name: payload.name,
-        Contact: payload.contact,
-        Category: payload.category || 'Website Enquiry',
-        Page: window.location.href,
-        Message: payload.message,
-      };
-      if (payload.contact && payload.contact.includes('@')) body.email = payload.contact;
-      const res = await fetch(FORMSUBMIT_AJAX, {
-        method: 'POST',
-        headers: { 'Content-Type': 'application/json', Accept: 'application/json' },
-        body: JSON.stringify(body),
-      });
-      if (!res.ok) return false;
-      const data = await res.json().catch(() => ({}));
-      return data.success === 'true' || data.success === true || res.status === 200;
-    } catch (_) {
-      return false;
-    }
   }
 
   /* ── Comprehensive Multi-Domain Knowledge & Action Brain (₹0 Forever) ─── */
@@ -470,11 +536,22 @@
   }
 
   function buildReply(raw) {
-    const low = raw.toLowerCase();
     const detected = detectInputLang(raw);
     if (detected && detected !== lang) setLang(detected, false);
 
-    // 1. Personalized Hospital Preview Builder right inside chat!
+    // 0. Friendly Greeting / Who is Kelly?
+    if (/^(hi|hello|hey|namaste|namaskar|who are you|your name|kelly)\b/i.test(raw.trim())) {
+      return {
+        text: 'Hi! I am Kelly, Priyesh Kulkarni’s friendly AI assistant. I can walk you through Maharashtra Bill 2026 hospital websites, calculate fine caps, build a custom preview link for your clinic, launch live engineering demos, share INR/USD pricing, or send a direct message straight to Priyesh. How can I help you today?',
+        actions: [
+          { label: 'Hospital Compliance ->', href: HC_REL_PATH },
+          { label: 'Live Hospital Demo', href: DEMO_REL_PATH, primary: true },
+          { label: 'Send Direct Enquiry', onClick: () => appendInlineEnquiryForm('') },
+        ],
+      };
+    }
+
+    // 1. Personalized Hospital Preview Builder right inside chat
     const target = extractPreviewTarget(raw);
     if (target) {
       const qs = new URLSearchParams({ name: target.name, city: target.city, lang: lang === 'en' ? 'mr' : lang });
@@ -484,10 +561,10 @@
         ? `${target.name} (${target.city}) साठी थेट त्रिभाषिक (मराठी/हिंदी/इंग्रजी) डेमो लिंक तयार आहे! खाली क्लिक करून पाहा किंवा शेअर करा:\n${liveUrl}`
         : lang === 'hi'
           ? `${target.name} (${target.city}) के लिए लाइव त्रिभाषी डेमो लिंक तैयार है! नीचे क्लिक करके देखें:\n${liveUrl}`
-          : `Live Maharashtra Bill 2026 trilingual preview generated for ${target.name} (${target.city}):\n${liveUrl}`;
+          : `I built a live Maharashtra Bill 2026 trilingual preview for ${target.name} (${target.city}):\n${liveUrl}`;
       return {
         text: txt,
-        speak: `Your live trilingual hospital preview for ${target.name} is ready. Tap Open Live Preview to view it now.`,
+        speak: `I just generated a live trilingual hospital preview for ${target.name}. Tap Open Live Preview to explore it!`,
         actions: [
           { label: 'Open Live Preview ->', href: localUrl, primary: true },
           { label: 'Copy Share URL', onClick: () => { try { navigator.clipboard.writeText(liveUrl); } catch (_) {} } },
@@ -501,11 +578,23 @@
         ? 'तुम्ही खालील फॉर्ममधून थेट te.priyesh@gmail.com वर संदेश पाठवू शकता (ईमेल अॅप उघडण्याची गरज नाही) किंवा WhatsApp (+91 7030079638) वर लगेच संपर्क साधू शकता.'
         : lang === 'hi'
           ? 'आप नीचे दिए गए फॉर्म से सीधे te.priyesh@gmail.com पर संदेश भेज सकते हैं (कोई मेल ऐप पॉपअप नहीं) या WhatsApp (+91 7030079638) पर तुरंत बात कर सकते हैं।'
-          : 'You can send your requirement directly to te.priyesh@gmail.com right below (no mail app popup needed), or message Priyesh instantly on WhatsApp (+91 7030079638).';
+          : 'Happy to connect you with Priyesh! Fill out this quick card to send an email directly to te.priyesh@gmail.com (no mail app popup), or tap WhatsApp for a fast reply.';
       return { text: txt, showForm: true };
     }
 
-    // 3. Maharashtra Bill 2026 Penalties & Bed-Count Calculator
+    // 3. Site Navigation / Sitemap Helper
+    if (/\b(sitemap|site map|navigate|pages|where|home|portfolio|links)\b/i.test(raw)) {
+      return {
+        text: 'Here is our complete site map:\n• Home Portfolio & 3 Live Engineering Demos\n• Maharashtra Healthcare Compliance (Readiness Quiz, Penalty Checker & Preview Builder)\n• Live Trilingual Hospital Demo (Admin Rate Editor, Clause 11 Estimator & Doctor QR)\n• XML Sitemap & Security Policy',
+        actions: [
+          { label: 'Home Portfolio', href: HOME_REL_PATH },
+          { label: 'Healthcare Compliance', href: HC_REL_PATH, primary: true },
+          { label: 'Live Hospital Demo', href: DEMO_REL_PATH },
+        ],
+      };
+    }
+
+    // 4. Maharashtra Bill 2026 Penalties & Bed-Count Calculator
     if (/\b(fine|penalty|penalties|bill 2026|clause 11|bed|beds|hospital|clinic|lab|diagnostic|marathi|dpdp|cert-in|qr|दंड|जुर्माना|हॉस्पिटल|क्लिनिक|रुग्णालय|दरपत्रक)\b/i.test(raw)) {
       const rural = /\b(rural|gram|panchayat|village|scheduled|ग्राम)\b/i.test(raw);
       const mult = rural ? 0.5 : 1;
@@ -514,18 +603,18 @@
 
       let specific = '';
       if (beds !== null) {
-        if (beds <= 30) specific = `For a ${beds}-bed hospital: Missing website/rate display cap is up to ₹${(10000 * mult).toLocaleString('en-IN')}; overcharging/no itemised bill cap is up to ₹${(20000 * mult).toLocaleString('en-IN')}. Recommended package: ₹29,999 (48–72h).`;
-        else if (beds <= 100) specific = `For a ${beds}-bed hospital: Missing website/rate display cap is up to ₹${(17500 * mult).toLocaleString('en-IN')}; overcharging/no itemised bill cap is up to ₹${(35000 * mult).toLocaleString('en-IN')}. Recommended package: ₹55,000+ with staff admin panel.`;
-        else specific = `For a ${beds}-bed hospital: Missing website/rate display cap is up to ₹${(25000 * mult).toLocaleString('en-IN')}; overcharging/no itemised bill cap is up to ₹${(50000 * mult).toLocaleString('en-IN')}. Recommended package: ₹85,000+ with 24/7 AI Phone Receptionist.`;
+        if (beds <= 30) specific = `For a ${beds}-bed hospital: missing website/rate display cap is up to ₹${(10000 * mult).toLocaleString('en-IN')}; overcharging or no itemised bill cap is up to ₹${(20000 * mult).toLocaleString('en-IN')}. Recommended turnkey package: ₹29,999 (48–72 hours).`;
+        else if (beds <= 100) specific = `For a ${beds}-bed hospital: missing website/rate display cap is up to ₹${(17500 * mult).toLocaleString('en-IN')}; overcharging or no itemised bill cap is up to ₹${(35000 * mult).toLocaleString('en-IN')}. Recommended package: ₹55,000+ with staff admin panel.`;
+        else specific = `For a ${beds}-bed hospital: missing website/rate display cap is up to ₹${(25000 * mult).toLocaleString('en-IN')}; overcharging or no itemised bill cap is up to ₹${(50000 * mult).toLocaleString('en-IN')}. Recommended package: ₹85,000+ with 24/7 AI Phone Receptionist.`;
       } else if (/\b(lab|pathology|diagnostic)\b/i.test(raw)) {
-        specific = `For a Pathology Lab / Diagnostic Centre: Missing rate website cap is up to ₹${(5000 * mult).toLocaleString('en-IN')}; overcharging/no itemised bill cap is up to ₹${(10000 * mult).toLocaleString('en-IN')}. Starter setup: ₹14,999 (24–48h).`;
+        specific = `For a Pathology Lab / Diagnostic Centre: missing rate website cap is up to ₹${(5000 * mult).toLocaleString('en-IN')}; overcharging or no itemised bill cap is up to ₹${(10000 * mult).toLocaleString('en-IN')}. Starter setup: ₹14,999 (24–48 hours).`;
       } else if (/\b(clinic|opd|dental|day care)\b/i.test(raw)) {
-        specific = `For a Clinic / OPD / Day Care: Missing rate website cap is up to ₹${(2500 * mult).toLocaleString('en-IN')}; overcharging/no itemised bill cap is up to ₹${(5000 * mult).toLocaleString('en-IN')}. Starter setup: ₹12,999 (24h).`;
+        specific = `For a Clinic / OPD / Day Care: missing rate website cap is up to ₹${(2500 * mult).toLocaleString('en-IN')}; overcharging or no itemised bill cap is up to ₹${(5000 * mult).toLocaleString('en-IN')}. Starter setup: ₹12,999 (24 hours).`;
       }
 
       if (/\b(dpdp|privacy|consent|cert-in|breach)\b/i.test(raw)) {
         return {
-          text: 'Under India’s DPDP Act, 2023 and IT Act, 2000, every hospital website with online appointment forms must enforce HTTPS encryption, show a clear data-purpose notice, capture explicit patient consent before submission, and maintain a CERT-In 6-hour cyber incident reporting protocol. Every site Priyesh builds includes this out of the box.',
+          text: 'Under India’s DPDP Act, 2023 and IT Act, 2000, hospital websites collecting patient details must enforce HTTPS encryption, show a clear privacy purpose notice, capture explicit consent before submission, and maintain a CERT-In 6-hour cyber incident reporting protocol. Every site Priyesh delivers includes this ready out of the box.',
           actions: [
             { label: 'Inspect Healthcare Spec ->', href: HC_REL_PATH },
             { label: 'Try DPDP Form Demo ->', href: `${DEMO_REL_PATH}#appointment`, primary: true },
@@ -537,7 +626,7 @@
         ? 'महाराष्ट्र क्लिनिकल एस्टॅब्लिशमेंट्स बिल २०२६ (दोन्ही सभागृहांत मंजूर; गॅझेट अधिसूचनेनंतर अंमलबजावणी) नुसार:\n• क्लिनिक: ₹2,500–₹5,000 दंड | वेबसाइट ₹12,999 (२४ तास)\n• लॅब: ₹5,000–₹10,000 दंड | वेबसाइट ₹14,999\n• ३० बेडपर्यंत हॉस्पिटल: ₹10,000–₹20,000 दंड | वेबसाइट ₹29,999\n• ३१–१०० बेड: ₹17,500–₹35,000 | १००+ बेड: ₹25,000–₹50,000\n(ग्रामपंचायत / अनुसूचित क्षेत्रात कमाल मर्यादा निम्मी.)'
         : lang === 'hi'
           ? 'महाराष्ट्र क्लिनिकल एस्टैब्लिशमेंट्स बिल 2026 (दोनों सदनों में पारित; राजपत्र अधिसूचना पर लागू) के तहत:\n• क्लिनिक: ₹2,500–₹5,000 जुर्माना | वेबसाइट ₹12,999 (24 घंटे)\n• पैथोलॉजी लैब: ₹5,000–₹10,000 | वेबसाइट ₹14,999\n• 30 बेड तक अस्पताल: ₹10,000–₹20,000 | वेबसाइट ₹29,999\n• 31–100 बेड: ₹17,500–₹35,000 | 100+ बेड: ₹25,000–₹50,000\n(ग्राम पंचायत/अनुसूचित क्षेत्र में सीमा आधी।)'
-          : 'Maharashtra Clinical Establishments Bill, 2026 (passed both Houses; enforced on Official Gazette notification) mandates readable HTML rates in Marathi, Hindi & English + Doctor QR codes + DPDP HTTPS consent:\n• Clinic: up to ₹2,500 / ₹5,000 fine -> Website ₹12,999 (24h)\n• Lab: up to ₹5,000 / ₹10,000 fine -> Website ₹14,999\n• Hospital (<=30 beds): up to ₹10,000 / ₹20,000 -> Website ₹29,999\n• 31–100 beds: ₹17,500 / ₹35,000 | 100+ beds: ₹25,000 / ₹50,000\n(Half limits in Gram Panchayat / Scheduled Areas.)');
+          : 'Maharashtra Clinical Establishments Bill, 2026 (passed both Houses; enforced upon Official Gazette notification) requires readable HTML rates in Marathi, Hindi & English + Doctor QR codes + DPDP HTTPS consent:\n• Clinic: up to ₹2,500 / ₹5,000 fine -> Website ₹12,999 (24h)\n• Lab: up to ₹5,000 / ₹10,000 fine -> Website ₹14,999\n• Hospital (<=30 beds): up to ₹10,000 / ₹20,000 -> Website ₹29,999\n• 31–100 beds: ₹17,500 / ₹35,000 | 100+ beds: ₹25,000 / ₹50,000\n(Half limits in Gram Panchayat / Scheduled Areas.)');
 
       return {
         text: summary,
@@ -549,13 +638,13 @@
       };
     }
 
-    // 4. Pricing / Packages (INR & USD)
+    // 5. Pricing / Packages (INR & USD)
     if (/\b(price|pricing|cost|fee|rates|package|budget|how much|inr|usd|dollar|rupee|दर|किंमत|कीमत|पैकेज)\b/i.test(raw)) {
       const txt = lang === 'mr'
         ? 'स्पष्ट निश्चित दर (५०% सुरुवातीला, ५०% काम तपासल्यानंतर):\n• क्लिनिक कंप्लायन्स वेबसाइट: ₹12,999 (२४–४८ तास)\n• पॅथॉलॉजी लॅब वेबसाइट: ₹14,999\n• हॉस्पिटल (३० बेडपर्यंत) / कस्टम वेब अॅप: ₹29,999\n• एंटरप्राइझ + २४×७ AI फोन रिसेप्शनिस्ट: ₹65,000+\n• आंतरराष्ट्रीय क्लायंट्स (USD): $750 बग फिक्स | $1,500–$2,500 AI/वेब स्प्रिंट | $4,000 संपूर्ण MVP.'
         : lang === 'hi'
           ? 'पारदर्शी निश्चित पैकेज (50% शुरू में, 50% लाइव साइट जांचने के बाद):\n• क्लिनिक वेबसाइट: ₹12,999 (24–48 घंटे)\n• लैब वेबसाइट: ₹14,999\n• अस्पताल (30 बेड तक) / वेब ऐप: ₹29,999\n• एंटरप्राइज + 24x7 AI फोन रिसेप्शनिस्ट: ₹65,000+\n• अंतर्राष्ट्रीय प्रोजेक्ट्स (USD): $750 बग फिक्स | $1,500–$2,500 AI/वेब स्प्रिंट | $4,000 फुल MVP।'
-          : 'Fixed-price transparent packages (50% advance, 50% after testing live delivery):\n• India Healthcare & Web (INR): Clinic Starter ₹12,999 (24–48h) · Lab ₹14,999 · Hospital (<=30 beds) or Full-Stack Sprint ₹29,999 · Enterprise + 24/7 AI Voice Desk ₹65,000+\n• Global Engineering (USD): Express Bug Rescue & Audit $750 (24–48h) · Production Rescue / Voice AI Build $1,500–$2,500 (3–7d) · Full SaaS / Scientific ML MVP $4,000 (10–14d).';
+          : 'Transparent fixed-price packages (50% advance, 50% after testing live delivery):\n• India Healthcare & Web (INR): Clinic Starter ₹12,999 (24–48h) · Lab ₹14,999 · Hospital (<=30 beds) or Full-Stack Sprint ₹29,999 · Enterprise + 24/7 AI Voice Desk ₹65,000+\n• Global Engineering (USD): Express Bug Rescue & Audit $750 (24–48h) · Production Rescue / Voice AI Build $1,500–$2,500 (3–7d) · Full SaaS / Scientific ML MVP $4,000 (10–14d).';
       return {
         text: txt,
         actions: [
@@ -565,14 +654,13 @@
       };
     }
 
-    // 5. Petroleum & Scientific ML
+    // 6. Petroleum & Scientific ML
     if (/\b(petroleum|oil|gas|drilling|rop|reservoir|well|mud|geothermal|sciml|scientific|phd|mit-wpu|energy)\b/i.test(raw)) {
       const actions = [
         { label: 'Energy GitHub Repos ->', href: 'https://github.com/priyeshskulkarni?tab=repositories', external: true },
         { label: 'Consult on SciML', onClick: () => appendInlineEnquiryForm('Petroleum / Energy Scientific ML') },
       ];
-      const petroModal = document.getElementById('demoPetroModal');
-      if (petroModal) {
+      if (document.getElementById('demoPetroModal')) {
         actions.unshift({ label: 'Launch Drilling ROP Demo', primary: true, onClick: () => { setOpen(false); document.querySelector('[data-open-demo="petroleum"]')?.click(); } });
       }
       return {
@@ -581,7 +669,7 @@
       };
     }
 
-    // 6. Voice AI / Multi-Agent / Twilio / Revenue_OS
+    // 7. Voice AI / Multi-Agent / Twilio / Revenue_OS
     if (/\b(voice|twilio|phone|receptionist|agent|multi-agent|chatbot|llm|ai|automation|barge|revenue_os|demo|demos)\b/i.test(raw)) {
       const actions = [
         { label: 'Scope AI Build', onClick: () => appendInlineEnquiryForm('AI Agent / Voice AI System') },
@@ -601,8 +689,8 @@
       };
     }
 
-    // 7. shipcheck / Security Audit / Bug Rescue / Software / Web / Stack
-    if (/\b(shipcheck|audit|security|bug|rescue|python|fastapi|typescript|react|next|kotlin|android|aws|docker|kubernetes|stack|software|web|saas|resume|cv|who is|about|priyesh)\b/i.test(raw)) {
+    // 8. shipcheck / Security Audit / Bug Rescue / Software / Web / Stack
+    if (/\b(shipcheck|audit|security|hack|safe|csp|bug|rescue|python|fastapi|typescript|react|next|kotlin|android|aws|docker|kubernetes|stack|software|web|saas|resume|cv|who is|about|priyesh)\b/i.test(raw)) {
       const actions = [
         { label: 'shipcheck Repo ->', href: 'https://github.com/priyeshskulkarni/shipcheck', external: true },
         { label: 'Download Resume', href: pageKind === 'home' ? (document.querySelector('.resume-button')?.getAttribute('href') || 'assets/resume.pdf') : 'assets/resume.pdf' },
@@ -612,18 +700,18 @@
         actions.unshift({ label: 'Launch shipcheck Live', primary: true, onClick: () => { setOpen(false); document.querySelector('[data-open-demo="shipcheck"]')?.click(); } });
       }
       return {
-        text: 'Priyesh Shailesh Kulkarni (Pune, India) is an AWS-Certified Full-Stack & AI Engineer and Ph.D. CS researcher. Core stack: Python, FastAPI, TypeScript, React, Next.js, Kotlin Android, PyTorch, Docker, Kubernetes, Terraform, PostgreSQL, and AWS. Open-source author of shipcheck (zero-dependency static security & AI-code auditor, 27/27 tests, green CI).',
+        text: 'Priyesh Shailesh Kulkarni (Pune, India) is an AWS-Certified Full-Stack & AI Engineer and Ph.D. CS researcher. Core stack: Python, FastAPI, TypeScript, React, Next.js, Kotlin Android, PyTorch, Docker, Kubernetes, Terraform, PostgreSQL, and AWS. This site is statically hardened with strict CSP, HTTPS, zero trackers, XSS-safe DOM rendering, and zero exposed API keys.',
         actions,
       };
     }
 
-    // 8. Friendly fallback guiding every stream + direct enquiry
+    // 9. Friendly fallback guiding every stream + direct enquiry
     return {
       text: lang === 'mr'
-        ? 'मी तुम्हाला या विषयांवर मदत करू शकतो:\n• महाराष्ट्र हॉस्पिटल बिल २०२६ दंड आणि त्रिभाषिक वेबसाइट\n• तुमच्या क्लिनिकसाठी थेट डेमो लिंक ("Preview for [Clinic Name]")\n• पेट्रोलियम ML, AI व्हॉइस रिसेप्शनिस्ट, सॉफ्टवेअर व वेब डेव्हलपमेंट\n• दर (₹ / $) किंवा थेट ईमेल पाठवणे.'
+        ? 'मी केली आहे — मी तुम्हाला या विषयांवर मदत करू शकते:\n• महाराष्ट्र हॉस्पिटल बिल २०२६ दंड आणि त्रिभाषिक वेबसाइट\n• तुमच्या क्लिनिकसाठी थेट डेमो लिंक ("Preview for [Clinic Name]")\n• पेट्रोलियम ML, AI व्हॉइस रिसेप्शनिस्ट, सॉफ्टवेअर व वेब डेव्हलपमेंट\n• दर (₹ / $) किंवा थेट ईमेल पाठवणे.'
         : lang === 'hi'
-          ? 'मैं इन सभी विषयों में आपकी मदद कर सकता हूँ:\n• महाराष्ट्र अस्पताल बिल 2026 जुर्माना और त्रिभाषी वेबसाइट\n• अपने क्लिनिक के लिए लाइव डेमो लिंक ("Preview for [Clinic Name]")\n• पेट्रोलियम ML, AI वॉइस रिसेप्शनिस्ट, सॉफ्टवेयर और वेब डेवलपमेंट\n• कीमत (₹ / $) या सीधा ईमेल भेजना।'
-          : 'I can help you with anything across Priyesh’s work:\n• Maharashtra Bill 2026 hospital websites, exact fine caps & DPDP consent\n• Instant personalized clinic preview (try: "Preview for Apex Clinic Pune")\n• Petroleum & Scientific ML, AI/Voice receptionists, shipcheck audits & Full-Stack Web\n• Transparent INR / USD pricing or sending a direct email to te.priyesh@gmail.com.',
+          ? 'मैं केली हूँ — मैं इन सभी विषयों में आपकी मदद कर सकती हूँ:\n• महाराष्ट्र अस्पताल बिल 2026 जुर्माना और त्रिभाषी वेबसाइट\n• अपने क्लिनिक के लिए लाइव डेमो लिंक ("Preview for [Clinic Name]")\n• पेट्रोलियम ML, AI वॉइस रिसेप्शनिस्ट, सॉफ्टवेयर और वेब डेवलपमेंट\n• कीमत (₹ / $) या सीधा ईमेल भेजना।'
+          : 'I am Kelly, and I can help with anything across Priyesh’s work:\n• Maharashtra Bill 2026 hospital websites, exact fine caps & DPDP consent\n• Instant personalized clinic preview (try: "Preview for Apex Clinic Pune")\n• Petroleum & Scientific ML, AI/Voice receptionists, shipcheck audits & Full-Stack Web\n• Transparent INR / USD pricing or sending a direct email to te.priyesh@gmail.com.',
       actions: [
         { label: 'Send Direct Enquiry ->', primary: true, onClick: () => appendInlineEnquiryForm(raw) },
         { label: 'Hospital Compliance Page', href: HC_REL_PATH },
@@ -631,7 +719,6 @@
     };
   }
 
-  /* ── Optional Future Live LLM Hook (keeps ₹0 built-in brain as instant default) */
   async function handleUserMessage(text, fromVoice) {
     const clean = String(text || '').trim();
     if (!clean) return;
@@ -659,7 +746,7 @@
     setTimeout(() => {
       addBotMsg(res.text, res.actions, res.speak || res.text);
       if (res.showForm) appendInlineEnquiryForm();
-    }, fromVoice ? 120 : 180);
+    }, fromVoice ? 110 : 170);
   }
 
   /* ── Language & UI State Sync ──────────────────────────────────────────── */
@@ -691,10 +778,10 @@
     renderChips();
     if (announce && msgsEl.children.length) {
       const msg = lang === 'mr'
-        ? 'भाषा मराठी केली आहे. आता तुम्ही मराठीत टाइप किंवा बोलून प्रश्न विचारू शकता.'
+        ? 'भाषा मराठी केली आहे. आता तुम्ही केलीला मराठीत टाइप किंवा बोलून प्रश्न विचारू शकता.'
         : lang === 'hi'
-          ? 'भाषा हिंदी सेट कर दी गई है। अब आप हिंदी में टाइप या बोलकर पूछ सकते हैं।'
-          : 'Switched to English. Type or tap the microphone to talk with me.';
+          ? 'भाषा हिंदी सेट कर दी गई है। अब आप केली से हिंदी में टाइप या बोलकर बात कर सकते हैं।'
+          : 'Switched to English! Type or tap the microphone to talk with me.';
       addBotMsg(msg);
     }
   }
@@ -710,7 +797,7 @@
           : pageKind === 'healthcare'
             ? UI[lang].welcomeHC
             : UI[lang].welcomeHome;
-        addBotMsg(greet, null, false); // Don't auto-talk on silent open; talks back on every reply!
+        addBotMsg(greet, null, true); // Warm friendly spoken welcome when user opens Ask Kelly!
       }
       setTimeout(() => inputEl?.focus(), 60);
     } else {
@@ -748,8 +835,11 @@
     if (e.key === 'Escape' && isOpen) setOpen(false);
   });
 
-  // Expose reusable direct email helper for page forms
-  window.PKDirectMail = { send: sendDirectEmail, email: EMAIL };
+  window.PKDirectMail = {
+    send: async payload => (await sendDirectEmail(payload)).ok,
+    sendDetailed: sendDirectEmail,
+    email: EMAIL,
+  };
 
   setLang(lang, false);
 })();

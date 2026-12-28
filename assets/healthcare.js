@@ -16,6 +16,20 @@
   window.addEventListener('scroll', updateScrollProgress, { passive: true });
   updateScrollProgress();
 
+  // Smooth scroll reveal across compliance sections and cards
+  const revealEls = document.querySelectorAll('section.block, .card, .matrix-2 .cell, .matrix-3 .cell');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('in-view');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.08 });
+    revealEls.forEach(el => { el.classList.add('reveal'); io.observe(el); });
+  }
+
   const cursor = document.getElementById('cursorMain');
   if (cursor && window.matchMedia('(pointer: fine)').matches) {
     let cx = -100, cy = -100, tx = -100, ty = -100;

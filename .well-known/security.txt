@@ -1,0 +1,4 @@
+Contact: mailto:te.priyesh@gmail.com
+Canonical: https://priyeshskulkarni.github.io/.well-known/security.txt
+Preferred-Languages: en, mr, hi
+Expires: 2028-12-31T23:59:00.000Z

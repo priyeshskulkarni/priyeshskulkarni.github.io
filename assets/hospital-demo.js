@@ -12,6 +12,19 @@
   window.addEventListener('scroll', updateScrollProgress, { passive: true });
   updateScrollProgress();
 
+  // Smooth scroll reveal across demo sections
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('in-view');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.06 });
+    document.querySelectorAll('section.block').forEach(el => { el.classList.add('reveal'); io.observe(el); });
+  }
+
   const I18N = {
     en: {
       btn_print: 'Print Rate Card',
@@ -277,12 +290,13 @@
     },
   ];
 
-  // Safe URL personalization (?name=...&city=...&reg=...&lang=mr|hi|en) — textContent ONLY
+  // Safe URL personalization (?name=...&city=...&reg=...&lang=mr|hi|en) — stripped & textContent ONLY
+  const cleanParam = (v, max) => String(v || '').replace(/[\u0000-\u001F\u007F<>]/g, '').trim().slice(0, max);
   const params = new URLSearchParams(window.location.search);
   const state = {
-    name: (params.get('name') || 'Sahyadri Care Multi-Specialty Hospital').trim().slice(0, 80) || 'Sahyadri Care Multi-Specialty Hospital',
-    city: (params.get('city') || 'Kothrud, Pune').trim().slice(0, 60) || 'Kothrud, Pune',
-    reg: (params.get('reg') || 'MH REG. DEMO-2026-PNQ').trim().slice(0, 40) || 'MH REG. DEMO-2026-PNQ',
+    name: cleanParam(params.get('name'), 80) || 'Sahyadri Care Multi-Specialty Hospital',
+    city: cleanParam(params.get('city'), 60) || 'Kothrud, Pune',
+    reg: cleanParam(params.get('reg'), 40) || 'MH REG. DEMO-2026-PNQ',
   };
   let lang = I18N[params.get('lang')] ? params.get('lang') : 'en';
 
@@ -462,7 +476,12 @@
       list.appendChild(p);
     }
 
-    if (totalEl) totalEl.textContent = `₹${grandTotal.toLocaleString('en-IN')}`;
+    if (totalEl) {
+      totalEl.textContent = `₹${grandTotal.toLocaleString('en-IN')}`;
+      totalEl.classList.remove('est-pulse');
+      void totalEl.offsetWidth;
+      totalEl.classList.add('est-pulse');
+    }
     if (countEl) countEl.textContent = `${totalCount} item${totalCount === 1 ? '' : 's'}`;
     if (printBtn) printBtn.disabled = cart.size === 0;
   }
