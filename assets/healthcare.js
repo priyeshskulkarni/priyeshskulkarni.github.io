@@ -2,7 +2,119 @@
 
 (() => {
   const WHATSAPP_NUM = '917030079638';
+  const DEMO_REL_PATH = 'hospital-demo.html';
+  const LIVE_DEMO_ORIGIN = 'https://priyeshskulkarni.github.io/hospital-demo.html';
 
+  /* ── 1. Scroll Progress + Glowing Lavender Cursor ──────────────────────── */
+  const progressBar = document.getElementById('scrollProgress');
+  function updateScrollProgress() {
+    if (!progressBar) return;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+    progressBar.style.width = `${pct.toFixed(2)}%`;
+  }
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  updateScrollProgress();
+
+  const cursor = document.getElementById('cursorMain');
+  if (cursor && window.matchMedia('(pointer: fine)').matches) {
+    let cx = -100, cy = -100, tx = -100, ty = -100;
+    window.addEventListener('mousemove', e => {
+      tx = e.clientX;
+      ty = e.clientY;
+      cursor.classList.add('visible');
+    }, { passive: true });
+    window.addEventListener('mouseleave', () => cursor.classList.remove('visible'));
+    const hoverables = 'a, button, input, select, summary, label.consent-label';
+    document.addEventListener('mouseover', e => {
+      if (e.target && e.target.closest && e.target.closest(hoverables)) cursor.classList.add('expanded');
+    });
+    document.addEventListener('mouseout', e => {
+      if (e.target && e.target.closest && e.target.closest(hoverables)) cursor.classList.remove('expanded');
+    });
+    (function loopCursor() {
+      cx += (tx - cx) * 0.22;
+      cy += (ty - cy) * 0.22;
+      const half = cursor.classList.contains('expanded') ? 29 : 17;
+      cursor.style.transform = `translate3d(${(cx - half).toFixed(1)}px, ${(cy - half).toFixed(1)}px, 0)`;
+      requestAnimationFrame(loopCursor);
+    })();
+  }
+
+  /* ── 2. 5-Point Compliance Readiness Self-Audit Quiz ───────────────────── */
+  const quizChecks = Array.from(document.querySelectorAll('.quiz-check'));
+  const quizScoreNum = document.getElementById('quizScoreNum');
+  const quizMeterFill = document.getElementById('quizMeterFill');
+  const quizMeterBar = document.getElementById('quizMeterBar');
+  const quizBadge = document.getElementById('quizBadge');
+  const quizSummary = document.getElementById('quizSummary');
+  const quizGapList = document.getElementById('quizGapList');
+  const quizWaBtn = document.getElementById('quizWhatsappBtn');
+
+  function renderQuiz() {
+    if (!quizChecks.length) return;
+    let score = 0;
+    const missing = [];
+    quizChecks.forEach(cb => {
+      if (cb.checked) score += Number(cb.dataset.weight || 0);
+      else missing.push(cb.dataset.gap || '');
+    });
+
+    if (quizScoreNum) quizScoreNum.textContent = `${score}%`;
+    if (quizMeterFill) quizMeterFill.style.width = `${score}%`;
+    if (quizMeterBar) quizMeterBar.setAttribute('aria-valuenow', String(score));
+
+    if (score === 100) {
+      quizBadge.textContent = 'BILL 2026 READY';
+      quizSummary.textContent = 'All 5 core website disclosures and DPDP safeguards are covered. Optional upgrade: add a 24/7 AI Phone Receptionist to capture missed calls.';
+    } else if (score >= 60) {
+      quizBadge.textContent = 'PARTIAL COMPLIANCE';
+      quizSummary.textContent = `You have ${score}% coverage, with ${missing.length} remaining statutory requirement${missing.length > 1 ? 's' : ''} to close before Gazette enforcement.`;
+    } else {
+      quizBadge.textContent = 'HIGH COMPLIANCE GAP';
+      quizSummary.textContent = `Current readiness is ${score}%. Closing the ${missing.length} items below takes 24 to 48 hours and prevents rate-display or DPDP exposure.`;
+    }
+
+    if (quizGapList) {
+      quizGapList.innerHTML = '';
+      if (!missing.length) {
+        const li = document.createElement('li');
+        li.textContent = 'Zero critical website gaps detected. Keep reception rates synced whenever fees change.';
+        quizGapList.appendChild(li);
+      } else {
+        missing.forEach(item => {
+          const li = document.createElement('li');
+          li.textContent = item;
+          quizGapList.appendChild(li);
+        });
+      }
+    }
+
+    if (quizWaBtn) {
+      const gapText = missing.length ? ` Missing: ${missing.slice(0, 3).join('; ')}.` : '';
+      const msg = `Hi Priyesh, our facility scored ${score}% on the Maharashtra Bill 2026 readiness quiz.${gapText} Please share a trilingual preview and timeline.`;
+      quizWaBtn.href = `https://wa.me/${WHATSAPP_NUM}?text=${encodeURIComponent(msg)}`;
+    }
+  }
+
+  quizChecks.forEach(cb => cb.addEventListener('change', renderQuiz));
+  const quizResetBtn = document.getElementById('quizResetBtn');
+  if (quizResetBtn) {
+    quizResetBtn.addEventListener('click', () => {
+      quizChecks.forEach(cb => { cb.checked = false; });
+      renderQuiz();
+    });
+  }
+  const quizSampleBtn = document.getElementById('quizSampleBtn');
+  if (quizSampleBtn) {
+    quizSampleBtn.addEventListener('click', () => {
+      quizChecks.forEach((cb, idx) => { cb.checked = idx === 0; });
+      renderQuiz();
+    });
+  }
+  renderQuiz();
+
+  /* ── 3. Interactive Tier & Penalty Calculator ──────────────────────────── */
   const TIERS = {
     clinic: {
       title: 'Clinic / OPD / Day Care / Collection Centre',
@@ -116,16 +228,132 @@
   if (ruralCheck) ruralCheck.addEventListener('change', renderTier);
   renderTier();
 
+  /* ── 4. Live Personalized Preview Link Generator ───────────────────────── */
   const prevForm = document.getElementById('previewGenForm');
+  const prevName = document.getElementById('prevHospitalName');
+  const prevCity = document.getElementById('prevHospitalCity');
+  const prevReg = document.getElementById('prevHospitalReg');
+  const prevLang = document.getElementById('prevHospitalLang');
+  const shareUrlEl = document.getElementById('generatedShareUrl');
+  const copyUrlBtn = document.getElementById('copyPreviewUrlBtn');
+  const shareWaBtn = document.getElementById('sharePreviewWaBtn');
+
+  function buildPreviewQuery() {
+    const qs = new URLSearchParams();
+    const n = (prevName && prevName.value || '').trim();
+    const c = (prevCity && prevCity.value || '').trim();
+    const r = (prevReg && prevReg.value || '').trim();
+    const l = (prevLang && prevLang.value || 'en').trim();
+    if (n) qs.set('name', n);
+    if (c) qs.set('city', c);
+    if (r) qs.set('reg', r);
+    if (l && l !== 'en') qs.set('lang', l);
+    return qs.toString();
+  }
+
+  function updatePreviewLink() {
+    const q = buildPreviewQuery();
+    const fullUrl = q ? `${LIVE_DEMO_ORIGIN}?${q}` : LIVE_DEMO_ORIGIN;
+    if (shareUrlEl) shareUrlEl.textContent = fullUrl;
+    if (shareWaBtn) {
+      const facility = (prevName && prevName.value.trim()) || 'your hospital';
+      const txt = `Here is a live Marathi, Hindi & English Maharashtra Bill 2026 compliance preview prepared for ${facility}: ${fullUrl}`;
+      shareWaBtn.href = `https://wa.me/?text=${encodeURIComponent(txt)}`;
+    }
+  }
+
+  [prevName, prevCity, prevReg, prevLang].forEach(el => {
+    if (el) el.addEventListener('input', updatePreviewLink);
+    if (el) el.addEventListener('change', updatePreviewLink);
+  });
+  updatePreviewLink();
+
+  async function copyTextWithFeedback(text, btn) {
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        await navigator.clipboard.writeText(text);
+      } else {
+        const ta = document.createElement('textarea');
+        ta.value = text;
+        ta.style.position = 'fixed';
+        ta.style.opacity = '0';
+        document.body.appendChild(ta);
+        ta.select();
+        document.execCommand('copy');
+        ta.remove();
+      }
+      const orig = btn.textContent;
+      btn.textContent = 'Copied!';
+      setTimeout(() => { btn.textContent = orig; }, 1600);
+    } catch {
+      btn.textContent = 'Copy manually';
+    }
+  }
+
+  if (copyUrlBtn) {
+    copyUrlBtn.addEventListener('click', () => {
+      copyTextWithFeedback(shareUrlEl ? shareUrlEl.textContent : LIVE_DEMO_ORIGIN, copyUrlBtn);
+    });
+  }
+
   if (prevForm) {
     prevForm.addEventListener('submit', e => {
       e.preventDefault();
-      const name = (document.getElementById('prevHospitalName').value || '').trim();
-      const city = (document.getElementById('prevHospitalCity').value || '').trim();
-      const qs = new URLSearchParams();
-      if (name) qs.set('name', name);
-      if (city) qs.set('city', city);
-      window.location.href = `hospital-demo.html?${qs.toString()}`;
+      const q = buildPreviewQuery();
+      window.location.href = q ? `${DEMO_REL_PATH}?${q}` : DEMO_REL_PATH;
     });
   }
+
+  /* ── 5. Interactive Trilingual Statutory Wording Previewer ─────────────── */
+  const CLAUSES = {
+    en: {
+      charterTitle: 'Clause 11 — Rate & Itemised Billing Notice (English)',
+      charterBody: 'Standard consultation, diagnostic, and treatment charges are displayed transparently online and at the reception desk. No patient is charged above the published schedule for non-emergency optional services without prior written consent. A complete itemised bill is provided for every visit.',
+      dpdpTitle: 'DPDP Act, 2023 — Appointment Consent Clause (English)',
+      dpdpBody: 'I voluntarily give explicit consent under the Digital Personal Data Protection (DPDP) Act, 2023 for this clinical establishment to collect my name, phone number, and department selection over HTTPS strictly for appointment scheduling and care coordination. I may request erasure of my contact data at any time.',
+    },
+    mr: {
+      charterTitle: 'कलम ११ — दर पारदर्शकता व तपशीलवार बिल सूचना (मराठी)',
+      charterBody: 'ओपीडी तपासणी, पॅथॉलॉजी व उपचारांचे मानक दर आमच्या वेबसाइटवर आणि रिसेप्शन काउंटरवर एकसारखे प्रदर्शित केले आहेत. तातडीच्या नसलेल्या अतिरिक्त सेवेसाठी पूर्व लेखी संमतीशिवाय प्रदर्शित दरापेक्षा जास्त शुल्क आकारले जात नाही. प्रत्येक रुग्णास तपशीलवार (Itemised) बिल दिले जाते.',
+      dpdpTitle: 'DPDP कायदा २०२३ — ऑनलाइन अपॉइंटमेंट संमती (मराठी)',
+      dpdpBody: 'मी डिजिटल वैयक्तिक डेटा संरक्षण (DPDP) कायदा २०२३ अंतर्गत माझी स्पष्ट संमती देत आहे की माझे नाव, मोबाईल क्रमांक आणि विभागाची माहिती सुरक्षित HTTPS द्वारे केवळ अपॉइंटमेंट नोंदणी व रुग्णसेवेसाठी वापरली जावी. मी कधीही माझ्या डेटाच्या निवारणाची विनंती करू शकतो/शकते.',
+    },
+    hi: {
+      charterTitle: 'धारा 11 — दर पारदर्शिता एवं विस्तृत बिल सूचना (हिंदी)',
+      charterBody: 'परामर्श, जांच और उपचार की मानक दरें हमारी वेबसाइट और रिसेप्शन डेस्क पर एक समान प्रदर्शित की गई हैं। गैर-आपातकालीन वैकल्पिक सेवाओं के लिए पूर्व लिखित सहमति के बिना प्रदर्शित दर से अधिक शुल्क नहीं लिया जाता है। प्रत्येक विजिट पर संपूर्ण विस्तृत (Itemised) बिल प्रदान किया जाता है।',
+      dpdpTitle: 'DPDP अधिनियम 2023 — अपॉइंटमेंट सहमति खंड (हिंदी)',
+      dpdpBody: 'मैं डिजिटल व्यक्तिगत डेटा संरक्षण (DPDP) अधिनियम 2023 के तहत अपनी स्पष्ट सहमति देता/देती हूँ कि मेरा नाम, मोबाइल नंबर और विभाग की जानकारी सुरक्षित HTTPS पर केवल अपॉइंटमेंट शेड्यूल करने के लिए उपयोग की जाए। मैं किसी भी समय अपना डेटा हटाने का अनुरोध कर सकता/सकती हूँ।',
+    },
+  };
+
+  let clauseLang = 'en';
+  const charterTitleEl = document.getElementById('clauseCharterTitle');
+  const charterBodyEl = document.getElementById('clauseCharterBody');
+  const dpdpTitleEl = document.getElementById('clauseDpdpTitle');
+  const dpdpBodyEl = document.getElementById('clauseDpdpBody');
+
+  function renderClausePreview(lang) {
+    clauseLang = CLAUSES[lang] ? lang : 'en';
+    const d = CLAUSES[clauseLang];
+    if (charterTitleEl) charterTitleEl.textContent = d.charterTitle;
+    if (charterBodyEl) charterBodyEl.textContent = d.charterBody;
+    if (dpdpTitleEl) dpdpTitleEl.textContent = d.dpdpTitle;
+    if (dpdpBodyEl) dpdpBodyEl.textContent = d.dpdpBody;
+    document.querySelectorAll('[data-clause-lang]').forEach(btn => {
+      btn.classList.toggle('active', btn.dataset.clauseLang === clauseLang);
+    });
+  }
+
+  document.querySelectorAll('[data-clause-lang]').forEach(btn => {
+    btn.addEventListener('click', () => renderClausePreview(btn.dataset.clauseLang));
+  });
+  const copyCharterBtn = document.getElementById('copyCharterBtn');
+  if (copyCharterBtn) {
+    copyCharterBtn.addEventListener('click', () => copyTextWithFeedback(CLAUSES[clauseLang].charterBody, copyCharterBtn));
+  }
+  const copyDpdpBtn = document.getElementById('copyDpdpBtn');
+  if (copyDpdpBtn) {
+    copyDpdpBtn.addEventListener('click', () => copyTextWithFeedback(CLAUSES[clauseLang].dpdpBody, copyDpdpBtn));
+  }
+  renderClausePreview('en');
 })();

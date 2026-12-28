@@ -24,7 +24,9 @@
   <meta name="twitter:image" content="https://priyeshskulkarni.github.io/assets/og-card.png" />
 
   <link rel="stylesheet" href="assets/style.css" />
+  <noscript><style>.loading-container{display:none!important;}body.is-loading{overflow:auto!important;}</style></noscript>
   <script src="assets/home.js" defer></script>
+  <script src="assets/demos.js" defer></script>
 
   <!-- Structured Data (Person + ProfessionalService for Top SEO) -->
   <script type="application/ld+json">
@@ -69,8 +71,23 @@
   }
   </script>
 </head>
-<body>
-  <!-- Custom Glowing Lavender Orb Cursor -->
+<body class="is-loading">
+  <!-- 20-Language Kinetic Welcome Loading Screen (10 Foreign + 10 Indian Regional) -->
+  <div id="loadingContainer" class="loading-container" aria-hidden="true">
+    <div id="loadingScreen" class="loading-screen">
+      <div id="loadingWords" class="loading-words">
+        <div class="loading-word-row">
+          <span class="loading-dot" aria-hidden="true"></span>
+          <h2 id="loadingWord" class="loading-word">Welcome</h2>
+        </div>
+        <div id="loadingLangMeta" class="loading-lang-meta">01 / 20 · ENGLISH</div>
+      </div>
+      <div class="loading-skip-hint">CLICK OR PRESS ESC TO SKIP</div>
+    </div>
+  </div>
+
+  <!-- Scroll Progress Bar & Custom Glowing Sky-Blue Orb Cursor -->
+  <div id="scrollProgress" class="scroll-progress" aria-hidden="true"></div>
   <div id="cursorMain" class="cursor-main" aria-hidden="true"></div>
 
   <!-- Minimal Ambient Corner Orbs (Zero cartoons!) -->
@@ -296,13 +313,24 @@
       </div>
     </section>
 
-    <!-- 5. MY WORK (Full-bleed #363636 Hairline Alternating Real-Image Showcase) -->
+    <!-- 5. MY WORK (Full-bleed #1e2d3d Hairline Alternating Real-Image Showcase) -->
     <section class="work-section" id="work">
       <div class="work-top">
         <h2>My <span>Work</span></h2>
         <div class="work-controls">
           <button type="button" class="work-nav-btn" id="workPrev" aria-label="Scroll work left">←</button>
           <button type="button" class="work-nav-btn" id="workNext" aria-label="Scroll work right">→</button>
+        </div>
+      </div>
+
+      <!-- Interactive Live Demo Launchers -->
+      <div class="demo-launcher-strip">
+        <span class="eyebrow">Try Interactive Demos Live in Browser</span>
+        <div class="demo-pill-row">
+          <a class="demo-pill-btn" href="hospital-demo.html"><span class="live-dot"></span>Hospital Compliance (MR/HI/EN) ↗</a>
+          <button type="button" class="demo-pill-btn" data-open-demo="shipcheck"><span class="live-dot"></span>shipcheck Code Auditor</button>
+          <button type="button" class="demo-pill-btn" data-open-demo="voice"><span class="live-dot"></span>AI Voice Call Simulator</button>
+          <button type="button" class="demo-pill-btn" data-open-demo="petroleum"><span class="live-dot"></span>Drilling ROP Simulator</button>
         </div>
       </div>
 
@@ -317,6 +345,7 @@
       <div class="techstack-inner">
         <h2>TECH STACK</h2>
         <div class="pyramid-stack" id="pyramidStack"></div>
+        <div class="stack-detail-bar" id="stackDetailBar">Hover or click any technology logo above to see real project usage</div>
       </div>
     </section>
 
@@ -378,6 +407,121 @@
       </div>
     </footer>
   </main>
+
+  <!-- Interactive Live Demo 1: shipcheck Static Security & AI-Code Auditor -->
+  <dialog id="demoShipcheckModal" class="demo-modal" aria-labelledby="scModalTitle">
+    <div class="topline" style="margin-bottom:14px">
+      <div>
+        <span class="eyebrow">LIVE IN-BROWSER STATIC ENGINE · ZERO SERVER UPLOAD</span>
+        <h2 id="scModalTitle" style="font-size:20px;margin:4px 0 0;color:#fff">shipcheck — Production &amp; AI-Code Auditor</h2>
+      </div>
+      <button data-close type="button">Close</button>
+    </div>
+    <div class="bar" style="margin-bottom:12px">
+      <button type="button" class="button" data-sc-preset="vulnerable">Load Vulnerable AI API</button>
+      <button type="button" class="button" data-sc-preset="shell">Load Unsafe Subprocess</button>
+      <button type="button" class="button" data-sc-preset="clean">Load Hardened Code (100/100)</button>
+      <button type="button" class="primary" id="btnRunShipcheckDemo">Run Static Audit →</button>
+    </div>
+    <div class="demo-console-grid">
+      <textarea id="scCodeInput" class="code-box" spellcheck="false" aria-label="Code snippet to audit"></textarea>
+      <div class="card" style="padding:16px">
+        <div style="display:flex;justify-content:space-between;align-items:baseline">
+          <span class="eyebrow">Ship-Readiness Score</span>
+          <strong id="scScoreOut" class="mono" style="font-size:28px;color:var(--accentColor)">— / 100</strong>
+        </div>
+        <div class="meter-track"><div id="scScoreBar" class="meter-fill"></div></div>
+        <div id="scFindingsList" style="max-height:220px;overflow-y:auto;margin-top:10px"></div>
+        <div class="actions" style="margin-top:12px">
+          <a class="button" href="https://github.com/priyeshskulkarni/shipcheck" target="_blank" rel="noopener noreferrer">Full Python Repo ↗</a>
+          <button type="button" class="primary" data-demo-hire="Codebase Security Audit &amp; Bug Rescue">Audit My Repo</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Interactive Live Demo 2: AI Inbound Voice Receptionist (Twilio ConversationRelay Simulator) -->
+  <dialog id="demoVoiceModal" class="demo-modal" aria-labelledby="voiceModalTitle">
+    <div class="topline" style="margin-bottom:14px">
+      <div>
+        <span class="eyebrow">TWILIO CONVERSATIONRELAY · STREAMING LLM · BARGE-IN</span>
+        <h2 id="voiceModalTitle" style="font-size:20px;margin:4px 0 0;color:#fff">AI Inbound Phone Receptionist Simulator</h2>
+      </div>
+      <div class="actions">
+        <label class="consent-label" style="font-size:12px;margin:0"><input type="checkbox" id="voiceAudioToggle" /><span>Browser Voice</span></label>
+        <button data-close type="button">Close</button>
+      </div>
+    </div>
+    <div class="demo-console-grid">
+      <div>
+        <div style="display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;padding:10px 14px;border:1px solid var(--line);border-radius:10px;background:#050a11">
+          <div>
+            <span class="mono mini" id="voiceCallState" style="color:#34d399">● CALL ACTIVE · +91 / US LINE</span>
+            <div class="muted mini" id="voiceLatencyMeta">First token: 310 ms · Turn: 640 ms</div>
+          </div>
+          <div class="wave-bars" id="voiceWaveBars"><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </div>
+        <div class="call-transcript" id="voiceTranscript"></div>
+      </div>
+      <div class="card" style="padding:16px;display:grid;gap:10px">
+        <span class="eyebrow">Test Real Caller Scenarios</span>
+        <button type="button" class="button" data-voice-step="pricing">1. "How much does an OPD visit cost?"</button>
+        <button type="button" class="button" data-voice-step="barge">2. Interrupt Mid-Sentence (Test Barge-In)</button>
+        <button type="button" class="button" data-voice-step="book">3. "Book tomorrow 10:00 AM for Rajesh Patil"</button>
+        <button type="button" class="button" id="btnResetVoice">Reset Call Session</button>
+        <div style="border-top:1px solid var(--line);padding-top:10px;margin-top:4px">
+          <div class="eyebrow" style="margin-bottom:6px">Booked Leads (SQLite Atomic)</div>
+          <div id="voiceLeadsBox" class="mono mini muted">No bookings yet — click Step 3 above.</div>
+        </div>
+        <button type="button" class="primary" data-demo-hire="AI Agent / Voice AI Phone Receptionist">Deploy for My Business →</button>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Interactive Live Demo 3: Physics-Informed Petroleum Drilling ROP Explorer -->
+  <dialog id="demoPetroModal" class="demo-modal" aria-labelledby="petroModalTitle">
+    <div class="topline" style="margin-bottom:14px">
+      <div>
+        <span class="eyebrow">SCIENTIFIC ML · ILLUSTRATIVE PHYSICS-INFORMED MODEL</span>
+        <h2 id="petroModalTitle" style="font-size:20px;margin:4px 0 0;color:#fff">Drilling Rate of Penetration (ROP) &amp; Mud Window Explorer</h2>
+      </div>
+      <button data-close type="button">Close</button>
+    </div>
+    <div class="demo-console-grid">
+      <div>
+        <canvas id="ropCanvas" class="rop-canvas" width="460" height="240"></canvas>
+        <div class="penalty-box" style="margin-top:12px;margin-bottom:0">
+          <div class="penalty-stat">
+            <span>PREDICTED ROP (FT/HR)</span>
+            <strong id="ropOutVal">48.2 ft/hr</strong>
+          </div>
+          <div class="penalty-stat">
+            <span>OVERBALANCE MARGIN (PSI)</span>
+            <strong id="marginOutVal">+420 psi (Safe)</strong>
+          </div>
+        </div>
+      </div>
+      <div class="card slider-group" style="padding:18px">
+        <div class="slider-row">
+          <header><span>Weight on Bit (WOB)</span><strong id="wobVal">28 klbf</strong></header>
+          <input id="slWob" type="range" min="10" max="55" value="28" />
+        </div>
+        <div class="slider-row">
+          <header><span>Rotary Speed (RPM)</span><strong id="rpmVal">120 rpm</strong></header>
+          <input id="slRpm" type="range" min="50" max="200" value="120" />
+        </div>
+        <div class="slider-row">
+          <header><span>Mud Weight (ECD)</span><strong id="mudVal">11.4 ppg</strong></header>
+          <input id="slMud" type="range" min="9.5" max="14.5" step="0.1" value="11.4" />
+        </div>
+        <p class="muted mini" style="margin:2px 0">Illustrative Bourgoyne-Young inspired educational curve (no confidential research data). Adjust parameters to inspect real-time ROP vs. differential sticking/kick window.</p>
+        <div class="actions">
+          <a class="button" href="https://github.com/priyeshskulkarni/physics-informed-drilling-ml" target="_blank" rel="noopener noreferrer">View GitHub Repo ↗</a>
+          <button type="button" class="primary" data-demo-hire="Petroleum / Energy / Scientific ML">Consult on SciML</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
 
   <!-- Project Enquiry Dialog -->
   <dialog id="contact-dialog" aria-labelledby="dlgTitle">

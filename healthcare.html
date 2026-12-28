@@ -88,6 +88,13 @@
   </script>
 </head>
 <body>
+  <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
+  <div class="ambient-orbs" aria-hidden="true">
+    <div class="landing-circle1"></div>
+    <div class="landing-circle2"></div>
+  </div>
+  <div class="cursor-main" id="cursorMain" aria-hidden="true"></div>
+
   <header class="nav">
     <div class="wrap nav-inner">
       <a class="brand" href="index.html">
@@ -96,10 +103,11 @@
       </a>
       <nav class="navlinks" aria-label="Healthcare navigation">
         <a href="index.html">← Portfolio</a>
+        <a href="#readiness">Readiness Quiz</a>
         <a href="#calculator">Penalty Checker</a>
+        <a href="#preview-gen">Preview Builder</a>
         <a href="#requirements">Specification</a>
         <a href="#packages">Pricing</a>
-        <a href="#faq">FAQ</a>
         <a href="hospital-demo.html" class="nav-accent">Live Demo ↗</a>
       </nav>
       <div class="actions">
@@ -109,7 +117,7 @@
     </div>
   </header>
 
-  <main>
+  <main style="position:relative;z-index:2">
     <section class="page-head">
       <div class="wrap">
         <div class="eyebrow">Maharashtra Clinical Establishments Bill, 2026 · DPDP Act, 2023</div>
@@ -117,19 +125,79 @@
         <p class="lead">Engineered in Pune for Clause 11 rate transparency (Marathi, Hindi, English), Doctor NMC/MMC verification QR codes, synced reception print cards, and DPDP Act HTTPS patient consent — delivered in 24 to 48 hours.</p>
         <div class="actions">
           <a class="button primary" href="hospital-demo.html">Inspect Live Trilingual Demo ↗</a>
-          <a class="button" href="https://wa.me/917030079638?text=Hi%20Priyesh%2C%20please%20share%20a%20free%20trilingual%20preview%20for%20our%20hospital%2Fclinic." target="_blank" rel="noopener noreferrer">Request Free Preview (+91 7030079638)</a>
-          <a class="button" href="mailto:te.priyesh@gmail.com?subject=Maharashtra%20Hospital%20Website%20Compliance%20Enquiry">te.priyesh@gmail.com</a>
+          <a class="button" href="#readiness">Run 30-Second Compliance Quiz ↓</a>
+          <a class="button" href="https://wa.me/917030079638?text=Hi%20Priyesh%2C%20please%20share%20a%20free%20trilingual%20preview%20for%20our%20hospital%2Fclinic." target="_blank" rel="noopener noreferrer">WhatsApp +91 7030079638</a>
         </div>
       </div>
     </section>
 
     <div class="wrap">
-      <!-- 01 / Interactive Tier & Penalty Reference -->
+      <!-- 01 / Interactive 5-Point Compliance Readiness Self-Audit -->
+      <section class="block" id="readiness">
+        <div class="block-head">
+          <div>
+            <div class="eyebrow">01 / Interactive Self-Audit</div>
+            <h2>Check your clinic or hospital’s Bill 2026 readiness score.</h2>
+          </div>
+          <p>Tick what your facility already has live online to calculate compliance coverage and identify immediate gaps.</p>
+        </div>
+
+        <div class="calc-grid">
+          <div class="card" style="display:grid;gap:12px">
+            <h3 style="font-size:16px;margin:0 0 4px">5-Point Statutory Website Checklist</h3>
+            <label class="consent-label">
+              <input type="checkbox" class="quiz-check" data-weight="25" data-gap="Searchable HTML rate schedule (no scanned PDFs)" />
+              <span class="small"><strong>Web-Text Rate Card (+25%)</strong> — Consultation, diagnostic, and ward fees published as readable HTML text on HTTPS (not scanned PDF/images).</span>
+            </label>
+            <label class="consent-label">
+              <input type="checkbox" class="quiz-check" data-weight="25" data-gap="Marathi, Hindi & English rate card + Patients' Rights Charter" />
+              <span class="small"><strong>Trilingual Disclosures (+25%)</strong> — Rates and Patients’ Rights Charter switch cleanly across Marathi, Hindi, and English.</span>
+            </label>
+            <label class="consent-label">
+              <input type="checkbox" class="quiz-check" data-weight="15" data-gap="Single-source sync between website and physical reception board" />
+              <span class="small"><strong>Reception Parity (+15%)</strong> — Online rates stay 100% synced with the physical reception desk rate board.</span>
+            </label>
+            <label class="consent-label">
+              <input type="checkbox" class="quiz-check" data-weight="20" data-gap="Doctor NMC/MMC verification QR codes" />
+              <span class="small"><strong>Doctor QR Verification (+20%)</strong> — Scannable QR codes alongside every doctor’s name and MMC/NMC registration ID.</span>
+            </label>
+            <label class="consent-label">
+              <input type="checkbox" class="quiz-check" data-weight="15" data-gap="DPDP Act 2023 explicit patient consent on appointment forms" />
+              <span class="small"><strong>DPDP Act Privacy &amp; Consent (+15%)</strong> — Online forms enforce HTTPS, show a privacy notice, and capture explicit patient consent.</span>
+            </label>
+            <div class="actions" style="margin-top:4px">
+              <button type="button" id="quizResetBtn" class="btn-mini">Reset All</button>
+              <button type="button" id="quizSampleBtn" class="btn-mini">Simulate Typical Clinic (25%)</button>
+            </div>
+          </div>
+
+          <div class="card">
+            <div style="display:flex;justify-content:space-between;align-items:baseline;gap:12px;flex-wrap:wrap">
+              <span class="pill-tag" id="quizBadge">HIGH COMPLIANCE GAP</span>
+              <span class="mono" id="quizScoreNum" style="font-size:26px;font-weight:700;color:var(--accentColor)">0%</span>
+            </div>
+            <div class="meter-track" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="quizMeterBar">
+              <div class="meter-fill" id="quizMeterFill"></div>
+            </div>
+            <p class="muted small" id="quizSummary" style="margin:6px 0 12px"></p>
+
+            <div class="eyebrow" style="margin:12px 0 8px">Action Items Needed</div>
+            <ul class="spec-list" id="quizGapList"></ul>
+
+            <div class="actions" style="margin-top:16px">
+              <a id="quizWhatsappBtn" class="button primary" href="#" target="_blank" rel="noopener noreferrer">Fix These Gaps in 24–48h →</a>
+              <a class="button" href="#preview-gen">Build Free Preview ↓</a>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <!-- 02 / Interactive Tier & Penalty Reference -->
       <section class="block" id="calculator">
         <div class="block-head">
           <div>
-            <div class="eyebrow">01 / Tier Assessment</div>
-            <h2>Penalty exposure &amp; compliance checklist by facility size.</h2>
+            <div class="eyebrow">02 / Tier Assessment</div>
+            <h2>Penalty exposure &amp; compliance scope by facility size.</h2>
           </div>
           <p>Select your facility category to view statutory caps under the Bill and recommended implementation scope.</p>
         </div>
@@ -189,25 +257,40 @@
         </div>
       </section>
 
-      <!-- Instant Personalized Demo Generator -->
-      <section class="block" style="padding:36px 0">
+      <!-- Instant Personalized Demo Link Generator -->
+      <section class="block" id="preview-gen" style="padding:40px 0">
         <div class="card">
-          <div class="eyebrow">Live Preview Generator</div>
-          <h3 style="font-size:18px;margin:6px 0 6px">Preview any clinic or hospital name in Marathi, Hindi &amp; English</h3>
-          <p class="muted small" style="margin:0 0 14px">Enter a facility name and city below to generate a customized trilingual compliance preview URL instantly.</p>
-          <form id="previewGenForm" class="rate-toolbar" style="margin-bottom:0">
-            <input id="prevHospitalName" type="text" maxlength="70" placeholder="e.g. Sahyadri Dental &amp; Implant Clinic" required />
-            <input id="prevHospitalCity" type="text" maxlength="50" placeholder="e.g. Kothrud, Pune" />
-            <button type="submit" class="primary">Open Preview →</button>
+          <div class="eyebrow">Live Personalized Preview Builder</div>
+          <h3 style="font-size:20px;margin:6px 0 6px">Generate a customized Marathi, Hindi &amp; English demo link for any facility</h3>
+          <p class="muted small" style="margin:0 0 14px">Enter any clinic or hospital name below to preview how it looks live — or copy the permanent HTTPS link to share with decision-makers via email or WhatsApp.</p>
+
+          <form id="previewGenForm" style="display:grid;gap:12px">
+            <div class="rate-toolbar" style="margin-bottom:0">
+              <input id="prevHospitalName" type="text" maxlength="70" placeholder="Hospital / Clinic Name (e.g. Sahyadri Dental & Implant Clinic)" value="Sahyadri Care Multi-Specialty Hospital" required />
+              <input id="prevHospitalCity" type="text" maxlength="50" placeholder="Area & City (e.g. Kothrud, Pune)" value="Kothrud, Pune" />
+              <input id="prevHospitalReg" type="text" maxlength="40" placeholder="Reg. No. (optional)" value="MH-PNQ-2026-DEMO" style="max-width:210px" />
+              <select id="prevHospitalLang" aria-label="Initial language">
+                <option value="mr">Start in मराठी (Marathi)</option>
+                <option value="en" selected>Start in English</option>
+                <option value="hi">Start in हिंदी (Hindi)</option>
+              </select>
+            </div>
+
+            <div class="share-url-box">
+              <code id="generatedShareUrl">https://priyeshskulkarni.github.io/hospital-demo.html</code>
+              <button type="button" id="copyPreviewUrlBtn" class="btn-mini">Copy Link</button>
+              <a id="sharePreviewWaBtn" class="button btn-mini" href="#" target="_blank" rel="noopener noreferrer">Share WhatsApp</a>
+              <button type="submit" class="primary btn-mini">Open Live Preview →</button>
+            </div>
           </form>
         </div>
       </section>
 
-      <!-- 02 / Technical Specification -->
+      <!-- 03 / Technical Specification + Interactive Trilingual Statutory Previewer -->
       <section class="block" id="requirements">
         <div class="block-head">
           <div>
-            <div class="eyebrow">02 / Compliance Specification</div>
+            <div class="eyebrow">03 / Compliance Specification</div>
             <h2>Engineered around Clause 11 &amp; DPDP Act, 2023.</h2>
           </div>
         </div>
@@ -233,6 +316,38 @@
             <h3>HTTPS Encryption &amp; DPDP Act Consent</h3>
             <p>Strict TLS/HTTPS hosting, explicit patient consent notices on online appointment forms, no invasive ad trackers, and a CERT-In 6-hour cyber incident reporting SOP reference.</p>
           </article>
+        </div>
+
+        <!-- Interactive Trilingual Statutory Text Previewer -->
+        <div class="card" style="margin-top:22px" id="trilingual-preview">
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:14px;flex-wrap:wrap;margin-bottom:14px">
+            <div>
+              <div class="eyebrow">Interactive Statutory Wording Preview</div>
+              <h3 style="font-size:18px;margin:4px 0 0">Inspect &amp; copy Patients’ Rights Charter &amp; DPDP Consent in 3 languages</h3>
+            </div>
+            <div class="seg-toggle" role="group" aria-label="Charter preview language">
+              <button type="button" data-clause-lang="en" class="active">English</button>
+              <button type="button" data-clause-lang="mr">मराठी</button>
+              <button type="button" data-clause-lang="hi">हिंदी</button>
+            </div>
+          </div>
+
+          <div class="two">
+            <div class="dpdp-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+                <strong style="color:var(--text-strong)" id="clauseCharterTitle">Clause 11 — Rate &amp; Itemised Billing Notice</strong>
+                <button type="button" class="btn-mini" id="copyCharterBtn">Copy</button>
+              </div>
+              <p id="clauseCharterBody" style="margin:0;line-height:1.65"></p>
+            </div>
+            <div class="dpdp-box">
+              <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+                <strong style="color:var(--text-strong)" id="clauseDpdpTitle">DPDP Act, 2023 — Appointment Consent Clause</strong>
+                <button type="button" class="btn-mini" id="copyDpdpBtn">Copy</button>
+              </div>
+              <p id="clauseDpdpBody" style="margin:0;line-height:1.65"></p>
+            </div>
+          </div>
         </div>
       </section>
 
@@ -267,11 +382,11 @@
         </div>
       </section>
 
-      <!-- 03 / Pricing -->
+      <!-- 04 / Pricing -->
       <section class="block" id="packages">
         <div class="block-head">
           <div>
-            <div class="eyebrow">03 / Pricing</div>
+            <div class="eyebrow">04 / Pricing</div>
             <h2>Fixed-price packages with UPI / NEFT invoicing.</h2>
           </div>
           <p>50% advance to start · 50% balance only after testing your live trilingual site.</p>
@@ -333,11 +448,11 @@
         </div>
       </section>
 
-      <!-- 04 / SEO FAQ -->
+      <!-- 05 / SEO FAQ -->
       <section class="block" id="faq">
         <div class="block-head">
           <div>
-            <div class="eyebrow">04 / Frequently Asked Questions</div>
+            <div class="eyebrow">05 / Frequently Asked Questions</div>
             <h2>Key compliance &amp; technical questions answered.</h2>
           </div>
         </div>
@@ -379,7 +494,7 @@
     </div>
   </main>
 
-  <footer>
+  <footer style="position:relative;z-index:2">
     <div class="wrap footer-inner">
       <div>© 2026 Priyesh Shailesh Kulkarni · Pune, Maharashtra</div>
       <div class="actions" style="gap:16px">

@@ -5,7 +5,191 @@
   const EMAIL = 'te.priyesh@gmail.com';
   const ASSET_PREFIX = 'assets';
 
-  // 1. Custom Glowing Lavender Orb Cursor
+  // -1. 20-Language Welcome Preloader (10 Foreign + 10 Indian Regional + Curved Curtain Lift)
+  (function initWelcomePreloader() {
+    const container = document.getElementById('loadingContainer');
+    const screen = document.getElementById('loadingScreen');
+    const wordsWrap = document.getElementById('loadingWords');
+    const wordEl = document.getElementById('loadingWord');
+    const metaEl = document.getElementById('loadingLangMeta');
+    const heroContainer = document.querySelector('.landing-container');
+    if (!container || !screen || !wordEl) {
+      document.body.classList.remove('is-loading');
+      return;
+    }
+
+    const GREETINGS = [
+      // 10 Foreign Languages
+      { text: 'Welcome', lang: 'English · International' },
+      { text: 'Bienvenue', lang: 'French · International' },
+      { text: 'Bienvenido', lang: 'Spanish · International' },
+      { text: 'Willkommen', lang: 'German · International' },
+      { text: 'Benvenuto', lang: 'Italian · International' },
+      { text: 'Bem-vindo', lang: 'Portuguese · International' },
+      { text: 'ようこそ', lang: 'Japanese · International' },
+      { text: '환영합니다', lang: 'Korean · International' },
+      { text: 'أهلاً وسهلاً', lang: 'Arabic · International', rtl: true },
+      { text: 'Добро пожаловать', lang: 'Russian · International' },
+      // 10 Indian Regional Languages
+      { text: 'स्वागत है', lang: 'Hindi · Regional' },
+      { text: 'સ્વાગત છે', lang: 'Gujarati · Regional' },
+      { text: 'ਜੀ ਆਇਆਂ ਨੂੰ', lang: 'Punjabi · Regional' },
+      { text: 'স্বাগতম', lang: 'Bengali · Regional' },
+      { text: 'வரவேற்கிறோம்', lang: 'Tamil · Regional' },
+      { text: 'స్వాగతం', lang: 'Telugu · Regional' },
+      { text: 'ಸ್ವಾಗತ', lang: 'Kannada · Regional' },
+      { text: 'സ്വാഗതം', lang: 'Malayalam · Regional' },
+      { text: 'ସ୍ୱାଗତ', lang: 'Odia · Regional' },
+      { text: 'सुस्वागतम्', lang: 'Marathi · Maharashtra' },
+    ];
+
+    const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+    const skipParam = new URLSearchParams(window.location.search).get('no-intro') === '1';
+
+    let finished = false;
+    let exiting = false;
+    let stepTimer = null;
+    let swapTimer = null;
+
+    function finishLoader() {
+      if (finished) return;
+      finished = true;
+      clearTimeout(stepTimer);
+      clearTimeout(swapTimer);
+      container.classList.add('is-done');
+      document.body.classList.remove('is-loading');
+      if (heroContainer) {
+        heroContainer.style.transform = '';
+        heroContainer.style.opacity = '';
+        heroContainer.style.willChange = '';
+      }
+    }
+
+    if (reducedMotion || skipParam) {
+      finishLoader();
+      return;
+    }
+
+    // Prepare subtle synced hero lift
+    if (heroContainer) {
+      heroContainer.style.willChange = 'transform, opacity';
+      heroContainer.style.transform = 'translate3d(0, 68px, 0) scale(0.96)';
+      heroContainer.style.opacity = '0.25';
+    }
+
+    function runCurvedCurtainExit() {
+      if (exiting || finished) return;
+      exiting = true;
+      clearTimeout(stepTimer);
+      clearTimeout(swapTimer);
+
+      const duration = 900;
+      const start = performance.now();
+      const STEPS = 32;
+
+      function frame(now) {
+        if (finished) return;
+        const E = Math.min(1, (now - start) / duration);
+        const R = 1 - Math.pow(1 - E, 3); // cubic ease-out
+
+        const vw = window.innerWidth || 1280;
+        const vh = window.innerHeight || 720;
+        const maxCurve = Math.min(vw * 0.35, vh * 0.45);
+        const bow = maxCurve * (0.35 + 0.65 * Math.sin(E * Math.PI));
+        const baseBottom = vh * (1 - R) - bow * R;
+
+        const pts = ['0% 0%', '100% 0%'];
+        for (let i = STEPS; i >= 0; i--) {
+          const A = i / STEPS;
+          const xPct = (A * 100).toFixed(3);
+          const yPx = baseBottom + bow * 4 * A * (1 - A);
+          const yPct = ((yPx / vh) * 100).toFixed(3);
+          pts.push(`${xPct}% ${yPct}%`);
+        }
+        screen.style.clipPath = `polygon(${pts.join(', ')})`;
+
+        if (wordsWrap) {
+          const wordOp = E > 0.08 ? Math.max(0, 1 - (E - 0.08) * 3.5) : 1;
+          wordsWrap.style.opacity = wordOp.toFixed(3);
+          wordsWrap.style.transform = `translate(-50%, calc(-50% - ${(R * 54).toFixed(1)}px))`;
+        }
+        if (heroContainer) {
+          const yHero = (1 - R) * 68;
+          const scHero = 0.96 + 0.04 * R;
+          heroContainer.style.transform = `translate3d(0, ${yHero.toFixed(1)}px, 0) scale(${scHero.toFixed(4)})`;
+          heroContainer.style.opacity = (0.25 + 0.75 * R).toFixed(3);
+        }
+
+        if (E < 1) requestAnimationFrame(frame);
+        else finishLoader();
+      }
+      requestAnimationFrame(frame);
+    }
+
+    function showWord(idx) {
+      if (finished || exiting) return;
+      const item = GREETINGS[idx];
+      wordEl.textContent = item.text;
+      wordEl.dir = item.rtl ? 'rtl' : 'ltr';
+      if (metaEl) {
+        const num = String(idx + 1).padStart(2, '0');
+        metaEl.textContent = `${num} / ${GREETINGS.length} · ${item.lang}`;
+      }
+      wordEl.classList.remove('is-fading');
+
+      const isFirst = idx === 0;
+      const isLast = idx === GREETINGS.length - 1;
+
+      if (isLast) {
+        stepTimer = setTimeout(runCurvedCurtainExit, 360);
+        return;
+      }
+
+      const holdMs = isFirst ? 220 : 105;
+      stepTimer = setTimeout(() => {
+        if (finished || exiting) return;
+        wordEl.classList.add('is-fading');
+        swapTimer = setTimeout(() => showWord(idx + 1), 32);
+      }, holdMs);
+    }
+
+    // Allow instant skip by click or Escape key
+    container.addEventListener('click', runCurvedCurtainExit, { once: true });
+    window.addEventListener('keydown', e => {
+      if (e.key === 'Escape' && !finished) runCurvedCurtainExit();
+    });
+
+    // Hard failsafe so body can never remain locked
+    setTimeout(finishLoader, 5200);
+    showWord(0);
+  })();
+
+  // 0. Scroll Progress Bar + Smooth Reveal Observer + Subtle Stage Tilt
+  const scrollBar = document.getElementById('scrollProgress');
+  if (scrollBar) {
+    const updateScroll = () => {
+      const max = Math.max(1, document.documentElement.scrollHeight - window.innerHeight);
+      scrollBar.style.width = `${Math.min(100, (window.scrollY / max) * 100)}%`;
+    };
+    window.addEventListener('scroll', updateScroll, { passive: true });
+    updateScroll();
+  }
+
+  // Smooth scroll reveal across major sections
+  const revealTargets = document.querySelectorAll('.about-section, .whatIDO, .career-info-box, .work-top, .techstack-inner, .pricing-wrap, .cta-section');
+  if ('IntersectionObserver' in window) {
+    const io = new IntersectionObserver(entries => {
+      entries.forEach(en => {
+        if (en.isIntersecting) {
+          en.target.classList.add('in-view');
+          io.unobserve(en.target);
+        }
+      });
+    }, { threshold: 0.12 });
+    revealTargets.forEach(el => { el.classList.add('reveal'); io.observe(el); });
+  }
+
+  // 1. Custom Glowing Sky-Blue Orb Cursor
   const cursor = document.getElementById('cursorMain');
   if (cursor && window.matchMedia('(pointer: fine)').matches) {
     let cx = -100, cy = -100, tx = -100, ty = -100;
@@ -286,11 +470,56 @@
     workFlex.appendChild(ctaBox);
   }
 
+  // Drag-to-scroll on horizontal Work track for tactile desktop exploration
   const track = document.getElementById('workTrack');
   document.getElementById('workPrev')?.addEventListener('click', () => track?.scrollBy({ left: -520, behavior: 'smooth' }));
   document.getElementById('workNext')?.addEventListener('click', () => track?.scrollBy({ left: 520, behavior: 'smooth' }));
+  if (track) {
+    let down = false, startX = 0, startScroll = 0;
+    track.addEventListener('pointerdown', e => {
+      if (e.target.closest('a, button')) return;
+      down = true; startX = e.clientX; startScroll = track.scrollLeft;
+    });
+    window.addEventListener('pointermove', e => {
+      if (!down) return;
+      track.scrollLeft = startScroll - (e.clientX - startX);
+    }, { passive: true });
+    window.addEventListener('pointerup', () => { down = false; });
+  }
 
   // 7. TECH STACK — Inverted Pyramid of 30 REAL Official Brand SVG Logos (10 - 8 - 6 - 4 - 2)
+  const TECH_USAGE = {
+    python: 'Primary language · shipcheck security auditor, FastAPI Voice AI, 8 Petroleum ML repos, Revenue_OS',
+    fastapi: 'High-concurrency async APIs, Twilio WebSockets & live telemetry dashboards',
+    typescript: 'Production SaaS backends, strict type safety & modern React/Next.js interfaces',
+    javascript: 'Zero-dependency interactive web apps, ISO QR encoders & client-side compliance engines',
+    react: 'Component-driven SaaS UIs, real-time dashboards & responsive web portals',
+    nextjs: 'SEO-first web platforms, SSR landing pages & full-stack TypeScript deployments',
+    nodejs: 'API gateways, webhooks, automation scripts & real-time event pipelines',
+    kotlin: 'Native Android mobile application development & clean offline-first clients',
+    cplusplus: 'High-performance numerical simulation & computational modelling routines',
+    android: 'Production mobile builds, clinic companion tools & native device integrations',
+    pytorch: 'Deep learning & physics-informed neural networks for energy & industrial systems',
+    tensorflow: 'Predictive modelling, model calibration & industrial failure forecasting',
+    numpy: 'Vectorised scientific computing & subsurface engineering calculations',
+    pandas: 'Well-log data pipelines, structured analytics & clean dataset curation',
+    threejs: 'Interactive real-time 3D WebGL visualisations & live desktop command scenes',
+    html5: 'Semantic accessible markup, JSON-LD SEO & Clause 11 trilingual medical rate cards',
+    css3: 'Minimalist responsive design systems, dark/light themes & A4 @media print sheets',
+    tailwindcss: 'Rapid precision interface engineering for SaaS & startup MVPs',
+    aws: 'AWS Certified Cloud Practitioner · EC2, S3, IAM, HTTPS load balancers & cloud ops',
+    docker: 'Non-root hardened container builds, reproducible environments & healthchecks',
+    kubernetes: 'Container orchestration, rolling updates & resilient service scaling',
+    terraform: 'Infrastructure-as-code for repeatable, auditable cloud deployments',
+    githubactions: 'Automated unit test matrices, security linting & zero-downtime CI/CD',
+    linux: 'Server hardening, systemd services, reverse proxies & production diagnostics',
+    postgresql: 'Transactional relational schemas, indexing & multi-tenant SaaS backends',
+    sqlite: 'WAL-mode embedded local databases with atomic double-booking locks',
+    redis: 'Low-latency caching, rate-limiting & multi-worker WebSocket pub/sub',
+    git: 'Clean branch workflows, review-ready PRs & deterministic release tagging',
+    github: 'Open-source tooling (shipcheck, 8 Energy ML repos) & GitHub Pages HTTPS hosting',
+    vscode: 'Daily engineering environment with automated static checks & debugging',
+  };
   const DARK_ICONS = new Set(['nextjs', 'threejs', 'github', 'pandas']);
   const PYRAMID_ROWS = [
     [
@@ -314,22 +543,30 @@
   ];
 
   const pyrEl = document.getElementById('pyramidStack');
+  const stackBar = document.getElementById('stackDetailBar');
   if (pyrEl) {
     PYRAMID_ROWS.forEach(row => {
       const rDiv = document.createElement('div');
       rDiv.className = 'pyramid-row';
       row.forEach(([slug, label]) => {
-        const tile = document.createElement('div');
+        const tile = document.createElement('button');
+        tile.type = 'button';
         tile.className = 'tech-tile';
         const inv = DARK_ICONS.has(slug) ? ' class="icon-invert"' : '';
         tile.innerHTML = `<img src="${ASSET_PREFIX}/icons/${slug}.svg" alt="${label}"${inv} loading="lazy" /><span>${label}</span>`;
+        const showDetail = () => {
+          if (stackBar) stackBar.innerHTML = `<strong>${label}</strong><span>${TECH_USAGE[slug] || 'Production engineering stack'}</span>`;
+        };
+        tile.addEventListener('mouseenter', showDetail);
+        tile.addEventListener('focus', showDetail);
+        tile.addEventListener('click', showDetail);
         rDiv.appendChild(tile);
       });
       pyrEl.appendChild(rDiv);
     });
   }
 
-  // Subtle Animated Dark-Violet Wireframe Mesh behind Tech Stack
+  // Subtle Animated Sky-Blue Wireframe Mesh behind Tech Stack
   const wireCanvas = document.getElementById('techWireCanvas');
   if (wireCanvas) {
     const ctx = wireCanvas.getContext('2d');
@@ -344,7 +581,7 @@
       wt += 0.012;
       const w = wireCanvas.width, h = wireCanvas.height;
       ctx.clearRect(0, 0, w, h);
-      ctx.strokeStyle = 'rgba(127, 64, 255, 0.22)';
+      ctx.strokeStyle = 'rgba(56, 189, 248, 0.22)';
       ctx.lineWidth = 1;
       const cols = 16, rows = 9;
       for (let r = 0; r <= rows; r++) {
@@ -541,6 +778,12 @@
   });
   document.querySelectorAll('[data-close]').forEach(btn => {
     btn.addEventListener('click', () => btn.closest('dialog')?.close());
+  });
+  document.querySelectorAll('[data-demo-hire]').forEach(btn => {
+    btn.addEventListener('click', () => {
+      btn.closest('dialog')?.close();
+      openContact(btn.dataset.demoHire);
+    });
   });
 
   function readBrief() {

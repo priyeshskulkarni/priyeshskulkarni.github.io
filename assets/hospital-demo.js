@@ -1,9 +1,29 @@
 'use strict';
 
 (() => {
+  /* ── Top Scroll Progress ───────────────────────────────────────────────── */
+  const progressBar = document.getElementById('scrollProgress');
+  function updateScrollProgress() {
+    if (!progressBar) return;
+    const h = document.documentElement.scrollHeight - window.innerHeight;
+    const pct = h > 0 ? Math.min(100, Math.max(0, (window.scrollY / h) * 100)) : 0;
+    progressBar.style.width = `${pct.toFixed(2)}%`;
+  }
+  window.addEventListener('scroll', updateScrollProgress, { passive: true });
+  updateScrollProgress();
+
   const I18N = {
     en: {
       btn_print: 'Print Rate Card',
+      btn_admin: 'Edit Rates',
+      btn_close: 'Close ×',
+      btn_nmc: 'Open NMC Register ↗',
+      btn_copy_reg: 'Copy Reg. ID',
+      btn_copy_receipt: 'Copy Consent Receipt',
+      doc_modal_qual: 'Qualification',
+      doc_modal_reg: 'Registration Record',
+      doc_modal_path: 'Verification Path',
+      doc_modal_desc: 'Patients scan this QR code at reception or online to cross-check credentials on the official National Medical Commission (NMC) Indian Medical Register.',
       hero_badge: 'TRILINGUAL RATE TRANSPARENCY · DOCTOR QR · DPDP',
       hero_desc: 'Standard consultation, diagnostic, and treatment charges published identically online and at reception in Marathi, Hindi, and English.',
       cta_rates: 'Official Rate Card ↓',
@@ -24,10 +44,22 @@
       th_cat: 'Category',
       th_rate: 'Standard Fee (INR)',
       th_notes: 'Billing Note',
+      th_est: 'Estimate',
       rates_footer: 'Policy: No patient is charged above the displayed rate without prior written consent for non-emergency optional services. Itemised bills are provided for every visit.',
+      est_eyebrow: 'Clause 11 Estimator',
+      est_title: 'Transparent Itemised Bill',
+      est_sub: 'Click “+ Add” on any service to preview an exact pre-treatment bill in the selected language.',
+      est_total_lbl: 'Estimated Total',
+      est_policy: 'Zero hidden charges. Non-emergency extras require prior written consent.',
+      btn_print_est: 'Print Estimate',
+      btn_clear_est: 'Clear',
+      est_empty: 'No services selected yet. Click “+ Add” on any row in the rate table.',
+      btn_add: '+ Add',
+      btn_added: 'Added',
       doc_eyebrow: 'Maharashtra Health Directive · Verification',
       doc_title: 'Medical Team & Registration QR Codes',
-      doc_sub: 'Scan any QR code to verify qualifications and MMC/NMC registration details.',
+      doc_sub: 'Scan any QR code or click a doctor card to inspect NMC/MMC verification details.',
+      doc_verify_cta: 'Inspect Verification QR ↗',
       charter_eyebrow: 'Trilingual Statutory Disclosure',
       charter_title: 'Patients’ Rights Charter',
       charter_sub: 'Use the language switch in the top bar for English, मराठी, or हिंदी.',
@@ -44,6 +76,15 @@
     },
     mr: {
       btn_print: 'दरपत्रक प्रिंट करा',
+      btn_admin: 'दर बदला',
+      btn_close: 'बंद करा ×',
+      btn_nmc: 'NMC नोंदणी तपासा ↗',
+      btn_copy_reg: 'नोंदणी क्रमांक कॉपी करा',
+      btn_copy_receipt: 'संमती पावती कॉपी करा',
+      doc_modal_qual: 'शैक्षणिक पात्रता',
+      doc_modal_reg: 'नोंदणी क्रमांक',
+      doc_modal_path: 'पडताळणी प्रक्रिया',
+      doc_modal_desc: 'रुग्ण रिसेप्शनवर किंवा ऑनलाइन हा QR कोड स्कॅन करून अधिकृत NMC इंडियन मेडिकल रजिस्टरवर डॉक्टरांची पात्रता तपासू शकतात.',
       hero_badge: 'त्रिभाषिक दरपत्रक · डॉक्टर QR पडताळणी · DPDP सुरक्षित',
       hero_desc: 'तपासणी, पॅथॉलॉजी आणि उपचारांचे पारदर्शक दर आमच्या वेबसाइटवर आणि रिसेप्शन काउंटरवर मराठी, हिंदी आणि इंग्रजीमध्ये एकसारखे प्रदर्शित केले आहेत.',
       cta_rates: 'अधिकृत दरपत्रक ↓',
@@ -64,10 +105,22 @@
       th_cat: 'विभाग',
       th_rate: 'मानक शुल्क (₹)',
       th_notes: 'बिलिंग टीप',
+      th_est: 'अंदाज',
       rates_footer: 'धोरण: तातडीच्या नसलेल्या अतिरिक्त सेवेसाठी लेखी संमतीशिवाय प्रदर्शित दरापेक्षा जास्त शुल्क आकारले जात नाही. प्रत्येक रुग्णास तपशीलवार (Itemised) बिल दिले जाते.',
+      est_eyebrow: 'कलम ११ · बिल अंदाज',
+      est_title: 'पारदर्शक तपशीलवार बिल',
+      est_sub: 'उपचारापूर्वी अचूक बिल पाहण्यासाठी कोणत्याही सेवेपुढील “+ जोडा” क्लिक करा.',
+      est_total_lbl: 'अंदाजित एकूण शुल्क',
+      est_policy: 'कोणतेही छुपी शुल्क नाही. अतिरिक्त सेवेसाठी पूर्व लेखी संमती आवश्यक.',
+      btn_print_est: 'बिल प्रिंट करा',
+      btn_clear_est: 'पुसा',
+      est_empty: 'कोणतीही सेवा निवडलेली नाही. वरील दरपत्रकातून “+ जोडा” क्लिक करा.',
+      btn_add: '+ जोडा',
+      btn_added: 'जोडले',
       doc_eyebrow: 'महाराष्ट्र आरोग्य निर्देश · पडताळणी',
       doc_title: 'वैद्यकीय तज्ज्ञ आणि नोंदणी QR कोड',
-      doc_sub: 'डॉक्टरांचा MMC/NMC नोंदणी क्रमांक आणि पात्रता तपासण्यासाठी QR कोड स्कॅन करा.',
+      doc_sub: 'डॉक्टरांचा MMC/NMC नोंदणी क्रमांक तपासण्यासाठी QR कोड स्कॅन करा किंवा कार्ड क्लिक करा.',
+      doc_verify_cta: 'नोंदणी QR तपासा ↗',
       charter_eyebrow: 'अनिवार्य त्रिभाषिक माहिती',
       charter_title: 'रुग्णांचे हक्क सनद (Patients’ Rights Charter)',
       charter_sub: 'मराठी, हिंदी किंवा इंग्रजीमध्ये वाचण्यासाठी वर भाषा निवडा.',
@@ -84,6 +137,15 @@
     },
     hi: {
       btn_print: 'दर सूची प्रिंट करें',
+      btn_admin: 'दरें बदलें',
+      btn_close: 'बंद करें ×',
+      btn_nmc: 'NMC रजिस्टर देखें ↗',
+      btn_copy_reg: 'रजिस्ट्रेशन कॉपी करें',
+      btn_copy_receipt: 'सहमति रसीद कॉपी करें',
+      doc_modal_qual: 'शैक्षणिक योग्यता',
+      doc_modal_reg: 'पंजीकरण विवरण',
+      doc_modal_path: 'सत्यापन प्रक्रिया',
+      doc_modal_desc: 'मरीज रिसेप्शन पर या ऑनलाइन इस QR कोड को स्कैन करके आधिकारिक NMC इंडियन मेडिकल रजिस्टर पर डॉक्टर की योग्यता सत्यापित कर सकते हैं।',
       hero_badge: 'त्रिभाषी दर पारदर्शिता · डॉक्टर QR सत्यापन · DPDP सुरक्षित',
       hero_desc: 'परामर्श, जांच और उपचार की स्पष्ट दरें हमारी वेबसाइट और रिसेप्शन डेस्क पर मराठी, हिंदी और अंग्रेजी में एक समान प्रदर्शित की जाती हैं।',
       cta_rates: 'आधिकारिक दर सूची ↓',
@@ -104,10 +166,22 @@
       th_cat: 'श्रेणी',
       th_rate: 'मानक शुल्क (₹)',
       th_notes: 'बिलिंग नोट',
+      th_est: 'अनुमान',
       rates_footer: 'नीति: गैर-आपातकालीन अतिरिक्त सेवाओं के लिए लिखित सहमति के बिना प्रदर्शित दर से अधिक शुल्क नहीं लिया जाता। हर विजिट पर विस्तृत (Itemised) बिल दिया जाता है।',
+      est_eyebrow: 'धारा 11 · बिल अनुमानक',
+      est_title: 'पारदर्शी विस्तृत बिल',
+      est_sub: 'उपचार से पहले अनुमानित बिल देखने के लिए किसी भी सेवा पर “+ जोड़ें” क्लिक करें।',
+      est_total_lbl: 'अनुमानित कुल राशि',
+      est_policy: 'कोई छिपा शुल्क नहीं। अतिरिक्त सेवा के लिए पूर्व लिखित सहमति आवश्यक है।',
+      btn_print_est: 'अनुमान प्रिंट करें',
+      btn_clear_est: 'साफ़ करें',
+      est_empty: 'अभी कोई सेवा चुनी नहीं गई है। दर तालिका से “+ जोड़ें” क्लिक करें।',
+      btn_add: '+ जोड़ें',
+      btn_added: 'जोड़ा गया',
       doc_eyebrow: 'महाराष्ट्र स्वास्थ्य निर्देश · सत्यापन',
       doc_title: 'चिकित्सा टीम और पंजीकरण QR कोड',
-      doc_sub: 'डॉक्टर का MMC/NMC पंजीकरण नंबर और डिग्री सत्यापित करने के लिए QR कोड स्कैन करें।',
+      doc_sub: 'डॉक्टर का MMC/NMC पंजीकरण सत्यापित करने के लिए QR कोड स्कैन करें या कार्ड पर क्लिक करें।',
+      doc_verify_cta: 'सत्यापन QR देखें ↗',
       charter_eyebrow: 'अनिवार्य त्रिभाषी प्रकटीकरण',
       charter_title: 'रोगी अधिकार चार्टर (Patients’ Rights Charter)',
       charter_sub: 'अंग्रेजी, मराठी या हिंदी में पढ़ने के लिए ऊपर भाषा बदलें।',
@@ -124,7 +198,7 @@
     },
   };
 
-  const RATES = [
+  const DEFAULT_RATES = [
     { code: 'OPD-01', cat: 'opd', fee: 500, en: 'General Physician Consultation', mr: 'जनरल फिजिशियन तपासणी (ओपीडी)', hi: 'जनरल फिजिशियन परामर्श (ओपीडी)', note_en: 'Valid 7 days follow-up', note_mr: '७ दिवस फॉलो-अप वैध', note_hi: '7 दिन फॉलो-अप वैध' },
     { code: 'OPD-02', cat: 'opd', fee: 800, en: 'Specialist Consultation (Ortho / Gynaec / Cardio)', mr: 'तज्ज्ञ डॉक्टर सल्लामसलत (ऑर्थो / स्त्रीरोग / हृदय)', hi: 'विशेषज्ञ परामर्श (ऑर्थो / स्त्रीरोग / कार्डियो)', note_en: 'Includes written prescription', note_mr: 'लेखी प्रिस्क्रिप्शन समाविष्ट', note_hi: 'लिखित प्रिस्क्रिप्शन शामिल' },
     { code: 'OPD-03', cat: 'opd', fee: 1200, en: 'Emergency / After-Hours Consultation', mr: 'तातडीची / रात्रीची तपासणी', hi: 'आपातकालीन / रात्रि परामर्श', note_en: '24x7 Casualty Duty Doctor', note_mr: '२४×७ आपत्कालीन डॉक्टर', note_hi: '24x7 इमरजेंसी डॉक्टर' },
@@ -136,6 +210,10 @@
     { code: 'WRD-02', cat: 'ward', fee: 3500, en: 'Semi-Private AC Room (Per 24 Hours)', mr: 'सेमी-प्रायव्हेट एसी रूम (प्रति २४ तास)', hi: 'सेमी-प्राइवेट एसी कमरा (प्रति 24 घंटे)', note_en: '2 beds with attendant seating', note_mr: 'नातेवाईक बसण्याच्या सोयीसह', note_hi: 'अटेंडेंट बैठने की सुविधा सहित' },
     { code: 'WRD-03', cat: 'ward', fee: 6500, en: 'ICU Bed with Multipara Monitor (Per 24 Hours)', mr: 'आयसीयू (ICU) बेड व मॉनिटर (प्रति २४ तास)', hi: 'आईसीयू (ICU) बेड व मॉनिटर (प्रति 24 घंटे)', note_en: 'Consumables billed itemised', note_mr: 'औषधे स्वतंत्र तपशीलवार बिलात', note_hi: 'दवाएं अलग विस्तृत बिल में' },
   ];
+
+  let rates = DEFAULT_RATES.map(r => ({ ...r }));
+  // Pre-seed estimator with realistic OPD + CBC visit so visitors immediately see it working
+  const cart = new Map([['OPD-01', 1], ['LAB-01', 1]]);
 
   const DOCTORS = [
     {
@@ -199,24 +277,40 @@
     },
   ];
 
-  // Safe URL personalization (?name=...&city=...) — uses textContent ONLY
+  // Safe URL personalization (?name=...&city=...&reg=...&lang=mr|hi|en) — textContent ONLY
   const params = new URLSearchParams(window.location.search);
-  const customName = (params.get('name') || '').trim().slice(0, 80);
-  const customCity = (params.get('city') || '').trim().slice(0, 60);
-  if (customName) {
-    document.getElementById('navHospName').textContent = customName;
-    document.getElementById('heroHospName').textContent = customName;
-    document.getElementById('printHospName').textContent = customName;
-    document.title = `${customName} — Trilingual Hospital Compliance Demo`;
-  }
-  if (customCity) {
-    document.getElementById('navHospCity').textContent = `${customCity.toUpperCase()} · MH COMPLIANT PREVIEW`;
-  }
+  const state = {
+    name: (params.get('name') || 'Sahyadri Care Multi-Specialty Hospital').trim().slice(0, 80) || 'Sahyadri Care Multi-Specialty Hospital',
+    city: (params.get('city') || 'Kothrud, Pune').trim().slice(0, 60) || 'Kothrud, Pune',
+    reg: (params.get('reg') || 'MH REG. DEMO-2026-PNQ').trim().slice(0, 40) || 'MH REG. DEMO-2026-PNQ',
+  };
+  let lang = I18N[params.get('lang')] ? params.get('lang') : 'en';
 
-  let lang = 'en';
+  function applyFacilityMeta() {
+    document.getElementById('navHospName').textContent = state.name;
+    document.getElementById('heroHospName').textContent = state.name;
+    document.getElementById('printHospName').textContent = state.name;
+    document.getElementById('estPrintHosp').textContent = state.name;
+    document.getElementById('navHospCity').textContent = `${state.city.toUpperCase()} · ${state.reg.toUpperCase()}`;
+    document.getElementById('printHospMeta').textContent = `${state.city} · ${state.reg} · Web-Synced Schedule · Itemised Bill Provided on Request`;
+    document.title = `${state.name} — Trilingual Hospital Compliance Demo`;
+
+    const inpName = document.getElementById('adminHospName');
+    const inpCity = document.getElementById('adminHospCity');
+    const inpReg = document.getElementById('adminHospReg');
+    if (inpName && inpName.value !== state.name) inpName.value = state.name;
+    if (inpCity && inpCity.value !== state.city) inpCity.value = state.city;
+    if (inpReg && inpReg.value !== state.reg) inpReg.value = state.reg;
+  }
 
   function renderQRStandees() {
-    const liveUrl = window.location.href.split('#')[0] + '#rates';
+    const base = window.location.href.split('?')[0].split('#')[0];
+    const qs = new URLSearchParams();
+    qs.set('name', state.name);
+    qs.set('city', state.city);
+    qs.set('reg', state.reg);
+    if (lang !== 'en') qs.set('lang', lang);
+    const liveUrl = `${base}?${qs.toString()}#rates`;
     const svg = window.MiniQR.toSVG(liveUrl, 'Scan for live hospital rates');
     const recBox = document.getElementById('receptionQrBox');
     if (recBox) recBox.innerHTML = `${svg}<small>SCAN RATES</small>`;
@@ -230,40 +324,320 @@
     const catNames = { opd: I18N[lang].cat_opd, diag: I18N[lang].cat_diag, ward: I18N[lang].cat_ward };
     const tbody = document.getElementById('ratesTbody');
     tbody.innerHTML = '';
-    const filtered = RATES.filter(r => {
+
+    const filtered = rates.filter(r => {
       if (cat !== 'all' && r.cat !== cat) return false;
       if (!q) return true;
       return `${r.code} ${r.en} ${r.mr} ${r.hi}`.toLowerCase().includes(q);
     });
+
     if (!filtered.length) {
-      tbody.innerHTML = '<tr><td colspan="5" class="muted">No matching service found.</td></tr>';
+      tbody.innerHTML = '<tr><td colspan="6" class="muted">No matching service found.</td></tr>';
       return;
     }
+
     filtered.forEach(r => {
       const tr = document.createElement('tr');
       const tdCode = document.createElement('td');
       tdCode.className = 'mono';
       tdCode.textContent = r.code;
+
       const tdName = document.createElement('td');
       const strong = document.createElement('strong');
       strong.textContent = r[lang] || r.en;
       tdName.appendChild(strong);
-      if (lang !== 'en') {
+      if (lang !== 'en' && r[lang] !== r.en) {
         const sm = document.createElement('small');
         sm.textContent = r.en;
         tdName.appendChild(sm);
       }
+
       const tdCat = document.createElement('td');
       tdCat.textContent = catNames[r.cat] || r.cat;
+
       const tdFee = document.createElement('td');
       tdFee.className = 'mono';
       tdFee.style.fontWeight = '700';
-      tdFee.textContent = `₹${r.fee.toLocaleString('en-IN')}`;
+      tdFee.textContent = `₹${Number(r.fee).toLocaleString('en-IN')}`;
+
       const tdNote = document.createElement('td');
       tdNote.className = 'muted small';
       tdNote.textContent = r[`note_${lang}`] || r.note_en;
-      tr.append(tdCode, tdName, tdCat, tdFee, tdNote);
+
+      const tdAct = document.createElement('td');
+      tdAct.className = 'no-print';
+      const btn = document.createElement('button');
+      btn.type = 'button';
+      const inCart = cart.has(r.code);
+      btn.className = `btn-mini${inCart ? ' added' : ''}`;
+      btn.textContent = inCart ? I18N[lang].btn_added : I18N[lang].btn_add;
+      btn.addEventListener('click', () => {
+        if (cart.has(r.code)) cart.delete(r.code);
+        else cart.set(r.code, 1);
+        renderRates();
+        renderEstimator();
+      });
+      tdAct.appendChild(btn);
+
+      tr.append(tdCode, tdName, tdCat, tdFee, tdNote, tdAct);
       tbody.appendChild(tr);
+    });
+  }
+
+  /* ── Sticky Clause 11 Transparent Itemised Bill Estimator ──────────────── */
+  function renderEstimator() {
+    const list = document.getElementById('estItemsList');
+    const totalEl = document.getElementById('estTotalVal');
+    const countEl = document.getElementById('estCountBadge');
+    const printBtn = document.getElementById('btnPrintEstimate');
+    if (!list) return;
+
+    list.innerHTML = '';
+    let grandTotal = 0;
+    let totalCount = 0;
+
+    cart.forEach((qty, code) => {
+      const item = rates.find(r => r.code === code);
+      if (!item) { cart.delete(code); return; }
+      const lineTotal = Number(item.fee) * qty;
+      grandTotal += lineTotal;
+      totalCount += qty;
+
+      const row = document.createElement('div');
+      row.className = 'est-row';
+
+      const left = document.createElement('div');
+      left.style.flex = '1';
+      const nm = document.createElement('div');
+      nm.style.fontWeight = '500';
+      nm.textContent = item[lang] || item.en;
+      const meta = document.createElement('div');
+      meta.className = 'mono mini muted';
+      meta.textContent = `${item.code} · ₹${Number(item.fee).toLocaleString('en-IN')}`;
+      left.append(nm, meta);
+
+      const right = document.createElement('div');
+      right.className = 'est-qty';
+      const btnMinus = document.createElement('button');
+      btnMinus.type = 'button';
+      btnMinus.textContent = '−';
+      btnMinus.setAttribute('aria-label', 'Decrease quantity');
+      btnMinus.addEventListener('click', () => {
+        if (qty <= 1) cart.delete(code);
+        else cart.set(code, qty - 1);
+        renderRates();
+        renderEstimator();
+      });
+
+      const qSpan = document.createElement('span');
+      qSpan.className = 'mono mini';
+      qSpan.textContent = String(qty);
+
+      const btnPlus = document.createElement('button');
+      btnPlus.type = 'button';
+      btnPlus.textContent = '+';
+      btnPlus.setAttribute('aria-label', 'Increase quantity');
+      btnPlus.addEventListener('click', () => {
+        cart.set(code, Math.min(30, qty + 1));
+        renderEstimator();
+      });
+
+      const price = document.createElement('span');
+      price.className = 'mono';
+      price.style.fontWeight = '600';
+      price.style.minWidth = '64px';
+      price.style.textAlign = 'right';
+      price.textContent = `₹${lineTotal.toLocaleString('en-IN')}`;
+
+      right.append(btnMinus, qSpan, btnPlus, price);
+      row.append(left, right);
+      list.appendChild(row);
+    });
+
+    if (!cart.size) {
+      const p = document.createElement('p');
+      p.className = 'muted mini';
+      p.style.margin = '8px 0';
+      p.textContent = I18N[lang].est_empty;
+      list.appendChild(p);
+    }
+
+    if (totalEl) totalEl.textContent = `₹${grandTotal.toLocaleString('en-IN')}`;
+    if (countEl) countEl.textContent = `${totalCount} item${totalCount === 1 ? '' : 's'}`;
+    if (printBtn) printBtn.disabled = cart.size === 0;
+  }
+
+  function populateEstimatePrintSheet() {
+    const tbody = document.getElementById('estPrintTbody');
+    const totEl = document.getElementById('estPrintTotal');
+    const dateEl = document.getElementById('estPrintDate');
+    if (!tbody) return;
+    tbody.innerHTML = '';
+    let grand = 0;
+    cart.forEach((qty, code) => {
+      const item = rates.find(r => r.code === code);
+      if (!item) return;
+      const sub = Number(item.fee) * qty;
+      grand += sub;
+      const tr = document.createElement('tr');
+      [
+        item.code,
+        item[lang] || item.en,
+        String(qty),
+        `₹${Number(item.fee).toLocaleString('en-IN')}`,
+        `₹${sub.toLocaleString('en-IN')}`,
+      ].forEach((val, idx) => {
+        const td = document.createElement('td');
+        if (idx === 0 || idx >= 3) td.className = 'mono';
+        td.textContent = val;
+        tr.appendChild(td);
+      });
+      tbody.appendChild(tr);
+    });
+    if (totEl) totEl.textContent = `₹${grand.toLocaleString('en-IN')}`;
+    if (dateEl) dateEl.textContent = `${state.city} · ${state.reg} · Generated ${new Date().toLocaleString()}`;
+  }
+
+  /* ── Live Reception Admin Editor Drawer ────────────────────────────────── */
+  function renderAdminRates() {
+    const list = document.getElementById('adminRateList');
+    if (!list) return;
+    list.innerHTML = '';
+    rates.forEach(r => {
+      const row = document.createElement('div');
+      row.className = 'admin-rate-row';
+
+      const code = document.createElement('span');
+      code.className = 'mono muted';
+      code.textContent = r.code;
+
+      const label = document.createElement('span');
+      label.textContent = r.en;
+      label.style.whiteSpace = 'nowrap';
+      label.style.overflow = 'hidden';
+      label.style.textOverflow = 'ellipsis';
+
+      const inp = document.createElement('input');
+      inp.type = 'number';
+      inp.min = '0';
+      inp.max = '999999';
+      inp.value = String(r.fee);
+      inp.setAttribute('aria-label', `Fee for ${r.en}`);
+      inp.addEventListener('input', () => {
+        const val = Math.max(0, Number(inp.value) || 0);
+        r.fee = val;
+        const badge = document.getElementById('ratesSyncBadge');
+        if (badge) badge.textContent = `LIVE SYNCED · ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+        renderRates();
+        renderEstimator();
+      });
+
+      row.append(code, label, inp);
+      list.appendChild(row);
+    });
+  }
+
+  const adminDrawer = document.getElementById('adminDrawer');
+  const btnToggleAdmin = document.getElementById('btnToggleAdmin');
+  const btnCloseAdmin = document.getElementById('btnCloseAdmin');
+
+  function setAdminOpen(open) {
+    if (!adminDrawer) return;
+    adminDrawer.hidden = !open;
+    if (btnToggleAdmin) btnToggleAdmin.setAttribute('aria-expanded', String(open));
+    if (open) renderAdminRates();
+  }
+
+  if (btnToggleAdmin) btnToggleAdmin.addEventListener('click', () => setAdminOpen(adminDrawer.hidden));
+  if (btnCloseAdmin) btnCloseAdmin.addEventListener('click', () => setAdminOpen(false));
+
+  const adminHospName = document.getElementById('adminHospName');
+  const adminHospCity = document.getElementById('adminHospCity');
+  const adminHospReg = document.getElementById('adminHospReg');
+  [adminHospName, adminHospCity, adminHospReg].forEach(el => {
+    if (!el) return;
+    el.addEventListener('input', () => {
+      state.name = (adminHospName.value || '').trim() || 'Hospital Demo';
+      state.city = (adminHospCity.value || '').trim() || 'Pune';
+      state.reg = (adminHospReg.value || '').trim() || 'MH REG. DEMO';
+      applyFacilityMeta();
+      renderQRStandees();
+    });
+  });
+
+  const adminAddForm = document.getElementById('adminAddServiceForm');
+  if (adminAddForm) {
+    adminAddForm.addEventListener('submit', e => {
+      e.preventDefault();
+      const code = (document.getElementById('newSvcCode').value || '').trim().toUpperCase();
+      const cat = document.getElementById('newSvcCat').value;
+      const name = (document.getElementById('newSvcName').value || '').trim();
+      const fee = Math.max(0, Number(document.getElementById('newSvcFee').value) || 0);
+      if (!code || !name) return;
+      rates.unshift({
+        code, cat, fee,
+        en: name, mr: name, hi: name,
+        note_en: 'Added live via Admin Panel',
+        note_mr: 'अॅडमिन पॅनेलद्वारे थेट जोडलेले',
+        note_hi: 'एडमिन पैनल से लाइव जोड़ा गया',
+      });
+      adminAddForm.reset();
+      renderAdminRates();
+      renderRates();
+      renderEstimator();
+    });
+  }
+
+  const btnResetDemo = document.getElementById('btnResetDemo');
+  if (btnResetDemo) {
+    btnResetDemo.addEventListener('click', () => {
+      rates = DEFAULT_RATES.map(r => ({ ...r }));
+      state.name = 'Sahyadri Care Multi-Specialty Hospital';
+      state.city = 'Kothrud, Pune';
+      state.reg = 'MH REG. DEMO-2026-PNQ';
+      cart.clear();
+      cart.set('OPD-01', 1);
+      cart.set('LAB-01', 1);
+      applyFacilityMeta();
+      renderQRStandees();
+      renderAdminRates();
+      renderRates();
+      renderEstimator();
+    });
+  }
+
+  /* ── Doctor Verification Grid + Interactive QR Modal ───────────────────── */
+  const docModal = document.getElementById('doctorVerifyModal');
+  let activeDoctorReg = '';
+
+  function openDoctorModal(d) {
+    if (!docModal) return;
+    activeDoctorReg = d.reg;
+    document.getElementById('docModalName').textContent = d[`name_${lang}`] || d.name_en;
+    document.getElementById('docModalDept').textContent = d[`dept_${lang}`] || d.dept_en;
+    document.getElementById('docModalQual').textContent = d.qual;
+    document.getElementById('docModalReg').textContent = d.reg;
+    document.getElementById('docModalNmcLink').href = d.verifyUrl;
+    const qrSlot = document.getElementById('docModalQr');
+    qrSlot.innerHTML = `${window.MiniQR.toSVG(d.verifyUrl, `Verify ${d.name_en}`)}<small>SCAN TO VERIFY ON NMC</small>`;
+    const svg = qrSlot.querySelector('svg');
+    if (svg) { svg.style.width = '148px'; svg.style.height = '148px'; }
+    if (typeof docModal.showModal === 'function') docModal.showModal();
+  }
+
+  const docModalClose = document.getElementById('docModalClose');
+  if (docModalClose && docModal) docModalClose.addEventListener('click', () => docModal.close());
+  if (docModal) {
+    docModal.addEventListener('click', e => {
+      if (e.target === docModal) docModal.close();
+    });
+  }
+  const docCopyBtn = document.getElementById('docModalCopyReg');
+  if (docCopyBtn) {
+    docCopyBtn.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(activeDoctorReg); } catch {}
+      docCopyBtn.textContent = 'Copied!';
+      setTimeout(() => { docCopyBtn.textContent = 'Copy Reg. ID'; }, 1500);
     });
   }
 
@@ -273,18 +647,29 @@
     DOCTORS.forEach(d => {
       const card = document.createElement('article');
       card.className = 'cell doctor-card';
+      card.tabIndex = 0;
+      card.setAttribute('role', 'button');
+      card.setAttribute('aria-label', `Inspect verification QR for ${d.name_en}`);
+      card.addEventListener('click', () => openDoctorModal(d));
+      card.addEventListener('keydown', e => {
+        if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); openDoctorModal(d); }
+      });
+
       const info = document.createElement('div');
       info.innerHTML = `
         <span class="cell-idx">VERIFIED REGISTRATION</span>
         <h3 style="margin:6px 0 4px"></h3>
         <div class="muted small"></div>
         <div class="faint mini" style="margin-top:6px"></div>
-        <div class="mono mini" style="margin-top:6px;color:var(--accent)"></div>
+        <div class="mono mini" style="margin-top:6px;color:var(--accentColor)"></div>
+        <div class="mini" style="margin-top:8px;color:var(--accentColor);font-weight:600"></div>
       `;
       info.querySelector('h3').textContent = d[`name_${lang}`] || d.name_en;
-      info.querySelectorAll('div')[0].textContent = d[`dept_${lang}`] || d.dept_en;
-      info.querySelectorAll('div')[1].textContent = d.qual;
-      info.querySelectorAll('div')[2].textContent = d.reg;
+      const divs = info.querySelectorAll('div');
+      divs[0].textContent = d[`dept_${lang}`] || d.dept_en;
+      divs[1].textContent = d.qual;
+      divs[2].textContent = d.reg;
+      divs[3].textContent = I18N[lang].doc_verify_cta;
 
       const qr = document.createElement('div');
       qr.className = 'qr-box';
@@ -325,8 +710,10 @@
     const srch = document.getElementById('rateSearch');
     if (srch) srch.placeholder = dict.search_ph;
     renderRates();
+    renderEstimator();
     renderDoctors();
     renderCharter();
+    renderQRStandees();
   }
 
   document.querySelectorAll('[data-lang]').forEach(btn => {
@@ -334,17 +721,53 @@
   });
   document.getElementById('rateSearch').addEventListener('input', renderRates);
   document.getElementById('rateCategory').addEventListener('change', renderRates);
-  document.getElementById('btnPrintRates').addEventListener('click', () => window.print());
+  document.getElementById('btnPrintRates').addEventListener('click', () => {
+    document.body.classList.remove('printing-estimate');
+    window.print();
+  });
 
+  const btnClearEst = document.getElementById('btnClearEstimate');
+  if (btnClearEst) {
+    btnClearEst.addEventListener('click', () => {
+      cart.clear();
+      renderRates();
+      renderEstimator();
+    });
+  }
+  const btnPrintEst = document.getElementById('btnPrintEstimate');
+  if (btnPrintEst) {
+    btnPrintEst.addEventListener('click', () => {
+      populateEstimatePrintSheet();
+      document.body.classList.add('printing-estimate');
+      window.print();
+      setTimeout(() => document.body.classList.remove('printing-estimate'), 400);
+    });
+  }
+  window.addEventListener('afterprint', () => document.body.classList.remove('printing-estimate'));
+
+  /* ── DPDP Act 2023 Appointment Confirmation + Copyable Consent Receipt ─── */
+  let lastReceipt = '';
   document.getElementById('demoBookingForm').addEventListener('submit', e => {
     e.preventDefault();
     const pname = document.getElementById('pName').value.trim();
     const dept = document.getElementById('pDept').value;
-    const out = document.getElementById('bookingConfirmation');
-    out.textContent = `Demo appointment recorded for ${pname} (${dept}) with DPDP Act, 2023 consent timestamp: ${new Date().toLocaleString()}. (Preview mode — no personal data was uploaded.)`;
-    out.hidden = false;
+    const token = `APT-2026-${Math.floor(1000 + Math.random() * 9000)}`;
+    const receiptId = `DPDP-${Math.random().toString(36).slice(2, 10).toUpperCase()}`;
+    const ts = new Date().toLocaleString();
+    lastReceipt = `Token: ${token} | Patient: ${pname} | Dept: ${dept} | Hospital: ${state.name} | DPDP Consent ID: ${receiptId} | Timestamp: ${ts} (Demo mode — no personal data uploaded)`;
+    document.getElementById('bookingReceiptText').textContent = lastReceipt;
+    document.getElementById('bookingConfirmation').hidden = false;
   });
 
-  renderQRStandees();
-  applyLang('en');
+  const btnCopyReceipt = document.getElementById('btnCopyReceipt');
+  if (btnCopyReceipt) {
+    btnCopyReceipt.addEventListener('click', async () => {
+      try { await navigator.clipboard.writeText(lastReceipt); } catch {}
+      btnCopyReceipt.textContent = 'Receipt Copied!';
+      setTimeout(() => { btnCopyReceipt.textContent = 'Copy Consent Receipt'; }, 1600);
+    });
+  }
+
+  applyFacilityMeta();
+  applyLang(lang);
 })();
