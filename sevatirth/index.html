@@ -6,7 +6,7 @@
   <title>SevaTirth Polyclinic — Transparent Neighbourhood Care (Maharashtra Bill 2026 &amp; DPDP Compliant Preview)</title>
   <meta name="description" content="SevaTirth Polyclinic — Independent A-to-Z clinical website demo inspired by Cleveland Clinic and Mayo Clinic, built to Maharashtra Clinical Establishments Bill, 2026 and DPDP Act, 2023 norms by Priyesh Shailesh Kulkarni (Pune)." />
   <meta name="author" content="Priyesh Shailesh Kulkarni" />
-  <meta name="theme-color" content="#005a9c" />
+  <meta name="theme-color" content="#1d5b57" />
   <meta name="referrer" content="strict-origin-when-cross-origin" />
   <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
   <meta name="robots" content="index, follow, max-image-preview:large" />
@@ -76,23 +76,12 @@
   <div id="a11yLive" class="sr-only" aria-live="polite" aria-atomic="true"></div>
   <div id="scrollBar" class="scroll-bar" aria-hidden="true"></div>
 
-  <!-- Non-Intrusive Independent Preview Attribution Ribbon -->
-  <div class="preview-ribbon no-print">
-    <div class="wrap preview-ribbon-inner">
-      <div>2-Side Polyclinic Demo (Patient Portal + Staff &amp; Doctor Desk) · <strong>MH Bill 2026 &amp; DPDP</strong> · Built by <a href="../index.html">Priyesh Kulkarni</a></div>
-      <div class="preview-links">
-        <a href="../index.html">← Priyesh Portfolio</a>
-        <a href="../healthcare.html">Compliance &amp; Pricing</a>
-        <a href="#developer-profile">Developer Profile ↓</a>
-      </div>
-    </div>
-  </div>
-
-  <!-- Tier 1: Clinical Utility & Accessibility Strip -->
+  <!-- Tier 1: Whisper-Quiet Utility, Language & Accessibility Strip -->
   <div class="utility-bar no-print">
     <div class="wrap utility-inner">
       <div class="utility-left">
-        <span class="status-dot" data-i18n="status_open">OPD: 8:00 AM – 9:00 PM</span>
+        <a class="utility-link" href="../index.html">← Priyesh Portfolio</a>
+        <span class="status-dot" data-i18n="status_open">OPD 8 AM – 9 PM</span>
         <span id="utilAddress">Navjeevan Nagar, Pune (Demo)</span>
         <span><strong data-i18n="util_desk">Demo Desk:</strong> +91 20-0000-2026</span>
       </div>
@@ -103,20 +92,20 @@
           <button type="button" data-lang="hi">हिंदी</button>
         </div>
         <div class="a11y-group" role="group" aria-label="Accessibility controls">
-          <button type="button" id="btnA11yText" class="a11y-btn" aria-pressed="false" title="Toggle larger text for easier reading">A+</button>
-          <button type="button" id="btnA11yContrast" class="a11y-btn" aria-pressed="false" title="Toggle high contrast mode">Contrast</button>
+          <button type="button" id="btnA11yText" class="a11y-btn" aria-pressed="false" title="Toggle larger readable text">A+</button>
+          <button type="button" id="btnA11yContrast" class="a11y-btn" aria-pressed="false" title="Toggle high contrast">Contrast</button>
         </div>
-        <button type="button" id="btnPrintRates" class="btn btn-sm btn-rect btn-primary" data-i18n="btn_print">Print A4 Rates</button>
+        <button type="button" id="btnPrintRates" class="a11y-btn" data-i18n="btn_print">Print A4 Rates</button>
       </div>
     </div>
   </div>
 
-  <!-- Tier 2: Main Minimalist Clinical Header + Instant 2-Side Mode Switcher -->
+  <!-- Tier 2: Airy Minimalist Header + Effortless 2-Side Switcher -->
   <header class="site-header no-print">
     <div class="wrap header-inner">
       <a class="clinic-brand" href="#mainContent">
         <span class="brand-emblem" aria-hidden="true">
-          <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor"><rect x="10" y="3" width="4" height="18" rx="1.2"/><rect x="3" y="10" width="18" height="4" rx="1.2"/></svg>
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="currentColor"><rect x="10" y="3" width="4" height="18" rx="1.2"/><rect x="3" y="10" width="18" height="4" rx="1.2"/></svg>
         </span>
         <span>
           <span class="brand-name" id="navClinicName">SevaTirth Polyclinic</span>
@@ -124,22 +113,21 @@
         </span>
       </a>
 
-      <!-- Clear, Accessible 2-Side Switcher: Patient Side vs Staff & Doctor Desk -->
+      <!-- Effortless 2-Side Switcher -->
       <div class="portal-switch" role="tablist" aria-label="Switch between Patient Side and Staff and Doctor Desk">
         <button type="button" id="tabModePatient" class="portal-tab active" role="tab" aria-selected="true" aria-controls="patientPortal" data-portal-mode="patient">
           <span data-i18n="mode_patient">Patient Side</span>
         </button>
         <button type="button" id="tabModeStaff" class="portal-tab" role="tab" aria-selected="false" aria-controls="staffPortal" data-portal-mode="staff">
-          <span data-i18n="mode_staff">Staff &amp; Doctor Desk</span>
+          <span data-i18n="mode_staff">Staff &amp; Doctor</span>
           <span class="portal-count" id="navQueueCount" aria-label="Active patients in queue">4</span>
         </button>
       </div>
 
-      <nav class="main-nav" id="patientMainNav" aria-label="Patient side navigation">
+      <nav class="main-nav" id="patientMainNav" aria-label="Patient navigation">
         <a href="#az-care" data-i18n="nav_az">Care A–Z</a>
         <a href="#rates" data-i18n="nav_rates">Rates</a>
-        <a href="#doctors" data-i18n="nav_doctors">Doctors &amp; QR</a>
-        <a href="#charter" data-i18n="nav_charter">Rights</a>
+        <a href="#doctors" data-i18n="nav_doctors">Doctors</a>
       </nav>
 
       <div class="header-acts" id="patientHeaderActs">
@@ -250,68 +238,65 @@
   <main id="mainContent">
     <!-- ═══════════════ SIDE 1: PATIENT PORTAL (PUBLIC SITE) ═══════════════ -->
     <div id="patientPortal" role="tabpanel" aria-labelledby="tabModePatient">
-    <!-- Calm Editorial Hero + Unified Live Care Search + Reception QR -->
+    <!-- Serene Sunlit Hero + Unified Instant Search + Framed Clinic & QR Card -->
     <section class="hero no-print">
       <div class="wrap hero-grid">
         <div>
-          <span class="hero-pill" data-i18n="hero_pill">MAHARASHTRA BILL 2026 COMPLIANT · MARATHI · HINDI · ENGLISH</span>
-          <h1 data-i18n="hero_h1">Thoughtful neighbourhood care, with complete rate transparency.</h1>
-          <p class="hero-lead" data-i18n="hero_lead">Every consultation, diagnostic test, doctor qualification QR, and patient right published clearly in Marathi, Hindi, and English — synced 100% with our reception desk.</p>
+          <span class="hero-pill" data-i18n="hero_pill">Maharashtra Bill 2026 · English · मराठी · हिंदी</span>
+          <h1 data-i18n="hero_h1">Calm, transparent care for your family.</h1>
+          <p class="hero-lead" data-i18n="hero_lead">Clear consultation and lab rates, verified doctor QR codes, and effortless OPD booking — synced 100% with our reception and doctor desk.</p>
 
           <div class="global-search-wrap">
             <div class="global-search-box">
-              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#4b5d70" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
-              <input id="globalSearchInput" type="search" autocomplete="off" placeholder="Search symptoms, doctors, or fees (e.g. Fever, Thyroid, Ortho, CBC)…" aria-label="Search conditions, doctors, or rates" />
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#586c69" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="globalSearchInput" type="search" autocomplete="off" placeholder="Search fever, thyroid, doctors, or fees…" aria-label="Search conditions, doctors, or rates" />
               <button type="button" id="globalSearchClear" class="btn btn-sm" hidden>Clear</button>
             </div>
             <div id="globalSearchResults" class="global-search-results" hidden></div>
           </div>
 
-          <div class="hero-quick-links">
-            <a href="#doctors" data-i18n="hero_q1">Verify Our Doctors (QR) →</a>
-            <a href="#rates" data-i18n="hero_q2">View Official Fee Schedule →</a>
-            <a href="#az-care" data-i18n="hero_q3">Browse Conditions A–Z →</a>
-          </div>
-
           <div class="live-queue-banner">
             <span id="heroQueueSummary">Live Clinic Queue: 3 Waiting · 1 In Consultation</span>
-            <button type="button" id="btnHeroOpenStaff">Open Staff &amp; Doctor Desk →</button>
+            <button type="button" id="btnHeroOpenStaff">Staff &amp; Doctor Desk →</button>
           </div>
         </div>
 
-        <aside class="hero-qr-card" aria-label="Reception rate transparency QR code">
-          <div class="qr-frame" id="heroQrBox"></div>
-          <div>
-            <div class="eyebrow" data-i18n="qr_eyebrow">Reception Standee QR</div>
-            <strong style="display:block;font-size:15px;color:var(--navy);margin:2px 0" data-i18n="qr_title">Scan for Live Trilingual Rates</strong>
-            <p class="muted mini" style="margin:0" data-i18n="qr_desc">Identical fees at reception &amp; online in Marathi, Hindi, and English.</p>
+        <aside class="hero-visual-card" aria-label="SevaTirth clinic preview and live rate QR">
+          <img class="hero-photo" src="hero-clinic.webp" alt="Sunlit calm polyclinic reception interior" />
+          <div class="hero-qr-body">
+            <div class="qr-frame" id="heroQrBox"></div>
+            <div>
+              <div class="eyebrow" data-i18n="qr_eyebrow">Reception QR</div>
+              <strong style="display:block;font-size:15px;color:var(--navy);margin:2px 0" data-i18n="qr_title">Scan for Live Rates</strong>
+              <p class="muted mini" style="margin:0" data-i18n="qr_desc">Same fees at reception &amp; online in Marathi, Hindi &amp; English.</p>
+            </div>
           </div>
         </aside>
       </div>
     </section>
 
-    <!-- 4 Cleveland / Mayo Core Quick-Task Cards -->
+    <!-- 4 Simple Quick-Task Cards -->
     <div class="task-strip no-print">
       <div class="wrap task-grid">
         <a class="task-card" href="#doctors">
-          <span class="kicker" data-i18n="t1_k">01 · VERIFIED DOCTORS</span>
-          <h3 data-i18n="t1_h">Find a Doctor &amp; QR</h3>
-          <p data-i18n="t1_p">Inspect specialist degrees, OPD hours &amp; scannable MMC/NMC QR codes.</p>
+          <span class="kicker" data-i18n="t1_k">Verified Team</span>
+          <h3 data-i18n="t1_h">Find a Doctor</h3>
+          <p data-i18n="t1_p">Degrees, OPD timings &amp; NMC/MMC QR verification.</p>
         </a>
         <a class="task-card" href="#rates">
-          <span class="kicker" data-i18n="t2_k">02 · CLAUSE 11 RATES</span>
-          <h3 data-i18n="t2_h">Official Rates &amp; Estimator</h3>
-          <p data-i18n="t2_p">Search readable HTML consultation &amp; lab fees and preview itemised bills.</p>
+          <span class="kicker" data-i18n="t2_k">Clause 11</span>
+          <h3 data-i18n="t2_h">Official Rates</h3>
+          <p data-i18n="t2_p">Transparent consultation &amp; lab fees with bill estimator.</p>
         </a>
         <a class="task-card" href="#az-care">
-          <span class="kicker" data-i18n="t3_k">03 · A–Z SYMPTOM GUIDE</span>
-          <h3 data-i18n="t3_h">Conditions &amp; Care A–Z</h3>
-          <p data-i18n="t3_p">Look up common symptoms from A to Z and reach the right specialist fast.</p>
+          <span class="kicker" data-i18n="t3_k">Care Guide</span>
+          <h3 data-i18n="t3_h">Conditions A–Z</h3>
+          <p data-i18n="t3_p">Look up symptoms A–Z to reach the right specialist.</p>
         </a>
         <a class="task-card" href="#appointment">
-          <span class="kicker" data-i18n="t4_k">04 · DPDP ACT SAFE</span>
-          <h3 data-i18n="t4_h">Book OPD Appointment</h3>
-          <p data-i18n="t4_p">Reserve a time slot with explicit DPDP privacy consent &amp; instant token.</p>
+          <span class="kicker" data-i18n="t4_k">DPDP Private</span>
+          <h3 data-i18n="t4_h">Book OPD Slot</h3>
+          <p data-i18n="t4_p">Reserve a visit with instant token &amp; consent receipt.</p>
         </a>
       </div>
     </div>
@@ -580,16 +565,16 @@
         <!-- 4 Simple Accessible Workspace Tabs -->
         <div class="staff-tabs" role="tablist" aria-label="Clinic management sections">
           <button type="button" class="staff-tab active" role="tab" aria-selected="true" data-staff-tab="doctor" id="stTabDoctor">
-            <span data-i18n="stab_doctor">1. Doctor Window</span>
+            <span data-i18n="stab_doctor">Doctor Window</span>
           </button>
           <button type="button" class="staff-tab" role="tab" aria-selected="false" data-staff-tab="queue" id="stTabQueue">
-            <span data-i18n="stab_queue">2. Reception &amp; Queue</span>
+            <span data-i18n="stab_queue">Reception Queue</span>
           </button>
           <button type="button" class="staff-tab" role="tab" aria-selected="false" data-staff-tab="billing" id="stTabBilling">
-            <span data-i18n="stab_billing">3. Clause 11 Billing</span>
+            <span data-i18n="stab_billing">Clause 11 Billing</span>
           </button>
           <button type="button" class="staff-tab" role="tab" aria-selected="false" data-staff-tab="rates" id="stTabRates">
-            <span data-i18n="stab_rates">4. Rates &amp; Clinic Settings</span>
+            <span data-i18n="stab_rates">Rates &amp; Settings</span>
           </button>
         </div>
 
@@ -964,8 +949,8 @@
         </div>
       </div>
       <div class="footer-bottom">
-        <div>© 2026 SevaTirth Polyclinic (Reference Preview) · Engineered by <a href="../index.html" style="color:#7dd3fc;font-weight:600">Priyesh Shailesh Kulkarni (Pune)</a></div>
-        <div>Maharashtra Clinical Establishments Bill, 2026 &amp; DPDP Act, 2023 Reference Implementation</div>
+        <div>© 2026 SevaTirth Polyclinic (Reference Preview) · Built by <a href="../index.html" style="color:#9ed6ce;font-weight:600">Priyesh Shailesh Kulkarni (Pune)</a></div>
+        <div>Maharashtra Clinical Establishments Bill, 2026 &amp; DPDP Act, 2023 Reference</div>
       </div>
     </div>
   </footer>
