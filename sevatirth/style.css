@@ -27,6 +27,50 @@
 
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; background: var(--bg); }
+html.a11y-large { font-size: 116%; }
+html.a11y-large body { font-size: 16.5px; line-height: 1.7; }
+html.a11y-contrast {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --tint: #f0f6fc;
+  --tint-2: #e1effb;
+  --navy: #001429;
+  --blue: #003e73;
+  --blue-hover: #002a4f;
+  --green: #065a3a;
+  --ink: #000000;
+  --muted: #1b2a3a;
+  --faint: #273747;
+  --line: #6b849e;
+  --line-strong: #23476b;
+}
+html.a11y-contrast .card,
+html.a11y-contrast .task-card,
+html.a11y-contrast .doc-card,
+html.a11y-contrast .az-card,
+html.a11y-contrast .dept-card,
+html.a11y-contrast .charter-card,
+html.a11y-contrast .table-wrap,
+html.a11y-contrast .kpi-card,
+html.a11y-contrast .queue-card {
+  border-width: 2px;
+}
+
+.sr-only {
+  position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
+  overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
+}
+.skip-link {
+  position: fixed; top: -60px; left: 16px; z-index: 300;
+  background: var(--navy); color: #ffffff; padding: 10px 16px; border-radius: 8px;
+  font-weight: 700; font-size: 14px; transition: top 0.15s ease;
+}
+.skip-link:focus { top: 12px; outline: 3px solid #7dd3fc; outline-offset: 2px; }
+
+:focus-visible {
+  outline: 3px solid var(--sky);
+  outline-offset: 2px;
+}
 body {
   margin: 0;
   background: var(--bg);
@@ -106,6 +150,46 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
   background: var(--blue); color: #ffffff;
 }
 
+.a11y-group {
+  display: inline-flex; align-items: center; gap: 4px;
+}
+.a11y-btn {
+  border: 1px solid var(--line-strong); background: #ffffff; color: var(--ink);
+  border-radius: 6px; padding: 4px 9px; font-size: 11.5px; font-weight: 700;
+  min-height: 28px; transition: all 0.16s ease;
+}
+.a11y-btn:hover { border-color: var(--blue); color: var(--blue); }
+.a11y-btn[aria-pressed="true"] { background: var(--navy); border-color: var(--navy); color: #ffffff; }
+
+/* Primary 2-Side Portal Mode Switcher (Patient Side vs Staff & Doctor Desk) */
+.portal-switch {
+  display: inline-flex; align-items: center; gap: 4px;
+  padding: 4px; border-radius: 999px;
+  background: var(--tint-2); border: 1px solid var(--line-strong);
+  flex-shrink: 0;
+}
+.portal-tab {
+  display: inline-flex; align-items: center; gap: 7px;
+  border: 0; background: transparent; color: var(--muted);
+  padding: 7px 15px; border-radius: 999px;
+  font-size: 13px; font-weight: 700; white-space: nowrap;
+  min-height: 36px; transition: all 0.18s ease;
+}
+.portal-tab:hover { color: var(--navy); }
+.portal-tab.active {
+  background: var(--blue); color: #ffffff;
+  box-shadow: 0 4px 12px rgba(0, 90, 156, 0.24);
+}
+.portal-count {
+  display: inline-flex; align-items: center; justify-content: center;
+  min-width: 20px; height: 20px; padding: 0 6px; border-radius: 999px;
+  font-size: 11px; font-weight: 700; font-family: var(--mono);
+  background: rgba(15, 123, 82, 0.14); color: var(--green);
+}
+.portal-tab.active .portal-count {
+  background: rgba(255, 255, 255, 0.22); color: #ffffff;
+}
+
 .site-header {
   position: sticky; top: 0; z-index: 90;
   background: rgba(255, 255, 255, 0.96);
@@ -114,33 +198,33 @@ button:disabled { opacity: 0.45; cursor: not-allowed; }
 }
 .header-inner {
   min-height: 70px;
-  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+  display: flex; align-items: center; justify-content: space-between; gap: 14px;
 }
 .clinic-brand {
-  display: inline-flex; align-items: center; gap: 12px; min-width: 0;
+  display: inline-flex; align-items: center; gap: 11px; min-width: 0;
 }
 .brand-emblem {
-  width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+  width: 38px; height: 38px; border-radius: 10px; flex-shrink: 0;
   background: var(--blue); color: #ffffff;
   display: grid; place-items: center; position: relative;
 }
 .brand-emblem::after {
   content: ""; position: absolute; right: -3px; bottom: -3px;
-  width: 12px; height: 12px; border-radius: 50%;
+  width: 11px; height: 11px; border-radius: 50%;
   background: var(--green); border: 2px solid #ffffff;
 }
 .brand-name {
   font-family: var(--serif);
-  font-size: 20px; font-weight: 700; color: var(--navy); line-height: 1.15;
+  font-size: 18.5px; font-weight: 700; color: var(--navy); line-height: 1.15;
   display: block;
 }
 .brand-sub {
-  display: block; font-size: 11px; letter-spacing: 0.7px; text-transform: uppercase;
+  display: block; font-size: 10.5px; letter-spacing: 0.6px; text-transform: uppercase;
   color: var(--faint); font-weight: 600;
 }
-.main-nav { display: flex; align-items: center; gap: 22px; }
+.main-nav { display: flex; align-items: center; gap: 16px; }
 .main-nav a {
-  font-size: 14px; font-weight: 600; color: var(--ink);
+  font-size: 13.5px; font-weight: 600; color: var(--ink);
   padding: 6px 0; border-bottom: 2px solid transparent; transition: all 0.18s ease;
   white-space: nowrap;
 }
@@ -521,6 +605,120 @@ label.field { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color:
   gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: #9ab2ca;
 }
 
+/* ── SIDE 2: Staff & Doctor Desk (Minimalistic, Accessible Operations UI) ── */
+.staff-portal {
+  background: var(--tint);
+  min-height: 78vh;
+  padding: 32px 0 64px;
+  border-bottom: 1px solid var(--line);
+}
+.staff-top {
+  display: flex; justify-content: space-between; align-items: flex-end;
+  gap: 16px; flex-wrap: wrap; margin-bottom: 22px;
+}
+.staff-top h1 {
+  font-family: var(--serif); margin: 4px 0 4px;
+  font-size: clamp(24px, 2.8vw, 32px); color: var(--navy); line-height: 1.18;
+}
+.staff-top p { margin: 0; font-size: 14px; color: var(--muted); }
+.staff-top-acts { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+
+.kpi-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 14px; margin-bottom: 22px;
+}
+.kpi-card {
+  background: #ffffff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 16px 18px; display: flex; flex-direction: column; gap: 4px;
+}
+.kpi-card span { font-size: 11.5px; letter-spacing: 0.8px; text-transform: uppercase; font-weight: 700; color: var(--muted); }
+.kpi-card strong { font-size: 26px; font-family: var(--mono); color: var(--navy); line-height: 1.15; }
+.kpi-card small { font-size: 12px; color: var(--faint); }
+.kpi-card.kpi-wait { border-top: 3px solid #d97706; }
+.kpi-card.kpi-consult { border-top: 3px solid var(--blue); }
+.kpi-card.kpi-done { border-top: 3px solid var(--green); }
+.kpi-card.kpi-bill { border-top: 3px solid var(--navy); }
+
+.staff-tabs {
+  display: flex; gap: 8px; flex-wrap: wrap; margin-bottom: 20px;
+  border-bottom: 1px solid var(--line-strong); padding-bottom: 12px;
+}
+.staff-tab {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 10px 18px; min-height: 44px; border-radius: 10px;
+  border: 1px solid var(--line-strong); background: #ffffff; color: var(--ink);
+  font-size: 13.5px; font-weight: 700; transition: all 0.16s ease;
+}
+.staff-tab:hover { border-color: var(--blue); color: var(--blue); }
+.staff-tab.active {
+  background: var(--navy); border-color: var(--navy); color: #ffffff;
+}
+
+/* Doctor Window Split Layout */
+.doc-desk-grid {
+  display: grid; grid-template-columns: 0.82fr 1.18fr; gap: 20px; align-items: start;
+}
+.queue-rail {
+  display: grid; gap: 10px; max-height: 680px; overflow-y: auto; padding-right: 2px;
+}
+.queue-card {
+  width: 100%; text-align: left;
+  background: #ffffff; border: 1.5px solid var(--line); border-radius: var(--radius);
+  padding: 14px 16px; display: grid; gap: 6px;
+  transition: border-color 0.16s ease, box-shadow 0.16s ease, background 0.16s ease;
+}
+.queue-card:hover { border-color: var(--sky); background: #fafdff; }
+.queue-card.selected {
+  border-color: var(--blue); background: #f0f8ff;
+  box-shadow: 0 8px 22px rgba(0, 90, 156, 0.12);
+}
+.queue-card-top {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+}
+.status-pill {
+  display: inline-flex; align-items: center; gap: 5px;
+  padding: 3px 10px; border-radius: 999px; font-size: 11px; font-weight: 700;
+  text-transform: uppercase; letter-spacing: 0.5px; white-space: nowrap;
+}
+.status-waiting { background: #fef3c7; color: #92400e; border: 1px solid #fcd34d; }
+.status-consulting { background: var(--sky-soft); color: var(--blue); border: 1px solid rgba(0, 90, 156, 0.25); }
+.status-completed { background: var(--green-soft); color: var(--green); border: 1px solid rgba(15, 123, 82, 0.28); }
+
+.vitals-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 10px; margin: 14px 0;
+}
+.vital-box {
+  background: var(--tint); border: 1px solid var(--line); border-radius: 9px;
+  padding: 9px 10px; display: grid; gap: 4px;
+}
+.vital-box label { font-size: 11px; font-weight: 700; color: var(--muted); text-transform: uppercase; letter-spacing: 0.5px; }
+.vital-box input {
+  width: 100%; border: 1px solid var(--line-strong); border-radius: 6px;
+  background: #ffffff; padding: 6px 8px; font-family: var(--mono); font-weight: 700;
+  font-size: 13.5px; color: var(--navy);
+}
+
+.quick-chips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 4px; }
+.chip-btn {
+  border: 1px solid var(--line-strong); background: var(--tint); color: var(--ink);
+  border-radius: 999px; padding: 5px 11px; font-size: 12px; font-weight: 600;
+}
+.chip-btn:hover { border-color: var(--blue); color: var(--blue); background: var(--sky-soft); }
+
+.bill-grid {
+  display: grid; grid-template-columns: 0.9fr 1.1fr; gap: 20px; align-items: start;
+}
+.live-queue-banner {
+  display: inline-flex; align-items: center; gap: 10px; flex-wrap: wrap;
+  margin-top: 16px; padding: 8px 14px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14); border: 1px solid rgba(255, 255, 255, 0.26);
+  font-size: 12.5px; color: #ffffff;
+}
+.live-queue-banner button {
+  border: 0; background: #ffffff; color: var(--navy); border-radius: 999px;
+  padding: 4px 12px; font-size: 12px; font-weight: 700;
+}
+.live-queue-banner button:hover { background: #e0f2fe; }
+
 /* Native Dialog Modal */
 dialog {
   border: 1px solid var(--line-strong); border-radius: 16px;
@@ -529,32 +727,37 @@ dialog {
 }
 dialog::backdrop { background: rgba(10, 34, 62, 0.62); backdrop-filter: blur(4px); }
 
-/* Print Sheets (A4 Official Rate Board OR A4 Itemised Estimate) */
-.print-only, .print-estimate-sheet { display: none; }
+/* Print Sheets (A4 Rate Board / Estimate / Rx Visit Summary / Clause 11 Invoice) */
+.print-only, .print-estimate-sheet, .print-rx-sheet, .print-bill-sheet { display: none; }
 
-@media (max-width: 1080px) {
+@media (max-width: 1120px) {
   .main-nav { display: none; }
-  .hero-grid, .az-banner, .est-layout, .dev-card { grid-template-columns: 1fr; }
-  .task-grid { grid-template-columns: repeat(2, 1fr); }
+  .hero-grid, .az-banner, .est-layout, .dev-card, .doc-desk-grid, .bill-grid { grid-template-columns: 1fr; }
+  .task-grid, .kpi-grid { grid-template-columns: repeat(2, 1fr); }
   .az-results-grid, .dept-grid, .charter-grid { grid-template-columns: repeat(2, 1fr); }
   .footer-grid { grid-template-columns: 1fr 1fr; }
   .est-panel { position: static; }
 }
 @media (max-width: 640px) {
-  .task-grid, .az-results-grid, .dept-grid, .charter-grid, .doc-grid, .two-col, .form-row, .footer-grid {
+  .task-grid, .kpi-grid, .vitals-grid, .az-results-grid, .dept-grid, .charter-grid, .doc-grid, .two-col, .form-row, .footer-grid {
     grid-template-columns: 1fr;
   }
   .doc-card { grid-template-columns: 1fr; }
   .hero { padding: 42px 0 64px; }
+  .header-inner { flex-wrap: wrap; padding: 10px 0; }
 }
 @media print {
   body { background: #ffffff !important; color: #000000 !important; font-size: 12px; }
-  .no-print, .preview-ribbon, .utility-bar, .site-header, .hero, .task-strip, #az-care, #departments, #appointment, .dev-band, .site-footer, dialog, .scroll-bar {
+  .no-print, .preview-ribbon, .utility-bar, .site-header, .hero, .task-strip, #az-care, #departments, #appointment, .dev-band, .site-footer, dialog, .scroll-bar, #staffPortal, .skip-link {
     display: none !important;
   }
   .print-only { display: block !important; }
-  body.printing-estimate .print-only, body.printing-estimate main { display: none !important; }
+  body.printing-estimate .print-only, body.printing-estimate main,
+  body.printing-rx .print-only, body.printing-rx main,
+  body.printing-bill .print-only, body.printing-bill main { display: none !important; }
   body.printing-estimate .print-estimate-sheet { display: block !important; }
+  body.printing-rx .print-rx-sheet { display: block !important; }
+  body.printing-bill .print-bill-sheet { display: block !important; }
   table { min-width: 0 !important; }
   th, td { padding: 7px 8px !important; border-bottom: 1px solid #cbd5e1 !important; color: #000 !important; }
 }

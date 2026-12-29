@@ -25,13 +25,33 @@
       status_open: 'OPD: 8:00 AM – 9:00 PM',
       util_desk: 'Demo Desk:',
       btn_admin: 'Reception Admin',
-      btn_print: 'Print A4 Rate Board',
+      btn_print: 'Print A4 Rates',
+      mode_patient: 'Patient Side',
+      mode_staff: 'Staff & Doctor Desk',
+      btn_manage_rates: 'Staff: Edit Rates →',
+      btn_track_staff: 'Open in Doctor & Staff Desk →',
+      st_eyebrow: 'SIDE 2 · CLINIC MANAGEMENT & DOCTOR WORKSPACE (INTERACTIVE DEMO)',
+      st_title: 'Staff, Reception & Doctor Desk',
+      st_sub: 'Track every patient live from online booking or walk-in through vitals, consultation notes, prescription, and Clause 11 itemised billing.',
+      btn_back_patient: '← View Patient Side',
+      btn_reset_demo: 'Reset Demo Data',
+      kpi_wait: 'Waiting in Queue',
+      kpi_consult: 'In Consultation',
+      kpi_done: 'Completed Today',
+      kpi_bill: 'Billed Today (INR)',
+      stab_doctor: '1. Doctor Window',
+      stab_queue: '2. Reception & Queue',
+      stab_billing: '3. Clause 11 Billing',
+      stab_rates: '4. Rates & Clinic Settings',
+      btn_call_next: 'Call Next Patient →',
+      doc_q_head: 'Live Patient Queue',
+      dw_vitals: 'Nurse / Doctor Vitals',
       nav_az: 'Care A–Z',
       nav_depts: 'Departments',
-      nav_rates: 'Official Rates',
+      nav_rates: 'Rates',
       nav_doctors: 'Doctors & QR',
-      nav_charter: 'Patients’ Rights',
-      nav_book: 'Book Appointment',
+      nav_charter: 'Rights',
+      nav_book: 'Book OPD',
       hero_pill: 'MAHARASHTRA BILL 2026 COMPLIANT · MARATHI · HINDI · ENGLISH',
       hero_h1: 'Thoughtful neighbourhood care, with complete rate transparency.',
       hero_lead: 'Every consultation, diagnostic test, doctor qualification QR, and patient right published clearly in Marathi, Hindi, and English — synced 100% with our reception desk.',
@@ -81,16 +101,36 @@
       search_rate_ph: 'Search OPD, blood test, X-ray, ECG, dental, day-care…',
     },
     mr: {
-      status_open: 'आज ओपीडी सुरू: सकाळी ८:०० – रात्री ९:००',
+      status_open: 'ओपीडी: स. ८ – रा. ९',
       util_desk: 'डेमो हेल्पलाइन:',
       btn_admin: 'रिसेप्शन अॅडमिन',
-      btn_print: 'A4 दरपत्रक प्रिंट करा',
+      btn_print: 'A4 दरपत्रक प्रिंट',
+      mode_patient: 'रुग्ण विभाग',
+      mode_staff: 'स्टाफ व डॉक्टर डेस्क',
+      btn_manage_rates: 'स्टाफ: दर बदला →',
+      btn_track_staff: 'डॉक्टर व स्टाफ डेस्कमध्ये पाहा →',
+      st_eyebrow: 'विभाग २ · क्लिनिक व्यवस्थापन व डॉक्टर विंडो (लाइव्ह डेमो)',
+      st_title: 'स्टाफ, रिसेप्शन व डॉक्टर डेस्क',
+      st_sub: 'ऑनलाइन बुकिंग किंवा वॉक-इन पासून व्हायटल्स, डॉक्टर तपासणी, प्रिस्क्रिप्शन आणि कलम ११ तपशीलवार बिलिंग थेट ट्रॅक करा.',
+      btn_back_patient: '← रुग्ण विभाग पाहा',
+      btn_reset_demo: 'डेमो डेटा रिसेट करा',
+      kpi_wait: 'प्रतीक्षेत रुग्ण',
+      kpi_consult: 'तपासणी सुरू',
+      kpi_done: 'आज पूर्ण तपासण्या',
+      kpi_bill: 'आजचे बिलिंग (₹)',
+      stab_doctor: '१. डॉक्टर विंडो',
+      stab_queue: '२. रिसेप्शन व रांग',
+      stab_billing: '३. कलम ११ बिलिंग',
+      stab_rates: '४. दरपत्रक व सेटिंग्ज',
+      btn_call_next: 'पुढील रुग्ण बोलवा →',
+      doc_q_head: 'थेट रुग्ण रांग (Queue)',
+      dw_vitals: 'नर्स / डॉक्टर व्हायटल्स',
       nav_az: 'आजार A–Z',
       nav_depts: 'विभाग',
-      nav_rates: 'अधिकृत दरपत्रक',
+      nav_rates: 'दरपत्रक',
       nav_doctors: 'डॉक्टर व QR',
-      nav_charter: 'रुग्णांचे हक्क',
-      nav_book: 'अपॉइंटमेंट घ्या',
+      nav_charter: 'हक्क',
+      nav_book: 'अपॉइंटमेंट',
       hero_pill: 'महाराष्ट्र बिल २०२६ सुसंगत · मराठी · हिंदी · इंग्रजी',
       hero_h1: 'विश्वासार्ह आरोग्यसेवा, संपूर्ण पारदर्शक दरपत्रकासह.',
       hero_lead: 'ओपीडी तपासणी, पॅथॉलॉजी चाचण्या, डॉक्टर पात्रता QR आणि रुग्णांचे हक्क मराठी, हिंदी आणि इंग्रजीमध्ये रिसेप्शन बोर्डशी १००% समक्रमित.',
@@ -140,16 +180,36 @@
       search_rate_ph: 'ओपीडी, रक्त तपासणी, एक्स-रे, ईसीजी, दंत शोधा…',
     },
     hi: {
-      status_open: 'आज ओपीडी खुली है: सुबह 8:00 – रात 9:00',
+      status_open: 'ओपीडी: सु. 8 – रा. 9',
       util_desk: 'डेमो हेल्पलाइन:',
       btn_admin: 'रिसेप्शन एडमिन',
-      btn_print: 'A4 दर सूची प्रिंट करें',
+      btn_print: 'A4 दर सूची प्रिंट',
+      mode_patient: 'रोगी पोर्टल',
+      mode_staff: 'स्टाफ व डॉक्टर डेस्क',
+      btn_manage_rates: 'स्टाफ: दरें बदलें →',
+      btn_track_staff: 'डॉक्टर व स्टाफ डेस्क में खोलें →',
+      st_eyebrow: 'पक्ष 2 · क्लिनिक प्रबंधन एवं डॉक्टर विंडो (लाइव डेमो)',
+      st_title: 'स्टाफ, रिसेप्शन एवं डॉक्टर डेस्क',
+      st_sub: 'ऑनलाइन बुकिंग या वॉक-इन से वाइटल्स, डॉक्टर परामर्श, प्रिस्क्रिप्शन और धारा 11 विस्तृत बिलिंग लाइव ट्रैक करें।',
+      btn_back_patient: '← रोगी पोर्टल देखें',
+      btn_reset_demo: 'डेमो डेटा रीसेट करें',
+      kpi_wait: 'कतार में प्रतीक्षारत',
+      kpi_consult: 'परामर्श जारी',
+      kpi_done: 'आज पूर्ण विजिट',
+      kpi_bill: 'आज की बिलिंग (₹)',
+      stab_doctor: '1. डॉक्टर विंडो',
+      stab_queue: '2. रिसेप्शन व कतार',
+      stab_billing: '3. धारा 11 बिलिंग',
+      stab_rates: '4. दरें व सेटिंग्स',
+      btn_call_next: 'अगला रोगी बुलाएँ →',
+      doc_q_head: 'लाइव रोगी कतार',
+      dw_vitals: 'नर्स / डॉक्टर वाइटल्स',
       nav_az: 'रोग A–Z',
       nav_depts: 'विभाग',
-      nav_rates: 'आधिकारिक दरें',
+      nav_rates: 'दरें',
       nav_doctors: 'डॉक्टर व QR',
-      nav_charter: 'रोगी अधिकार',
-      nav_book: 'अपॉइंटमेंट बुक करें',
+      nav_charter: 'अधिकार',
+      nav_book: 'अपॉइंटमेंट',
       hero_pill: 'महाराष्ट्र बिल 2026 अनुरूप · मराठी · हिंदी · अंग्रेज़ी',
       hero_h1: 'विश्वसनीय पड़ोस देखभाल, पूर्ण दर पारदर्शिता के साथ।',
       hero_lead: 'हर परामर्श, पैथोलॉजी जांच, डॉक्टर योग्यता QR और रोगी अधिकार मराठी, हिंदी और अंग्रेज़ी में रिसेप्शन बोर्ड से 100% सिंक किए गए हैं।',
@@ -717,9 +777,50 @@
     document.getElementById('estPrintMeta').textContent = `${state.city} · ${state.reg} · Generated ${new Date().toLocaleString()}`;
   }
 
-  /* ── Reception Admin Live Rate Editor ─────────────────────────────────── */
+  /* ── Simple Pub-Sub Bridge for 2-Side Sync with staff.js ──────────────── */
+  const listeners = {};
+  function emit(ev, payload) {
+    (listeners[ev] || []).forEach(fn => { try { fn(payload); } catch (_) {} });
+  }
+  function on(ev, fn) {
+    (listeners[ev] = listeners[ev] || []).push(fn);
+  }
+  function announce(msg) {
+    const live = document.getElementById('a11yLive');
+    if (live) { live.textContent = ''; setTimeout(() => { live.textContent = String(msg || ''); }, 20); }
+  }
+
+  /* ── Accessibility Toggles (Large Text A+ & High Contrast) ────────────── */
+  const btnA11yText = document.getElementById('btnA11yText');
+  const btnA11yContrast = document.getElementById('btnA11yContrast');
+  function applyA11y(large, contrast) {
+    document.documentElement.classList.toggle('a11y-large', !!large);
+    document.documentElement.classList.toggle('a11y-contrast', !!contrast);
+    if (btnA11yText) btnA11yText.setAttribute('aria-pressed', String(!!large));
+    if (btnA11yContrast) btnA11yContrast.setAttribute('aria-pressed', String(!!contrast));
+    try {
+      localStorage.setItem('sevatirth_a11y', JSON.stringify({ large: !!large, contrast: !!contrast }));
+    } catch (_) {}
+  }
+  try {
+    const savedA11y = JSON.parse(localStorage.getItem('sevatirth_a11y') || '{}');
+    applyA11y(savedA11y.large, savedA11y.contrast);
+  } catch (_) {}
+  btnA11yText?.addEventListener('click', () => {
+    const next = !document.documentElement.classList.contains('a11y-large');
+    applyA11y(next, document.documentElement.classList.contains('a11y-contrast'));
+    announce(next ? 'Larger readable text enabled.' : 'Standard text size restored.');
+  });
+  btnA11yContrast?.addEventListener('click', () => {
+    const next = !document.documentElement.classList.contains('a11y-contrast');
+    applyA11y(document.documentElement.classList.contains('a11y-large'), next);
+    announce(next ? 'High contrast mode enabled.' : 'Standard contrast mode restored.');
+  });
+
+  /* ── Reception Admin Live Rate Editor (Lives in Staff Side Tab 4) ─────── */
   function renderAdminRates() {
     const list = document.getElementById('adminRateList');
+    if (!list) return;
     list.innerHTML = '';
     rates.forEach(r => {
       const row = document.createElement('div');
@@ -737,64 +838,60 @@
       inp.min = '0';
       inp.max = '999999';
       inp.value = String(r.fee);
+      inp.setAttribute('aria-label', `Fee in INR for ${r.en}`);
       inp.style.padding = '6px 8px';
       inp.style.border = '1px solid var(--line-strong)';
       inp.style.borderRadius = '6px';
       inp.addEventListener('input', () => {
         r.fee = Math.max(0, Number(inp.value) || 0);
-        document.getElementById('syncBadge').textContent = `LIVE SYNCED · ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+        const sb = document.getElementById('syncBadge');
+        if (sb) sb.textContent = `LIVE SYNCED · ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
         renderRates();
         renderEstimator();
+        emit('ratesChanged', rates);
       });
       row.append(c, n, inp);
       list.appendChild(row);
     });
   }
 
-  const adminDrawer = document.getElementById('adminDrawer');
-  const btnToggleAdmin = document.getElementById('btnToggleAdmin');
-  function setAdminOpen(open) {
-    adminDrawer.hidden = !open;
-    btnToggleAdmin.setAttribute('aria-expanded', String(open));
-    if (open) {
-      renderAdminRates();
-      adminDrawer.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-  }
-  btnToggleAdmin.addEventListener('click', () => setAdminOpen(adminDrawer.hidden));
-  document.getElementById('btnCloseAdmin').addEventListener('click', () => setAdminOpen(false));
-
   ['adminName', 'adminCity', 'adminReg'].forEach(id => {
-    document.getElementById(id).addEventListener('input', () => {
+    const el = document.getElementById(id);
+    el?.addEventListener('input', () => {
       state.name = document.getElementById('adminName').value.trim() || 'SevaTirth Polyclinic';
       state.city = document.getElementById('adminCity').value.trim() || 'Navjeevan Nagar, Pune';
       state.reg = document.getElementById('adminReg').value.trim() || 'MH REG. DEMO-2026-042';
       syncClinicMeta();
+      emit('metaChanged', state);
     });
   });
 
-  document.getElementById('adminAddServiceForm').addEventListener('submit', e => {
+  document.getElementById('adminAddServiceForm')?.addEventListener('submit', e => {
     e.preventDefault();
     const code = document.getElementById('newSvcCode').value.trim().toUpperCase();
     const cat = document.getElementById('newSvcCat').value;
     const name = document.getElementById('newSvcName').value.trim();
     const fee = Math.max(0, Number(document.getElementById('newSvcFee').value) || 0);
     if (!code || !name) return;
-    rates.unshift({ code, cat, fee, en: name, mr: name, hi: name, note_en: 'Added live via Admin', note_mr: 'अॅडमिनद्वारे थेट जोडलेले', note_hi: 'एडमिन द्वारा लाइव जोड़ा गया' });
+    rates.unshift({ code, cat, fee, en: name, mr: name, hi: name, note_en: 'Added live via Staff Desk', note_mr: 'स्टाफ डेस्कद्वारे जोडलेले', note_hi: 'स्टाफ डेस्क द्वारा जोड़ा गया' });
     e.target.reset();
     renderAdminRates();
     renderRates();
     renderEstimator();
+    emit('ratesChanged', rates);
+    announce(`Added service ${code} ${name} at ₹${fee}.`);
   });
 
-  document.getElementById('btnResetDemo').addEventListener('click', () => {
+  function resetRatesAndMeta() {
     rates = DEFAULT_RATES.map(r => ({ ...r }));
     state.name = 'SevaTirth Polyclinic';
     state.city = 'Navjeevan Nagar, Pune';
     state.reg = 'MH REG. DEMO-2026-042';
     cart.clear(); cart.set('OPD-01', 1); cart.set('LAB-01', 1);
     syncClinicMeta(); renderAdminRates(); renderRates(); renderEstimator();
-  });
+    emit('ratesChanged', rates);
+    emit('metaChanged', state);
+  }
 
   /* ── Doctors Grid & Interactive Verification Modal ────────────────────── */
   const docModal = document.getElementById('doctorModal');
@@ -915,6 +1012,8 @@
     renderDoctors();
     renderCharter();
     renderStandeeQRs();
+    renderAdminRates();
+    emit('langChanged', lang);
   }
 
   document.querySelectorAll('[data-lang]').forEach(btn => btn.addEventListener('click', () => applyLang(btn.dataset.lang)));
@@ -922,26 +1021,35 @@
   document.getElementById('rateSearch').addEventListener('input', renderRates);
   document.getElementById('rateCategory').addEventListener('change', renderRates);
   document.getElementById('btnClearEstimate').addEventListener('click', () => { cart.clear(); renderRates(); renderEstimator(); });
-  document.getElementById('btnPrintRates').addEventListener('click', () => { document.body.classList.remove('printing-estimate'); window.print(); });
+  const triggerPrintRates = () => {
+    document.body.classList.remove('printing-estimate', 'printing-rx', 'printing-bill');
+    window.print();
+  };
+  document.getElementById('btnPrintRates').addEventListener('click', triggerPrintRates);
+  document.getElementById('btnPrintRatesStaff')?.addEventListener('click', triggerPrintRates);
   document.getElementById('btnPrintEstimate').addEventListener('click', () => {
     fillEstimatePrintSheet();
+    document.body.classList.remove('printing-rx', 'printing-bill');
     document.body.classList.add('printing-estimate');
     window.print();
     setTimeout(() => document.body.classList.remove('printing-estimate'), 400);
   });
-  window.addEventListener('afterprint', () => document.body.classList.remove('printing-estimate'));
+  window.addEventListener('afterprint', () => document.body.classList.remove('printing-estimate', 'printing-rx', 'printing-bill'));
 
-  /* ── DPDP Act, 2023 Appointment Booking ───────────────────────────────── */
+  /* ── DPDP Act, 2023 Appointment Booking (Live Syncs to Staff Queue!) ──── */
   document.getElementById('bookingForm').addEventListener('submit', e => {
     e.preventDefault();
     const pname = document.getElementById('bkName').value.trim();
+    const phone = document.getElementById('bkPhone').value.trim() || '+91 9800000000';
     const dept = document.getElementById('bkDept').value;
     const slot = document.getElementById('bkSlot').value;
     const token = `ST-2026-${Math.floor(1000 + Math.random() * 9000)}`;
     const rcpt = `DPDP-${Math.random().toString(36).slice(2, 10).toUpperCase()}`;
-    lastReceipt = `Token: ${token} | Patient: ${pname} | Dept: ${dept} | Slot: ${slot} | Clinic: ${state.name} | DPDP Consent ID: ${rcpt} | Time: ${new Date().toLocaleString()} (Demo Preview — No personal data transmitted)`;
+    lastReceipt = `Token: ${token} | Patient: ${pname} | Dept: ${dept} | Slot: ${slot} | Clinic: ${state.name} | DPDP Consent ID: ${rcpt} | Synced live to Reception & Doctor Queue (Demo Preview — No personal data transmitted)`;
     document.getElementById('bookingReceiptText').textContent = lastReceipt;
     document.getElementById('bookingReceipt').hidden = false;
+    emit('bookingCreated', { token, name: pname, phone, dept, slot, consentId: rcpt });
+    announce(`Appointment token ${token} booked for ${pname} and added to live Staff and Doctor queue.`);
   });
 
   document.getElementById('btnCopyReceipt').addEventListener('click', async () => {
@@ -950,6 +1058,19 @@
     b.textContent = 'Copied!';
     setTimeout(() => { b.textContent = I18N[lang].btn_copy_rcpt; }, 1500);
   });
+
+  window.SevaTirthApp = {
+    getRates: () => rates,
+    getDoctors: () => DOCTORS,
+    getDepartments: () => DEPARTMENTS,
+    getState: () => state,
+    getLang: () => lang,
+    resetRatesAndMeta,
+    renderAdminRates,
+    announce,
+    on,
+    emit,
+  };
 
   syncClinicMeta();
   applyLang(lang);
