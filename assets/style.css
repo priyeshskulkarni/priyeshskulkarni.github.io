@@ -1656,6 +1656,12 @@ footer { border-top: 1px solid var(--line); padding: 28px 0 96px; font-size: 13p
   .workspace aside .eyebrow, .workspace aside .side-info { display: none; }
 }
 
+@media (min-width: 769px) {
+  #homeMobDrawer { display: none !important; }
+}
+@media (min-width: 1161px) {
+  #hcMobDrawer { display: none !important; }
+}
 @media (max-width: 768px) {
   .header nav { display: none; }
   .header .mob-menu-btn { display: inline-flex; justify-self: end; }

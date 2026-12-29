@@ -300,7 +300,7 @@ body {
 .print-title {
   margin: 0; font-size: 21px; font-weight: 700; font-family: var(--serif); color: #0a223e;
 }
-.seva-mob-btn { display: none; }
+.seva-mob-btn { display: none !important; }
 .seva-mob-drawer {
   background: #ffffff;
   border-bottom: 1px solid var(--line-strong);
@@ -978,9 +978,12 @@ dialog::backdrop { background: rgba(38, 50, 56, 0.48); backdrop-filter: blur(4px
 /* Print Sheets (A4 Rate Board / Estimate / Rx Visit Summary / Clause 11 Invoice) */
 .print-only, .print-estimate-sheet, .print-rx-sheet, .print-bill-sheet { display: none; }
 
+@media (min-width: 1081px) {
+  .seva-mob-drawer { display: none !important; }
+}
 @media (max-width: 1080px) {
   .main-nav { display: none; }
-  .seva-mob-btn { display: inline-flex; }
+  .seva-mob-btn { display: inline-flex !important; }
   .hero-grid, .az-banner, .est-layout, .dev-card, .doc-desk-grid, .bill-grid { grid-template-columns: 1fr; }
   .task-grid, .kpi-grid { grid-template-columns: repeat(2, 1fr); }
   .az-results-grid, .dept-grid, .charter-grid { grid-template-columns: repeat(2, 1fr); }
