@@ -1,5 +1,5 @@
 /* Ask Nova — Clean Multilingual Text-to-Text AI Assistant (English, Hindi, Marathi)
- * Zero-cost, zero-error client-side chatbot across index.html, healthcare.html, and hospital-demo.html:
+ * Zero-cost, zero-error client-side chatbot across index.html and healthcare.html:
  * - 16-intent precision Q&A engine in English, Hindi (+ Hinglish), and Marathi (+ Romanized Marathi)
  * - Instant personalized Maharashtra Bill 2026 clinic preview link builder & bed-count fine calculator
  * - Homepage live demo launchers (shipcheck, Voice AI Simulator, Drilling ROP) & Site Map helper
@@ -19,11 +19,7 @@
   const HOME_REL_PATH = 'index.html';
 
   const path = (window.location.pathname || '/').toLowerCase();
-  const pageKind = path.includes('hospital-demo')
-    ? 'demo'
-    : path.includes('healthcare')
-      ? 'healthcare'
-      : 'home';
+  const pageKind = path.includes('healthcare') ? 'healthcare' : 'home';
 
   let lang = (document.documentElement.lang === 'mr' || document.documentElement.lang === 'hi')
     ? document.documentElement.lang

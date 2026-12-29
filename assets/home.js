@@ -246,10 +246,20 @@
     });
   });
 
-  // 3. Animated 5-Stream Real Visual Showcase (Petroleum · AI · Software · Web Dev · Healthcare)
+  // 3. Animated 5-Stream Real Visual Showcase (Flagship Healthcare First · Petroleum · AI · Software · Web Dev)
   const STREAMS = [
     {
       num: '01',
+      tab: 'SevaTirth',
+      role: 'MAHARASHTRA HEALTHCARE WEB & AI',
+      title: 'SevaTirth Polyclinic — 2-Side Bill 2026 Suite',
+      desc: 'Flagship 2-side clinic platform: Patient Portal (A–Z Care, MR/HI/EN rates, Doctor QR) + Staff & Doctor Window (live queue, vitals, Rx, Clause 11 billing).',
+      img: `${ASSET_PREFIX}/streams/healthcare.webp`,
+      href: 'sevatirth/',
+      external: false,
+    },
+    {
+      num: '02',
       tab: 'Petroleum',
       role: 'PETROLEUM & SCIENTIFIC ML',
       title: 'Petroleum Technology & Energy Analytics',
@@ -259,7 +269,7 @@
       external: true,
     },
     {
-      num: '02',
+      num: '03',
       tab: 'AI & Agents',
       role: 'AI AGENTS & VOICE SYSTEMS',
       title: 'Multi-Agent AI Offices & Voice Receptionists',
@@ -269,7 +279,7 @@
       external: false,
     },
     {
-      num: '03',
+      num: '04',
       tab: 'Software',
       role: 'SOFTWARE & SECURITY ENGINEER',
       title: 'Production Backends & Static Code Audits',
@@ -279,23 +289,13 @@
       external: true,
     },
     {
-      num: '04',
+      num: '05',
       tab: 'Web & Apps',
       role: 'FULL-STACK WEB & MOBILE',
       title: 'SaaS Dashboards, Cloud & Android Apps',
       desc: 'TypeScript, Next.js, Python, Kotlin Android, PostgreSQL, Docker & AWS infrastructure deployed cleanly.',
       img: `${ASSET_PREFIX}/streams/webdev.webp`,
       href: '#packages',
-      external: false,
-    },
-    {
-      num: '05',
-      tab: 'Healthcare',
-      role: 'MAHARASHTRA HEALTHCARE WEB',
-      title: 'SevaTirth Polyclinic — 2-Side Bill 2026 Suite',
-      desc: 'Complete 2-side clinic platform: Patient Portal (A–Z Care, MR/HI/EN rates, QR) + Staff & Doctor Window (live queue, vitals, Rx, Clause 11 billing).',
-      img: `${ASSET_PREFIX}/streams/healthcare.webp`,
-      href: 'sevatirth/',
       external: false,
     },
   ];
