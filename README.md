@@ -1,6 +1,16 @@
-# Priyesh Kulkarni — Engineering Portfolio & SevaTirth Polyclinic
+<div align="center">
+  <a href="https://priyeshskulkarni.github.io/">
+    <img src="./assets/repo-banner-portfolio.svg" alt="Priyesh Kulkarni — Portfolio, Healthcare Compliance &amp; SevaTirth Polyclinic" width="100%">
+  </a>
 
-Live static HTTPS deployment hosted on GitHub Pages: **https://priyeshskulkarni.github.io/**
+  <br><br>
+
+  <a href="https://priyeshskulkarni.github.io/"><img src="https://img.shields.io/badge/Live%20Site-priyeshskulkarni.github.io-00D4FF?style=for-the-badge&logo=googlechrome&logoColor=050914" alt="Live Site"></a>
+  <a href="https://priyeshskulkarni.github.io/sevatirth/"><img src="https://img.shields.io/badge/2--Side%20Clinic-SevaTirth%20Polyclinic-10B981?style=for-the-badge&logo=heart&logoColor=050914" alt="SevaTirth Polyclinic"></a>
+  <a href="https://priyeshskulkarni.github.io/assets/resume.pdf"><img src="https://img.shields.io/badge/ATS%20Resume-Download%20PDF-A855F7?style=for-the-badge&logo=readthedocs&logoColor=FFFFFF" alt="Resume PDF"></a>
+</div>
+
+---
 
 ## Live Pages & Interactive Demos
 
