@@ -11,13 +11,34 @@
 'use strict';
 
 (() => {
-  /* ── Scroll Progress Bar ──────────────────────────────────────────────── */
+  /* ── Scroll Progress Bar & Pure Sky-Blue Navigation Balloon ───────────── */
   const scrollBar = document.getElementById('scrollBar');
   window.addEventListener('scroll', () => {
     if (!scrollBar) return;
     const h = document.documentElement.scrollHeight - window.innerHeight;
     scrollBar.style.width = `${h > 0 ? Math.min(100, (window.scrollY / h) * 100).toFixed(1) : 0}%`;
   }, { passive: true });
+
+  const cursorBall = document.getElementById('cursorMain');
+  if (cursorBall && window.matchMedia && window.matchMedia('(pointer: fine)').matches) {
+    let cx = -100, cy = -100, tx = -100, ty = -100;
+    window.addEventListener('pointermove', e => {
+      tx = e.clientX; ty = e.clientY;
+      cursorBall.classList.add('visible');
+    }, { passive: true });
+    document.addEventListener('pointerleave', () => cursorBall.classList.remove('visible'));
+    const hoverSel = 'a, button, input, select, textarea, .task-card, .doc-card, .queue-card, .dept-card, .az-card';
+    document.addEventListener('pointerover', e => {
+      cursorBall.classList.toggle('expanded', Boolean(e.target && e.target.closest && e.target.closest(hoverSel)));
+    });
+    (function tickBalloon() {
+      cx += (tx - cx) * 0.2;
+      cy += (ty - cy) * 0.2;
+      const half = cursorBall.classList.contains('expanded') ? 27 : 17;
+      cursorBall.style.transform = `translate3d(${(cx - half).toFixed(1)}px, ${(cy - half).toFixed(1)}px, 0)`;
+      requestAnimationFrame(tickBalloon);
+    })();
+  }
 
   /* ── Full Trilingual Dictionary (EN / MR / HI) ────────────────────────── */
   const I18N = {
