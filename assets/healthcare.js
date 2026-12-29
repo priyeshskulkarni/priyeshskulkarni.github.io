@@ -2,8 +2,8 @@
 
 (() => {
   const WHATSAPP_NUM = '917030079638';
-  const DEMO_REL_PATH = 'hospital-demo.html';
-  const LIVE_DEMO_ORIGIN = 'https://priyeshskulkarni.github.io/hospital-demo.html';
+  const DEMO_REL_PATH = 'sevatirth/';
+  const LIVE_DEMO_ORIGIN = 'https://priyeshskulkarni.github.io/sevatirth/';
 
   /* ── 1. Scroll Progress + Glowing Lavender Cursor ──────────────────────── */
   const progressBar = document.getElementById('scrollProgress');

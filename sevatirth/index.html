@@ -1,0 +1,610 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width,initial-scale=1" />
+  <title>SevaTirth Polyclinic — Transparent Neighbourhood Care (Maharashtra Bill 2026 &amp; DPDP Compliant Preview)</title>
+  <meta name="description" content="SevaTirth Polyclinic — Independent A-to-Z clinical website demo inspired by Cleveland Clinic and Mayo Clinic, built to Maharashtra Clinical Establishments Bill, 2026 and DPDP Act, 2023 norms by Priyesh Shailesh Kulkarni (Pune)." />
+  <meta name="author" content="Priyesh Shailesh Kulkarni" />
+  <meta name="theme-color" content="#005a9c" />
+  <meta name="referrer" content="strict-origin-when-cross-origin" />
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self' 'unsafe-inline' https://fonts.googleapis.com; font-src 'self' https://fonts.gstatic.com; img-src 'self' data:; connect-src 'self'; object-src 'none'; base-uri 'self'; form-action 'self';" />
+  <meta name="robots" content="index, follow, max-image-preview:large" />
+  <link rel="canonical" href="https://priyeshskulkarni.github.io/sevatirth/" />
+  <link rel="alternate" hreflang="en-IN" href="https://priyeshskulkarni.github.io/sevatirth/" />
+  <link rel="alternate" hreflang="mr-IN" href="https://priyeshskulkarni.github.io/sevatirth/?lang=mr" />
+  <link rel="alternate" hreflang="hi-IN" href="https://priyeshskulkarni.github.io/sevatirth/?lang=hi" />
+  <link rel="alternate" hreflang="x-default" href="https://priyeshskulkarni.github.io/sevatirth/" />
+  <link rel="icon" type="image/svg+xml" href="favicon.svg" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700&family=Source+Serif+4:wght@500;600;700&display=swap" rel="stylesheet" />
+
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="SevaTirth Polyclinic (Demo by Priyesh Kulkarni)" />
+  <meta property="og:url" content="https://priyeshskulkarni.github.io/sevatirth/" />
+  <meta property="og:title" content="SevaTirth Polyclinic — Maharashtra Bill 2026 &amp; DPDP Compliant Website Preview" />
+  <meta property="og:description" content="Independent A-to-Z hospital &amp; polyclinic preview featuring A–Z Care Finder, Marathi/Hindi/English Clause 11 Rate Card, Doctor QR Verification, and DPDP Appointment Booking." />
+  <meta property="og:image" content="https://priyeshskulkarni.github.io/assets/og-card.png" />
+
+  <link rel="stylesheet" href="style.css" />
+  <script src="qr.js" defer></script>
+  <script src="app.js" defer></script>
+
+  <script type="application/ld+json">
+  {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "MedicalClinic",
+        "name": "SevaTirth Polyclinic (Reference Compliance Preview)",
+        "url": "https://priyeshskulkarni.github.io/sevatirth/",
+        "description": "Illustrative A-to-Z polyclinic reference website complying with Maharashtra Clinical Establishments Bill, 2026 and DPDP Act, 2023.",
+        "availableLanguage": ["English", "Marathi", "Hindi"],
+        "address": {
+          "@type": "PostalAddress",
+          "streetAddress": "Plot 42, Shanti Arcade, Near Vrindavan Chowk, Navjeevan Nagar (Fictional Demo Address)",
+          "addressLocality": "Pune",
+          "addressRegion": "Maharashtra",
+          "postalCode": "411099",
+          "addressCountry": "IN"
+        },
+        "creator": {
+          "@type": "Person",
+          "name": "Priyesh Shailesh Kulkarni",
+          "url": "https://priyeshskulkarni.github.io/",
+          "email": "te.priyesh@gmail.com",
+          "telephone": "+91-7030079638"
+        }
+      },
+      {
+        "@type": "BreadcrumbList",
+        "itemListElement": [
+          { "@type": "ListItem", "position": 1, "name": "Priyesh Kulkarni Portfolio", "item": "https://priyeshskulkarni.github.io/" },
+          { "@type": "ListItem", "position": 2, "name": "Maharashtra Healthcare Compliance", "item": "https://priyeshskulkarni.github.io/healthcare.html" },
+          { "@type": "ListItem", "position": 3, "name": "SevaTirth Polyclinic Preview", "item": "https://priyeshskulkarni.github.io/sevatirth/" }
+        ]
+      }
+    ]
+  }
+  </script>
+</head>
+<body>
+  <div id="scrollBar" class="scroll-bar" aria-hidden="true"></div>
+
+  <!-- Non-Intrusive Independent Preview Attribution Ribbon -->
+  <div class="preview-ribbon no-print">
+    <div class="wrap preview-ribbon-inner">
+      <div>Independent Polyclinic Preview (Fictional Demo) · <strong>Maharashtra Bill 2026 &amp; DPDP</strong> · Built by <a href="../index.html">Priyesh Kulkarni</a></div>
+      <div class="preview-links">
+        <a href="../index.html">← Priyesh Portfolio</a>
+        <a href="../healthcare.html">Compliance &amp; Pricing</a>
+        <a href="#developer-profile">Developer Profile ↓</a>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tier 1: Clinical Utility Strip -->
+  <div class="utility-bar no-print">
+    <div class="wrap utility-inner">
+      <div class="utility-left">
+        <span class="status-dot" data-i18n="status_open">OPD: 8:00 AM – 9:00 PM</span>
+        <span id="utilAddress">Navjeevan Nagar, Pune (Demo)</span>
+        <span><strong data-i18n="util_desk">Demo Desk:</strong> +91 20-0000-2026</span>
+      </div>
+      <div class="utility-right">
+        <div class="lang-switch" role="group" aria-label="Language switcher">
+          <button type="button" data-lang="en" class="active">English</button>
+          <button type="button" data-lang="mr">मराठी</button>
+          <button type="button" data-lang="hi">हिंदी</button>
+        </div>
+        <button type="button" id="btnToggleAdmin" class="btn btn-sm btn-rect" aria-expanded="false" data-i18n="btn_admin">Reception Admin</button>
+        <button type="button" id="btnPrintRates" class="btn btn-sm btn-rect btn-primary" data-i18n="btn_print">Print A4 Rate Board</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- Tier 2: Main Minimalist Clinical Header -->
+  <header class="site-header no-print">
+    <div class="wrap header-inner">
+      <a class="clinic-brand" href="#top">
+        <span class="brand-emblem" aria-hidden="true">
+          <svg viewBox="0 0 24 24" width="22" height="22" fill="currentColor"><rect x="10" y="3" width="4" height="18" rx="1.2"/><rect x="3" y="10" width="18" height="4" rx="1.2"/></svg>
+        </span>
+        <span>
+          <span class="brand-name" id="navClinicName">SevaTirth Polyclinic</span>
+          <span class="brand-sub" id="navClinicSub">NAVJEEVAN NAGAR, PUNE · MH REG. DEMO-2026-042</span>
+        </span>
+      </a>
+
+      <nav class="main-nav" aria-label="Polyclinic navigation">
+        <a href="#az-care" data-i18n="nav_az">Care A–Z</a>
+        <a href="#departments" data-i18n="nav_depts">Departments</a>
+        <a href="#rates" data-i18n="nav_rates">Official Rates</a>
+        <a href="#doctors" data-i18n="nav_doctors">Doctors &amp; QR</a>
+        <a href="#charter" data-i18n="nav_charter">Patients' Rights</a>
+      </nav>
+
+      <div class="header-acts">
+        <a class="btn btn-primary" href="#appointment" data-i18n="nav_book">Book Appointment</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- Printable A4 Official Reception Rate Board Header -->
+  <div class="print-only wrap" style="padding:14px 0;border-bottom:2px solid #0a223e;margin-bottom:14px">
+    <div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
+      <div>
+        <h1 id="printClinicName" style="margin:0;font-size:22px;font-family:var(--serif)">SevaTirth Polyclinic</h1>
+        <div style="font-size:12px;color:#334155">Official Public Rate Schedule &amp; Patients' Rights Notice (Maharashtra Clinical Establishments Bill, 2026)</div>
+        <div id="printClinicMeta" style="font-size:11px;color:#475569;margin-top:4px">Plot 42, Shanti Arcade, Navjeevan Nagar, Pune – 411099 (Demo) · MH-PNQ-2026-DEMO-042 · Single-Source Synced Schedule</div>
+      </div>
+      <div id="printQrSlot" style="width:96px"></div>
+    </div>
+  </div>
+
+  <!-- Dedicated Printable A4 Clause 11 Itemised Estimate Sheet -->
+  <div class="print-estimate-sheet wrap" id="printEstimateSheet" style="padding:18px 0">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0a223e;padding-bottom:12px;margin-bottom:16px">
+      <div>
+        <h1 id="estPrintClinic" style="margin:0;font-size:21px;font-family:var(--serif)">SevaTirth Polyclinic</h1>
+        <div style="font-size:12px;color:#334155">Clause 11 Transparent Pre-Treatment Itemised Cost Estimate</div>
+        <div id="estPrintMeta" style="font-size:11px;color:#475569;margin-top:4px"></div>
+      </div>
+      <div style="text-align:right;font-size:11px;color:#334155">
+        <strong>ITEMISED ESTIMATE</strong><br />Synced with Reception Rate Card
+      </div>
+    </div>
+    <table>
+      <thead>
+        <tr>
+          <th>Code</th>
+          <th>Service / Investigation</th>
+          <th>Qty</th>
+          <th>Unit Fee (INR)</th>
+          <th>Total (INR)</th>
+        </tr>
+      </thead>
+      <tbody id="estPrintTbody"></tbody>
+      <tfoot>
+        <tr>
+          <td colspan="4" style="text-align:right;font-weight:700">Estimated Total (INR)</td>
+          <td class="mono" style="font-weight:700" id="estPrintTotal">₹0</td>
+        </tr>
+      </tfoot>
+    </table>
+    <p style="font-size:11px;color:#475569;margin-top:14px">
+      Policy: Displayed fees match the reception rate board. No non-emergency optional charge is added without prior written patient consent.
+    </p>
+  </div>
+
+  <main id="top">
+    <!-- Calm Editorial Hero + Unified Live Care Search + Reception QR -->
+    <section class="hero no-print">
+      <div class="wrap hero-grid">
+        <div>
+          <span class="hero-pill" data-i18n="hero_pill">MAHARASHTRA BILL 2026 COMPLIANT · MARATHI · HINDI · ENGLISH</span>
+          <h1 data-i18n="hero_h1">Thoughtful neighbourhood care, with complete rate transparency.</h1>
+          <p class="hero-lead" data-i18n="hero_lead">Every consultation, diagnostic test, doctor qualification QR, and patient right published clearly in Marathi, Hindi, and English — synced 100% with our reception desk.</p>
+
+          <div class="global-search-wrap">
+            <div class="global-search-box">
+              <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="#4b5d70" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="8"/><line x1="21" y1="21" x2="16.65" y2="16.65"/></svg>
+              <input id="globalSearchInput" type="search" autocomplete="off" placeholder="Search symptoms, doctors, or fees (e.g. Fever, Thyroid, Ortho, CBC)…" aria-label="Search conditions, doctors, or rates" />
+              <button type="button" id="globalSearchClear" class="btn btn-sm" hidden>Clear</button>
+            </div>
+            <div id="globalSearchResults" class="global-search-results" hidden></div>
+          </div>
+
+          <div class="hero-quick-links">
+            <a href="#doctors" data-i18n="hero_q1">Verify Our Doctors (QR) →</a>
+            <a href="#rates" data-i18n="hero_q2">View Official Fee Schedule →</a>
+            <a href="#az-care" data-i18n="hero_q3">Browse Conditions A–Z →</a>
+          </div>
+        </div>
+
+        <aside class="hero-qr-card" aria-label="Reception rate transparency QR code">
+          <div class="qr-frame" id="heroQrBox"></div>
+          <div>
+            <div class="eyebrow" data-i18n="qr_eyebrow">Reception Standee QR</div>
+            <strong style="display:block;font-size:15px;color:var(--navy);margin:2px 0" data-i18n="qr_title">Scan for Live Trilingual Rates</strong>
+            <p class="muted mini" style="margin:0" data-i18n="qr_desc">Identical fees at reception &amp; online in Marathi, Hindi, and English.</p>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- 4 Cleveland / Mayo Core Quick-Task Cards -->
+    <div class="task-strip no-print">
+      <div class="wrap task-grid">
+        <a class="task-card" href="#doctors">
+          <span class="kicker" data-i18n="t1_k">01 · VERIFIED DOCTORS</span>
+          <h3 data-i18n="t1_h">Find a Doctor &amp; QR</h3>
+          <p data-i18n="t1_p">Inspect specialist degrees, OPD hours &amp; scannable MMC/NMC QR codes.</p>
+        </a>
+        <a class="task-card" href="#rates">
+          <span class="kicker" data-i18n="t2_k">02 · CLAUSE 11 RATES</span>
+          <h3 data-i18n="t2_h">Official Rates &amp; Estimator</h3>
+          <p data-i18n="t2_p">Search readable HTML consultation &amp; lab fees and preview itemised bills.</p>
+        </a>
+        <a class="task-card" href="#az-care">
+          <span class="kicker" data-i18n="t3_k">03 · A–Z SYMPTOM GUIDE</span>
+          <h3 data-i18n="t3_h">Conditions &amp; Care A–Z</h3>
+          <p data-i18n="t3_p">Look up common symptoms from A to Z and reach the right specialist fast.</p>
+        </a>
+        <a class="task-card" href="#appointment">
+          <span class="kicker" data-i18n="t4_k">04 · DPDP ACT SAFE</span>
+          <h3 data-i18n="t4_h">Book OPD Appointment</h3>
+          <p data-i18n="t4_p">Reserve a time slot with explicit DPDP privacy consent &amp; instant token.</p>
+        </a>
+      </div>
+    </div>
+
+    <!-- SECTION 1: Mayo Clinic-Style Interactive A–Z Conditions & Services Index -->
+    <section class="band no-print" id="az-care">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow" data-i18n="az_eyebrow">Patient Care Finder · A to Z</span>
+            <h2 data-i18n="az_title">Find Conditions, Symptoms &amp; Tests (A–Z)</h2>
+          </div>
+          <p data-i18n="az_sub">Select any letter or type a symptom to see the right SevaTirth department, specialist, and transparent standard fee.</p>
+        </div>
+
+        <div class="az-banner">
+          <div>
+            <span class="hero-pill" data-i18n="az_pill">MAYO-INSPIRED A–Z INDEX</span>
+            <h3 data-i18n="az_banner_h">Browse by first letter</h3>
+            <p data-i18n="az_banner_p">Every letter A through Z maps directly to an OPD specialist or diagnostic test with upfront pricing.</p>
+            <input id="azFilterInput" class="az-search-input" type="search" placeholder="Filter A–Z list (e.g. Diabetes, Fever, Thyroid, X-Ray)…" aria-label="Filter A to Z conditions" />
+          </div>
+          <div class="az-letters" id="azLetterBar" role="group" aria-label="Filter conditions A to Z"></div>
+        </div>
+
+        <div class="az-results-grid" id="azResultsGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 2: Cleveland Clinic-Style Featured Departments -->
+    <section class="band tinted no-print" id="departments">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow" data-i18n="dept_eyebrow">Coordinated Multi-Specialty Care</span>
+            <h2 data-i18n="dept_title">Clinical Departments Under One Roof</h2>
+          </div>
+          <p data-i18n="dept_sub">Click any department to view its specialist doctor, verified registration QR, and standard OPD rates.</p>
+        </div>
+        <div class="dept-grid" id="departmentsGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 3: Maharashtra Bill 2026 Clause 11 Official Rate Schedule + Itemised Estimator + Live Admin -->
+    <section class="band" id="rates">
+      <div class="wrap">
+        <!-- Collapsible Live Reception Admin Editor -->
+        <div class="admin-drawer no-print" id="adminDrawer" hidden>
+          <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
+            <div>
+              <span class="eyebrow">SINGLE-SOURCE RECEPTION ADMIN PANEL</span>
+              <h3 style="margin:4px 0 0;font-size:17px;color:var(--navy)">Update clinic details or fees once — Web, Marathi/Hindi/English, Estimator &amp; A4 Print sync immediately</h3>
+            </div>
+            <div style="display:flex;gap:8px">
+              <button type="button" id="btnResetDemo" class="btn btn-sm btn-rect">Reset Defaults</button>
+              <button type="button" id="btnCloseAdmin" class="btn btn-sm btn-rect btn-primary">Done</button>
+            </div>
+          </div>
+
+          <div class="toolbar" style="margin-bottom:12px">
+            <label class="field" style="flex:1.3;min-width:200px">Polyclinic / Hospital Name
+              <input id="adminName" type="text" maxlength="80" />
+            </label>
+            <label class="field" style="flex:1;min-width:180px">Area &amp; City
+              <input id="adminCity" type="text" maxlength="60" />
+            </label>
+            <label class="field" style="flex:1;min-width:170px">MH Registration ID
+              <input id="adminReg" type="text" maxlength="40" />
+            </label>
+          </div>
+
+          <div class="two-col" style="gap:16px">
+            <div>
+              <span class="eyebrow">Inline Standard Fee Updates (INR)</span>
+              <div class="admin-rate-list" id="adminRateList"></div>
+            </div>
+            <form id="adminAddServiceForm" class="card" style="padding:14px;display:grid;gap:8px">
+              <span class="eyebrow">Add New Service Row Live</span>
+              <div class="form-row">
+                <input id="newSvcCode" required maxlength="12" placeholder="Code (e.g. LAB-09)" style="padding:8px 10px;border:1px solid var(--line-strong);border-radius:7px" />
+                <select id="newSvcCat" style="padding:8px 10px;border:1px solid var(--line-strong);border-radius:7px">
+                  <option value="opd">OPD Consultation</option>
+                  <option value="diag" selected>Pathology &amp; Imaging</option>
+                  <option value="proc">Dental &amp; Procedures</option>
+                  <option value="daycare">Day-Care &amp; Observation</option>
+                </select>
+              </div>
+              <input id="newSvcName" required maxlength="80" placeholder="Service Name (e.g. Vitamin B12 Test)" style="padding:8px 10px;border:1px solid var(--line-strong);border-radius:7px" />
+              <div class="form-row">
+                <input id="newSvcFee" type="number" min="50" max="500000" required placeholder="Fee in INR (e.g. 600)" style="padding:8px 10px;border:1px solid var(--line-strong);border-radius:7px" />
+                <button type="submit" class="btn btn-primary btn-rect">+ Add Row</button>
+              </div>
+            </form>
+          </div>
+        </div>
+
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow" data-i18n="rates_eyebrow">Maharashtra Bill 2026 · Clause 11 Web-Text Schedule</span>
+            <h2 data-i18n="rates_title">Official Consultation, Lab &amp; Procedure Rates</h2>
+          </div>
+          <span class="badge-green" id="syncBadge" data-i18n="rates_sync">SYNCED WITH RECEPTION DESK · DEC 2026</span>
+        </div>
+
+        <div class="toolbar no-print">
+          <input id="rateSearch" type="search" placeholder="Search OPD, blood test, X-ray, ECG, dental, day-care…" />
+          <select id="rateCategory" aria-label="Filter rate category">
+            <option value="all" data-i18n="cat_all">All Categories</option>
+            <option value="opd" data-i18n="cat_opd">OPD Consultation</option>
+            <option value="diag" data-i18n="cat_diag">Pathology &amp; Imaging</option>
+            <option value="proc" data-i18n="cat_proc">Dental &amp; Procedures</option>
+            <option value="daycare" data-i18n="cat_daycare">Day-Care &amp; Observation</option>
+          </select>
+        </div>
+
+        <div class="est-layout">
+          <div>
+            <div class="table-wrap">
+              <table>
+                <thead>
+                  <tr>
+                    <th data-i18n="th_code">Code</th>
+                    <th data-i18n="th_service">Service / Investigation</th>
+                    <th data-i18n="th_cat">Category</th>
+                    <th data-i18n="th_rate">Standard Fee (INR)</th>
+                    <th data-i18n="th_notes">Billing Note</th>
+                    <th class="no-print" data-i18n="th_est">Estimate</th>
+                  </tr>
+                </thead>
+                <tbody id="ratesTbody"></tbody>
+              </table>
+            </div>
+            <p class="muted mini" style="margin:12px 0 0" data-i18n="rates_policy">Statutory Policy: No patient is charged above the published rate without prior written consent for non-emergency optional extras. Itemised bills are provided for every visit.</p>
+          </div>
+
+          <!-- Sticky Clause 11 Itemised Cost Estimator -->
+          <aside class="card est-panel no-print">
+            <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px">
+              <span class="eyebrow" data-i18n="est_eyebrow">Clause 11 Bill Estimator</span>
+              <span class="badge-green" id="estCountBadge">2 items</span>
+            </div>
+            <h3 style="margin:0 0 6px;font-size:17px;color:var(--navy)" data-i18n="est_title">Transparent Itemised Estimate</h3>
+            <p class="muted mini" style="margin:0 0 10px" data-i18n="est_sub">Add any consultation or test to preview your exact pre-treatment bill in the active language.</p>
+            <div id="estItemsList"></div>
+            <div class="est-total">
+              <span data-i18n="est_total">Estimated Total</span>
+              <span class="mono" id="estTotalVal">₹0</span>
+            </div>
+            <p class="muted mini" style="margin:6px 0 14px" data-i18n="est_note">Zero hidden fees. Written consent required for non-emergency extras.</p>
+            <div style="display:flex;gap:8px">
+              <button type="button" id="btnPrintEstimate" class="btn btn-primary btn-rect" style="flex:1" data-i18n="btn_print_est">Print Estimate</button>
+              <button type="button" id="btnClearEstimate" class="btn btn-rect" data-i18n="btn_clear">Clear</button>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 4: Verified Medical Team & MMC/NMC Verification QR Codes -->
+    <section class="band tinted" id="doctors">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow" data-i18n="doc_eyebrow">Maharashtra Health Directive · Doctor Verification</span>
+            <h2 data-i18n="doc_title">Our Specialists &amp; Registration QR Codes</h2>
+          </div>
+          <p data-i18n="doc_sub">Scan any QR code or click a doctor profile to inspect qualifications, OPD timings, and NMC register verification.</p>
+        </div>
+        <div class="doc-grid" id="doctorsGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 5: Official Trilingual Patients' Rights Charter -->
+    <section class="band" id="charter">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow" data-i18n="ch_eyebrow">Mandatory Trilingual Statutory Notice</span>
+            <h2 data-i18n="ch_title">Patients' Rights Charter</h2>
+          </div>
+          <p data-i18n="ch_sub">Switch cleanly between English, मराठी, and हिंदी in the top bar at any time.</p>
+        </div>
+        <div class="charter-grid" id="charterGrid"></div>
+      </div>
+    </section>
+
+    <!-- SECTION 6: Cleveland-Style 2-Column Appointment (DPDP Act 2023) & Demo Location -->
+    <section class="band tinted no-print" id="appointment">
+      <div class="wrap">
+        <div class="sec-head">
+          <div>
+            <span class="eyebrow" data-i18n="ap_eyebrow">DPDP Act, 2023 &amp; IT Act Compliant</span>
+            <h2 data-i18n="ap_title">Request an OPD Appointment &amp; Visit Us</h2>
+          </div>
+        </div>
+
+        <div class="two-col">
+          <form id="bookingForm" class="card" style="display:grid;gap:12px">
+            <h3 style="margin:0;font-size:18px;color:var(--navy)" data-i18n="ap_form_h">Online Appointment Request (Demo)</h3>
+            <div class="form-row">
+              <label class="field"><span data-i18n="lbl_name">Patient Full Name</span>
+                <input id="bkName" required maxlength="90" placeholder="e.g. Rajesh Patil" />
+              </label>
+              <label class="field"><span data-i18n="lbl_phone">Mobile Number (Demo)</span>
+                <input id="bkPhone" required maxlength="16" placeholder="+91 98XXXXXXXX" />
+              </label>
+            </div>
+            <div class="form-row">
+              <label class="field"><span data-i18n="lbl_dept">Department</span>
+                <select id="bkDept"></select>
+              </label>
+              <label class="field"><span data-i18n="lbl_slot">Preferred Time Slot</span>
+                <select id="bkSlot">
+                  <option>Morning OPD (9:00 AM – 12:30 PM)</option>
+                  <option>Afternoon OPD (12:30 PM – 4:00 PM)</option>
+                  <option>Evening OPD (5:00 PM – 8:30 PM)</option>
+                  <option>Fasting Lab Sample (7:30 AM – 10:00 AM)</option>
+                </select>
+              </label>
+            </div>
+
+            <div class="dpdp-notice">
+              <strong style="color:var(--navy)" data-i18n="dpdp_h">DPDP Act, 2023 Privacy Notice:</strong>
+              <span data-i18n="dpdp_b">Your name, phone number, and department are processed over HTTPS strictly to schedule your consultation. Zero third-party ad tracking; erasure available on request. (This preview runs locally — no personal data is transmitted.)</span>
+            </div>
+
+            <label class="consent-row">
+              <input id="bkConsent" type="checkbox" required />
+              <span data-i18n="dpdp_chk">I voluntarily give explicit consent under India's Digital Personal Data Protection (DPDP) Act, 2023 for SevaTirth Polyclinic to contact me regarding this appointment.</span>
+            </label>
+
+            <button type="submit" class="btn btn-primary btn-rect" data-i18n="btn_book_sub">Generate Demo Appointment Token →</button>
+
+            <div id="bookingReceipt" class="receipt-box" hidden>
+              <div id="bookingReceiptText" style="line-height:1.55"></div>
+              <div style="display:flex;gap:8px;margin-top:10px;flex-wrap:wrap">
+                <button type="button" id="btnCopyReceipt" class="btn btn-sm btn-rect" data-i18n="btn_copy_rcpt">Copy Consent Receipt</button>
+              </div>
+            </div>
+          </form>
+
+          <div class="card" style="display:grid;gap:14px">
+            <span class="eyebrow" data-i18n="loc_eyebrow">Fictional Polyclinic Location &amp; Demo Desk</span>
+            <h3 id="locClinicName" style="margin:0;font-size:20px;color:var(--navy);font-family:var(--serif)">SevaTirth Polyclinic</h3>
+            <p class="muted small" id="locAddress" style="margin:0">Plot 42, Shanti Arcade, Near Vrindavan Chowk, Navjeevan Nagar, Pune – 411099, Maharashtra (Illustrative Fictional Address)</p>
+
+            <div style="display:grid;grid-template-columns:1fr 1fr;gap:10px">
+              <div class="dpdp-notice">
+                <strong style="display:block;color:var(--navy)" data-i18n="loc_hours_h">OPD &amp; Lab Timings</strong>
+                Mon–Sat: 8:00 AM – 9:00 PM<br />Sun: 9:00 AM – 2:00 PM
+              </div>
+              <div class="dpdp-notice">
+                <strong style="display:block;color:var(--navy)" data-i18n="loc_phone_h">Demo Reception Contact</strong>
+                Tel: +91 20-0000-2026 (Demo)<br />Email: care@sevatirth-demo.example
+              </div>
+            </div>
+
+            <div class="dpdp-notice">
+              <strong style="color:var(--navy)" data-i18n="loc_access_h">Patient Facilities &amp; Compliance:</strong>
+              Wheelchair-accessible ground-floor OPD, dedicated senior citizen seating, NABL-aligned sample room, printed Marathi/Hindi/English rate display at reception, and CERT-In 6-hour cyber incident SOP readiness.
+            </div>
+
+            <div class="dpdp-notice" style="background:var(--sky-soft);border-color:rgba(0,90,156,0.25)">
+              <strong style="color:var(--navy)">Want this exact website customized for your real clinic or hospital?</strong><br />
+              Contact Developer <strong>Priyesh Kulkarni</strong> directly on WhatsApp <a href="https://wa.me/917030079638?text=Hi%20Priyesh%2C%20I%20loved%20the%20SevaTirth%20Polyclinic%20website%20preview%20and%20want%20a%20similar%20Maharashtra%20Bill%202026%20compliant%20site%20for%20our%20facility." target="_blank" rel="noopener noreferrer" style="color:var(--blue);font-weight:700">+91 7030079638</a> or <a href="mailto:te.priyesh@gmail.com" style="color:var(--blue);font-weight:700">te.priyesh@gmail.com</a>.
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- SECTION 7: Dedicated Developer Profile Showcase (Priyesh Shailesh Kulkarni) -->
+    <section class="dev-band no-print" id="developer-profile">
+      <div class="wrap">
+        <div class="dev-card">
+          <div>
+            <span class="hero-pill">WEBSITE DESIGNED, ENGINEERED &amp; COMPLIANCE-CERTIFIED BY</span>
+            <h2>Priyesh Shailesh Kulkarni</h2>
+            <p>Ph.D. Computer Science Researcher (MIT-WPU, Pune) · AWS-Certified Full-Stack, AI &amp; Healthcare Web Engineer. I build ultra-fast, zero-tracker, Maharashtra Clinical Establishments Bill 2026 &amp; DPDP Act compliant websites for clinics, diagnostic labs, nursing homes, and multi-specialty hospitals in <strong>24 to 48 hours</strong>.</p>
+            <div class="dev-actions">
+              <a class="btn btn-sky" href="https://wa.me/917030079638?text=Hi%20Priyesh%2C%20I%20reviewed%20the%20SevaTirth%20Polyclinic%20preview%20and%20want%20to%20build%20our%20hospital%2Fclinic%20website." target="_blank" rel="noopener noreferrer">WhatsApp +91 7030079638 →</a>
+              <a class="btn btn-ghost-light" href="../index.html">Explore Priyesh's Main Portfolio</a>
+              <a class="btn btn-ghost-light" href="../healthcare.html">View Pricing &amp; Bill 2026 Guide</a>
+            </div>
+          </div>
+
+          <div class="dev-meta">
+            <div><strong style="color:#ffffff">Location:</strong> Pune, Maharashtra, India</div>
+            <div><strong style="color:#ffffff">Portfolio:</strong> <a href="../index.html">priyeshskulkarni.github.io</a></div>
+            <div><strong style="color:#ffffff">Healthcare Specs:</strong> <a href="../healthcare.html">priyeshskulkarni.github.io/healthcare.html</a></div>
+            <div><strong style="color:#ffffff">Direct Email:</strong> <a href="mailto:te.priyesh@gmail.com">te.priyesh@gmail.com</a></div>
+            <div><strong style="color:#ffffff">Phone / WhatsApp:</strong> <a href="https://wa.me/917030079638" target="_blank" rel="noopener noreferrer">+91 7030079638</a></div>
+            <div><strong style="color:#ffffff">Profiles:</strong> <a href="https://github.com/priyeshskulkarni" target="_blank" rel="noopener noreferrer">GitHub</a> · <a href="https://www.linkedin.com/in/priyeshskulkarni/" target="_blank" rel="noopener noreferrer">LinkedIn</a> · <a href="https://orcid.org/0009-0008-4571-3844" target="_blank" rel="noopener noreferrer">ORCID</a></div>
+            <div style="padding-top:6px;border-top:1px solid rgba(255,255,255,0.12);color:#9cc2e6;font-size:12px">Clinics from ₹12,999 (24h) · Hospitals from ₹29,999 (48–72h) · Free HTTPS Hosting Option</div>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Interactive Doctor Verification QR Modal -->
+  <dialog id="doctorModal" aria-labelledby="dmName">
+    <div style="display:flex;justify-content:space-between;align-items:flex-start;gap:12px;margin-bottom:16px">
+      <div>
+        <span class="eyebrow" data-i18n="dm_badge">MAHARASHTRA HEALTH DIRECTIVE · DOCTOR VERIFICATION</span>
+        <h3 id="dmName" style="margin:6px 0 2px;font-size:21px;font-family:var(--serif);color:var(--navy)"></h3>
+        <div id="dmDept" class="muted small"></div>
+      </div>
+      <button type="button" id="dmClose" class="btn btn-sm btn-rect" data-i18n="btn_close">Close ×</button>
+    </div>
+
+    <div class="two-col" style="align-items:center;gap:18px">
+      <div class="qr-frame" id="dmQrBox" style="padding:12px;justify-self:center"></div>
+      <div style="display:grid;gap:9px;font-size:13.5px">
+        <div><div class="eyebrow" data-i18n="dm_qual">Qualification</div><strong id="dmQual"></strong></div>
+        <div><div class="eyebrow" data-i18n="dm_reg">MMC / NMC Registration</div><div class="mono" id="dmReg" style="color:var(--blue);font-weight:700"></div></div>
+        <div><div class="eyebrow" data-i18n="dm_hours">OPD Schedule</div><div id="dmHours" class="muted"></div></div>
+        <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:6px">
+          <button type="button" id="dmBookBtn" class="btn btn-primary btn-sm btn-rect" data-i18n="dm_book">Book OPD Slot →</button>
+          <a id="dmNmcLink" class="btn btn-sm btn-rect" href="https://www.nmc.org.in/information-desk/indian-medical-register/" target="_blank" rel="noopener noreferrer" data-i18n="dm_nmc">NMC Register ↗</a>
+          <button type="button" id="dmCopyReg" class="btn btn-sm btn-rect" data-i18n="dm_copy">Copy Reg. ID</button>
+        </div>
+      </div>
+    </div>
+  </dialog>
+
+  <!-- Mayo-Inspired Deep Navy Footer -->
+  <footer class="site-footer no-print">
+    <div class="wrap">
+      <div class="footer-grid">
+        <div>
+          <strong style="font-family:var(--serif);font-size:20px;color:#ffffff;display:block;margin-bottom:8px" id="footClinicName">SevaTirth Polyclinic</strong>
+          <p style="margin:0 0 10px;color:#b2c7dd">Plot 42, Shanti Arcade, Near Vrindavan Chowk, Navjeevan Nagar, Pune – 411099, Maharashtra.<br /><em>(Fictional clinic name, address &amp; illustrative demo rates.)</em></p>
+          <div style="color:#7dd3fc;font-weight:600">Demo Reception: +91 20-0000-2026</div>
+        </div>
+        <div>
+          <h4>Patient Care</h4>
+          <ul>
+            <li><a href="#az-care">Conditions &amp; Symptoms A–Z</a></li>
+            <li><a href="#departments">Clinical Departments</a></li>
+            <li><a href="#doctors">Doctors &amp; QR Verification</a></li>
+            <li><a href="#appointment">Online Appointment (DPDP)</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>MH Bill 2026 Norms</h4>
+          <ul>
+            <li><a href="#rates">Clause 11 HTML Rate Card</a></li>
+            <li><a href="#rates">Itemised Bill Estimator</a></li>
+            <li><a href="#charter">Patients' Rights Charter</a></li>
+            <li><a href="../healthcare.html">Full Compliance Guide ↗</a></li>
+          </ul>
+        </div>
+        <div>
+          <h4>Developer Profile</h4>
+          <ul>
+            <li><a href="../index.html">Priyesh Kulkarni Portfolio</a></li>
+            <li><a href="../healthcare.html">Hospital Website Pricing</a></li>
+            <li><a href="https://wa.me/917030079638" target="_blank" rel="noopener noreferrer">WhatsApp +91 7030079638</a></li>
+            <li><a href="mailto:te.priyesh@gmail.com">te.priyesh@gmail.com</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="footer-bottom">
+        <div>© 2026 SevaTirth Polyclinic (Reference Preview) · Engineered by <a href="../index.html" style="color:#7dd3fc;font-weight:600">Priyesh Shailesh Kulkarni (Pune)</a></div>
+        <div>Maharashtra Clinical Establishments Bill, 2026 &amp; DPDP Act, 2023 Reference Implementation</div>
+      </div>
+    </div>
+  </footer>
+</body>
+</html>

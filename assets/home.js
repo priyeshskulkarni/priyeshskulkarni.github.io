@@ -292,10 +292,10 @@
       num: '05',
       tab: 'Healthcare',
       role: 'MAHARASHTRA HEALTHCARE WEB',
-      title: 'Bill 2026 Trilingual Hospital Portals',
-      desc: 'Marathi, Hindi & English web-text rate cards, Doctor NMC/MMC QR verification, DPDP consent & synced reception print.',
+      title: 'SevaTirth Polyclinic — Bill 2026 Flagship',
+      desc: 'Independent Cleveland & Mayo-inspired clinic website: A–Z Care Finder, Marathi/Hindi/English rates, Doctor QR & DPDP consent.',
       img: `${ASSET_PREFIX}/streams/healthcare.webp`,
-      href: 'hospital-demo.html',
+      href: 'sevatirth/',
       external: false,
     },
   ];
@@ -403,12 +403,12 @@
   const PROJECTS = [
     {
       num: '01',
-      title: 'Maharashtra Hospital Compliance Suite',
+      title: 'SevaTirth Polyclinic (A–Z Preview)',
       cat: 'Healthcare Web · Bill 2026 · DPDP',
-      tools: 'Marathi / Hindi / English Rate Cards · ISO QR Doctor Verification · Synced Reception Print',
-      chips: ['Bill 2026', 'ISO QR', 'Trilingual'],
+      tools: 'Mayo A–Z Care Finder · Marathi / Hindi / English Rate Card · Doctor QR · Itemised Estimator',
+      chips: ['Bill 2026', 'A–Z Care', 'Trilingual'],
       img: `${ASSET_PREFIX}/streams/healthcare.webp`,
-      href: 'hospital-demo.html',
+      href: 'sevatirth/',
       external: false,
     },
     {

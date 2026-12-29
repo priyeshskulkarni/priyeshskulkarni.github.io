@@ -1,0 +1,560 @@
+/* SevaTirth Polyclinic — Independent Clinical Design System
+ * Inspired by Cleveland Clinic & Mayo Clinic patient-first minimalism,
+ * engineered for Maharashtra Clinical Establishments Bill, 2026 & DPDP Act, 2023.
+ */
+:root {
+  --bg: #ffffff;
+  --surface: #ffffff;
+  --tint: #f4f8fb;
+  --tint-2: #e9f2f8;
+  --navy: #0a223e;
+  --blue: #005a9c;
+  --blue-hover: #004478;
+  --sky: #0284c7;
+  --sky-soft: #e0f2fe;
+  --green: #0f7b52;
+  --green-soft: #e7f6ef;
+  --ink: #18222f;
+  --muted: #4b5d70;
+  --faint: #6c7d8f;
+  --line: #dbe5ef;
+  --line-strong: #bfd2e4;
+  --radius: 12px;
+  --serif: "Source Serif 4", Georgia, "Times New Roman", serif;
+  --sans: "Plus Jakarta Sans", "Nirmala UI", system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+  --mono: ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; background: var(--bg); }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--sans);
+  font-size: 15px;
+  line-height: 1.6;
+  -webkit-font-smoothing: antialiased;
+}
+a { color: inherit; text-decoration: none; }
+button, input, select, textarea { font: inherit; }
+button { cursor: pointer; }
+button:disabled { opacity: 0.45; cursor: not-allowed; }
+.mono { font-family: var(--mono); }
+.muted { color: var(--muted); }
+.faint { color: var(--faint); }
+.small { font-size: 13.5px; }
+.mini { font-size: 12px; }
+.hidden, [hidden] { display: none !important; }
+
+.wrap { max-width: 1220px; margin: 0 auto; padding: 0 24px; }
+
+/* Scroll progress */
+.scroll-bar {
+  position: fixed; top: 0; left: 0; height: 3px; width: 0%;
+  background: linear-gradient(90deg, var(--blue), var(--sky), var(--green));
+  z-index: 200; pointer-events: none; transition: width 0.08s linear;
+}
+
+/* Subtle Preview Attribution Banner */
+.preview-ribbon {
+  background: var(--navy);
+  color: #dbe8f6;
+  font-size: 12px;
+  padding: 7px 0;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.preview-ribbon-inner {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap;
+}
+.preview-ribbon a { color: #7dd3fc; font-weight: 600; }
+.preview-ribbon a:hover { text-decoration: underline; }
+.preview-links { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+
+/* 2-Tier Cleveland / Mayo Minimalist Header */
+.utility-bar {
+  background: var(--tint);
+  border-bottom: 1px solid var(--line);
+  font-size: 12px;
+  color: var(--muted);
+}
+.utility-inner {
+  min-height: 40px;
+  display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap;
+  padding: 5px 0;
+}
+.utility-left { display: flex; align-items: center; gap: 14px; flex-wrap: wrap; }
+.status-dot {
+  display: inline-flex; align-items: center; gap: 6px;
+  color: var(--green); font-weight: 600;
+}
+.status-dot::before {
+  content: ""; width: 8px; height: 8px; border-radius: 50%;
+  background: var(--green); box-shadow: 0 0 0 3px rgba(15, 123, 82, 0.18);
+}
+.utility-right { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; }
+
+.lang-switch {
+  display: inline-flex; padding: 2px; border-radius: 999px;
+  background: #ffffff; border: 1px solid var(--line-strong);
+}
+.lang-switch button {
+  border: 0; background: transparent; padding: 4px 12px; border-radius: 999px;
+  font-size: 12px; font-weight: 600; color: var(--muted); transition: all 0.18s ease;
+}
+.lang-switch button.active {
+  background: var(--blue); color: #ffffff;
+}
+
+.site-header {
+  position: sticky; top: 0; z-index: 90;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--line);
+}
+.header-inner {
+  min-height: 70px;
+  display: flex; align-items: center; justify-content: space-between; gap: 18px;
+}
+.clinic-brand {
+  display: inline-flex; align-items: center; gap: 12px; min-width: 0;
+}
+.brand-emblem {
+  width: 40px; height: 40px; border-radius: 10px; flex-shrink: 0;
+  background: var(--blue); color: #ffffff;
+  display: grid; place-items: center; position: relative;
+}
+.brand-emblem::after {
+  content: ""; position: absolute; right: -3px; bottom: -3px;
+  width: 12px; height: 12px; border-radius: 50%;
+  background: var(--green); border: 2px solid #ffffff;
+}
+.brand-name {
+  font-family: var(--serif);
+  font-size: 20px; font-weight: 700; color: var(--navy); line-height: 1.15;
+  display: block;
+}
+.brand-sub {
+  display: block; font-size: 11px; letter-spacing: 0.7px; text-transform: uppercase;
+  color: var(--faint); font-weight: 600;
+}
+.main-nav { display: flex; align-items: center; gap: 22px; }
+.main-nav a {
+  font-size: 14px; font-weight: 600; color: var(--ink);
+  padding: 6px 0; border-bottom: 2px solid transparent; transition: all 0.18s ease;
+  white-space: nowrap;
+}
+.main-nav a:hover { color: var(--blue); border-bottom-color: var(--blue); }
+.header-acts { display: flex; align-items: center; gap: 8px; flex-shrink: 0; }
+
+/* Buttons */
+.btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: 7px;
+  padding: 9px 18px; border-radius: 999px;
+  font-size: 13.5px; font-weight: 600; border: 1px solid var(--line-strong);
+  background: #ffffff; color: var(--ink); white-space: nowrap;
+  transition: all 0.18s ease;
+}
+.btn:hover { border-color: var(--blue); color: var(--blue); background: var(--tint); }
+.btn-primary {
+  background: var(--blue); border-color: var(--blue); color: #ffffff;
+}
+.btn-primary:hover { background: var(--blue-hover); border-color: var(--blue-hover); color: #ffffff; }
+.btn-green {
+  background: var(--green); border-color: var(--green); color: #ffffff;
+}
+.btn-green:hover { background: #0a6342; border-color: #0a6342; color: #ffffff; }
+.btn-sm { padding: 6px 12px; font-size: 12.5px; }
+.btn-rect { border-radius: 8px; }
+.btn-added { background: var(--blue); border-color: var(--blue); color: #ffffff; }
+.btn-added:hover { background: var(--blue-hover); color: #ffffff; }
+
+/* Editorial Hero (Mayo / Cleveland Synthesis) */
+.hero {
+  position: relative;
+  background: linear-gradient(110deg, rgba(10, 34, 62, 0.90) 0%, rgba(0, 90, 156, 0.80) 56%, rgba(10, 34, 62, 0.72) 100%),
+              url("hero-clinic.webp") center / cover no-repeat;
+  color: #ffffff;
+  padding: 62px 0 88px;
+}
+.hero-grid {
+  display: grid; grid-template-columns: 1.38fr 0.62fr; gap: 36px; align-items: center;
+}
+.hero-pill {
+  display: inline-flex; align-items: center; gap: 8px;
+  padding: 5px 13px; border-radius: 999px;
+  background: rgba(255, 255, 255, 0.14);
+  border: 1px solid rgba(255, 255, 255, 0.28);
+  font-size: 11.5px; letter-spacing: 1px; text-transform: uppercase; font-weight: 600;
+  color: #e0f2fe;
+}
+.hero h1 {
+  font-family: var(--serif);
+  font-size: clamp(32px, 4.2vw, 52px);
+  line-height: 1.1; font-weight: 600; margin: 16px 0 14px;
+  letter-spacing: -0.015em;
+}
+.hero p.hero-lead {
+  margin: 0 0 24px; font-size: 16.5px; line-height: 1.62;
+  color: rgba(255, 255, 255, 0.88); max-width: 620px;
+}
+
+/* Unified Instant Care Search Bar */
+.global-search-wrap { position: relative; max-width: 600px; margin-bottom: 22px; }
+.global-search-box {
+  display: flex; align-items: center; gap: 8px;
+  background: #ffffff; border-radius: 999px; padding: 6px 6px 6px 18px;
+  box-shadow: 0 14px 36px rgba(10, 34, 62, 0.34);
+}
+.global-search-box input {
+  flex: 1; border: 0; outline: none; background: transparent;
+  font-size: 14.5px; color: var(--ink); min-width: 0;
+}
+.global-search-results {
+  position: absolute; top: calc(100% + 8px); left: 0; right: 0; z-index: 60;
+  background: #ffffff; color: var(--ink);
+  border: 1px solid var(--line-strong); border-radius: 14px;
+  box-shadow: 0 20px 50px rgba(10, 34, 62, 0.22);
+  max-height: 310px; overflow-y: auto; padding: 6px;
+}
+.search-hit {
+  display: flex; justify-content: space-between; align-items: center; gap: 12px;
+  width: 100%; text-align: left; border: 0; background: transparent;
+  padding: 10px 12px; border-radius: 8px; color: var(--ink);
+}
+.search-hit:hover { background: var(--tint); }
+.search-hit-tag {
+  font-size: 10.5px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.7px;
+  padding: 2px 8px; border-radius: 999px; background: var(--sky-soft); color: var(--blue);
+  flex-shrink: 0;
+}
+
+.hero-quick-links {
+  display: flex; align-items: center; gap: 22px; flex-wrap: wrap; font-size: 14px; font-weight: 600;
+}
+.hero-quick-links a {
+  color: #ffffff; border-bottom: 1.5px solid rgba(125, 211, 252, 0.75); padding-bottom: 2px;
+}
+.hero-quick-links a:hover { color: #bae6fd; border-bottom-color: #ffffff; }
+
+/* Hero Reception QR Standee Card */
+.hero-qr-card {
+  background: rgba(255, 255, 255, 0.97);
+  color: var(--ink);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: 0 20px 50px rgba(10, 34, 62, 0.34);
+  display: grid; gap: 12px; justify-items: center; text-align: center;
+}
+.qr-frame {
+  background: #ffffff; padding: 8px; border-radius: 10px; border: 1px solid var(--line);
+  display: inline-flex; flex-direction: column; align-items: center; gap: 4px;
+}
+.qr-frame svg { width: 112px; height: 112px; display: block; }
+.qr-frame small { font-family: var(--mono); font-size: 9.5px; font-weight: 700; color: var(--muted); }
+
+/* 4 Overlapping Quick-Task Cards (Cleveland / Mayo Core Action Row) */
+.task-strip { margin-top: -42px; position: relative; z-index: 15; padding-bottom: 28px; }
+.task-grid {
+  display: grid; grid-template-columns: repeat(4, 1fr); gap: 16px;
+}
+.task-card {
+  background: #ffffff;
+  border: 1px solid var(--line);
+  border-top: 3px solid var(--blue);
+  border-radius: var(--radius);
+  padding: 20px;
+  box-shadow: 0 10px 28px rgba(10, 34, 62, 0.08);
+  display: flex; flex-direction: column; gap: 6px;
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+}
+.task-card:hover {
+  transform: translateY(-4px);
+  box-shadow: 0 16px 36px rgba(0, 90, 156, 0.14);
+  border-color: var(--sky);
+}
+.task-card span.kicker {
+  font-size: 11px; letter-spacing: 1px; text-transform: uppercase; font-weight: 700; color: var(--blue);
+}
+.task-card h3 { margin: 0; font-size: 16.5px; color: var(--navy); }
+.task-card p { margin: 0; font-size: 13px; color: var(--muted); }
+
+/* Section Layout */
+section.band { padding: 62px 0; border-bottom: 1px solid var(--line); }
+section.band.tinted { background: var(--tint); }
+.sec-head {
+  display: flex; justify-content: space-between; align-items: flex-end; gap: 20px;
+  flex-wrap: wrap; margin-bottom: 28px;
+}
+.eyebrow {
+  font-size: 11.5px; letter-spacing: 1.4px; text-transform: uppercase; font-weight: 700;
+  color: var(--blue); display: inline-block;
+}
+.sec-head h2 {
+  font-family: var(--serif);
+  font-size: clamp(26px, 3.1vw, 36px); font-weight: 600; color: var(--navy);
+  margin: 6px 0 0; line-height: 1.18;
+}
+.sec-head p { margin: 0; color: var(--muted); font-size: 14.5px; max-width: 460px; }
+.badge-green {
+  display: inline-flex; align-items: center; gap: 6px;
+  font-size: 11.5px; font-weight: 700; padding: 5px 12px; border-radius: 999px;
+  background: var(--green-soft); color: var(--green); border: 1px solid rgba(15, 123, 82, 0.22);
+}
+
+/* Mayo Clinic A-Z Circular Letter Finder */
+.az-banner {
+  background: linear-gradient(120deg, var(--navy), var(--blue));
+  color: #ffffff;
+  border-radius: 16px;
+  padding: 28px;
+  display: grid; grid-template-columns: 0.95fr 1.25fr; gap: 26px; align-items: center;
+  margin-bottom: 24px;
+}
+.az-banner h3 {
+  font-family: var(--serif); margin: 6px 0 8px; font-size: 24px; font-weight: 600;
+}
+.az-banner p { margin: 0 0 14px; font-size: 13.8px; color: rgba(255, 255, 255, 0.84); }
+.az-search-input {
+  width: 100%; padding: 10px 16px; border-radius: 999px; border: 0; outline: none;
+  font-size: 14px; color: var(--ink);
+}
+.az-letters {
+  display: flex; flex-wrap: wrap; gap: 7px; justify-content: flex-start;
+}
+.az-btn {
+  width: 36px; height: 36px; border-radius: 50%;
+  border: 1px solid rgba(255, 255, 255, 0.36);
+  background: rgba(255, 255, 255, 0.08);
+  color: #ffffff; font-size: 13px; font-weight: 700;
+  display: grid; place-items: center; transition: all 0.16s ease;
+}
+.az-btn.az-all { width: auto; padding: 0 14px; border-radius: 999px; }
+.az-btn:hover { background: rgba(255, 255, 255, 0.22); border-color: #ffffff; }
+.az-btn.active { background: #ffffff; color: var(--blue); border-color: #ffffff; }
+
+.az-results-grid {
+  display: grid; grid-template-columns: repeat(3, 1fr); gap: 14px;
+}
+.az-card {
+  background: #ffffff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 18px; display: flex; flex-direction: column; gap: 8px;
+  transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.az-card:hover { border-color: var(--sky); box-shadow: 0 8px 24px rgba(0, 90, 156, 0.08); }
+.az-card-top { display: flex; justify-content: space-between; align-items: baseline; gap: 8px; }
+.az-letter-tag {
+  font-family: var(--serif); font-weight: 700; font-size: 13px;
+  width: 26px; height: 26px; border-radius: 50%;
+  background: var(--sky-soft); color: var(--blue);
+  display: grid; place-items: center; flex-shrink: 0;
+}
+.az-card h4 { margin: 0; font-size: 15.5px; color: var(--navy); flex: 1; }
+.az-card p { margin: 0; font-size: 13px; color: var(--muted); flex: 1; }
+.az-card-foot {
+  display: flex; justify-content: space-between; align-items: center; gap: 8px;
+  padding-top: 8px; border-top: 1px solid var(--line); font-size: 12.5px;
+}
+
+/* Featured Departments Grid (Cleveland Clinic Style) */
+.dept-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.dept-card {
+  background: #ffffff; border: 1px solid var(--line); border-radius: var(--radius);
+  padding: 22px; display: flex; flex-direction: column; gap: 8px;
+  transition: transform 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.dept-card:hover {
+  transform: translateY(-2px); border-color: var(--blue);
+  box-shadow: 0 10px 26px rgba(0, 90, 156, 0.09);
+}
+.dept-card h3 { margin: 0; font-size: 17px; color: var(--navy); }
+.dept-card p { margin: 0; font-size: 13.5px; color: var(--muted); flex: 1; }
+
+/* Clause 11 Rate Schedule + Sticky Estimator + Admin Drawer */
+.admin-drawer {
+  background: var(--tint-2); border: 1px solid var(--line-strong); border-radius: 14px;
+  padding: 20px 22px; margin-bottom: 22px;
+}
+.admin-rate-list {
+  display: grid; gap: 8px; max-height: 220px; overflow-y: auto; padding-right: 4px; margin-top: 8px;
+}
+.admin-rate-row {
+  display: grid; grid-template-columns: 74px 1fr 110px; gap: 8px; align-items: center; font-size: 13px;
+}
+.toolbar { display: flex; gap: 10px; flex-wrap: wrap; margin-bottom: 16px; }
+.toolbar input, .toolbar select {
+  padding: 10px 14px; border: 1px solid var(--line-strong); border-radius: 9px;
+  background: #ffffff; color: var(--ink);
+}
+.toolbar input { flex: 1; min-width: 220px; }
+.toolbar select { min-width: 200px; }
+
+.est-layout { display: grid; grid-template-columns: 1.5fr 0.72fr; gap: 20px; align-items: start; }
+.table-wrap {
+  background: #ffffff; border: 1px solid var(--line); border-radius: var(--radius); overflow-x: auto;
+}
+table { border-collapse: collapse; width: 100%; min-width: 600px; }
+th, td { text-align: left; padding: 13px 14px; border-bottom: 1px solid var(--line); vertical-align: top; }
+th {
+  background: var(--tint); font-size: 11px; letter-spacing: 0.9px;
+  text-transform: uppercase; color: var(--muted); font-weight: 700;
+}
+td.mono { white-space: nowrap; }
+td small { display: block; font-size: 12px; color: var(--faint); }
+tbody tr:hover { background: #fafdff; }
+
+.card {
+  background: #ffffff; border: 1px solid var(--line); border-radius: var(--radius); padding: 22px;
+}
+.est-panel { position: sticky; top: 86px; border-top: 3px solid var(--blue); }
+.est-row {
+  display: flex; justify-content: space-between; align-items: center; gap: 10px;
+  padding: 9px 0; border-bottom: 1px solid var(--line); font-size: 13px;
+}
+.est-qty { display: inline-flex; align-items: center; gap: 6px; }
+.est-qty button {
+  width: 24px; height: 24px; padding: 0; border-radius: 6px;
+  border: 1px solid var(--line-strong); background: var(--tint); color: var(--ink); font-weight: 700;
+}
+.est-total {
+  display: flex; justify-content: space-between; align-items: baseline;
+  padding-top: 14px; font-size: 18px; font-weight: 700; color: var(--navy);
+}
+.est-pulse { animation: flashSky 0.55s ease; }
+@keyframes flashSky {
+  0% { color: var(--sky); transform: scale(1.08); }
+  100% { color: var(--navy); transform: scale(1); }
+}
+
+/* Doctor Cards with Scannable QR */
+.doc-grid { display: grid; grid-template-columns: repeat(2, 1fr); gap: 18px; }
+.doc-card {
+  background: #ffffff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px;
+  display: grid; grid-template-columns: 1fr 112px; gap: 16px; align-items: center;
+  cursor: pointer; transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+.doc-card:hover { border-color: var(--blue); box-shadow: 0 12px 30px rgba(0, 90, 156, 0.10); }
+.doc-card h3 { margin: 4px 0 2px; font-size: 17px; color: var(--navy); }
+.doc-card .qr-frame svg { width: 88px; height: 88px; }
+
+/* Charter & Appointment Forms */
+.two-col { display: grid; grid-template-columns: 1fr 1fr; gap: 22px; align-items: start; }
+.charter-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 16px; }
+.charter-card {
+  background: #ffffff; border: 1px solid var(--line); border-radius: var(--radius); padding: 20px;
+}
+.charter-card h3 { margin: 6px 0; font-size: 15.5px; color: var(--navy); }
+.charter-card p { margin: 0; font-size: 13.5px; color: var(--muted); }
+
+label.field { display: grid; gap: 6px; font-size: 13px; font-weight: 600; color: var(--ink); }
+.field input, .field select, .field textarea {
+  width: 100%; padding: 10px 12px; border: 1px solid var(--line-strong);
+  border-radius: 8px; background: #ffffff; color: var(--ink);
+}
+.field input:focus, .field select:focus, .field textarea:focus {
+  outline: none; border-color: var(--blue); box-shadow: 0 0 0 3px rgba(0, 90, 156, 0.12);
+}
+.form-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; }
+.dpdp-notice {
+  background: var(--tint); border: 1px solid var(--line-strong); border-radius: 9px;
+  padding: 12px 14px; font-size: 12.8px; color: var(--muted);
+}
+.consent-row {
+  display: flex; align-items: flex-start; gap: 10px; font-size: 13px; cursor: pointer;
+}
+.consent-row input { margin-top: 3px; flex-shrink: 0; }
+.receipt-box {
+  border: 1.5px solid var(--green); background: var(--green-soft);
+  border-radius: 10px; padding: 14px 16px; font-size: 13px; color: var(--ink);
+}
+
+/* Developer Profile Showcase (Priyesh Kulkarni Attribution Band) */
+.dev-band {
+  background: linear-gradient(135deg, #061427 0%, #0d2744 100%);
+  color: #e6f0f8;
+  padding: 58px 0;
+}
+.dev-card {
+  display: grid; grid-template-columns: 1.3fr 0.7fr; gap: 28px; align-items: center;
+  border: 1px solid rgba(125, 211, 252, 0.28);
+  background: rgba(255, 255, 255, 0.04);
+  border-radius: 16px;
+  padding: 30px;
+}
+.dev-card h2 {
+  font-family: var(--serif); margin: 8px 0 10px; font-size: clamp(24px, 2.8vw, 32px); color: #ffffff;
+}
+.dev-card p { margin: 0 0 16px; color: #c4d6e8; font-size: 14.5px; }
+.dev-meta {
+  display: grid; gap: 10px;
+  background: rgba(6, 11, 18, 0.55);
+  border: 1px solid rgba(125, 211, 252, 0.22);
+  border-radius: 12px; padding: 18px; font-size: 13.5px;
+}
+.dev-meta a { color: #7dd3fc; font-weight: 600; }
+.dev-meta a:hover { text-decoration: underline; }
+.dev-actions { display: flex; gap: 10px; flex-wrap: wrap; }
+.btn-sky {
+  background: #7dd3fc; border-color: #7dd3fc; color: #061427; font-weight: 700;
+}
+.btn-sky:hover { background: #bae6fd; border-color: #bae6fd; color: #061427; }
+.btn-ghost-light {
+  background: transparent; border-color: rgba(255, 255, 255, 0.3); color: #ffffff;
+}
+.btn-ghost-light:hover { background: rgba(255, 255, 255, 0.1); border-color: #7dd3fc; color: #ffffff; }
+
+/* Deep Mayo-Style Navy Footer */
+.site-footer {
+  background: var(--navy); color: #cbd9e8; padding: 52px 0 34px; font-size: 13.5px;
+}
+.footer-grid {
+  display: grid; grid-template-columns: 1.4fr 1fr 1fr 1fr; gap: 28px; padding-bottom: 30px;
+  border-bottom: 1px solid rgba(255, 255, 255, 0.12);
+}
+.site-footer h4 {
+  margin: 0 0 12px; font-size: 12px; letter-spacing: 1.2px; text-transform: uppercase; color: #7dd3fc;
+}
+.site-footer ul { list-style: none; padding: 0; margin: 0; display: grid; gap: 8px; }
+.site-footer a:hover { color: #ffffff; text-decoration: underline; }
+.footer-bottom {
+  padding-top: 20px; display: flex; justify-content: space-between; align-items: center;
+  gap: 14px; flex-wrap: wrap; font-size: 12.5px; color: #9ab2ca;
+}
+
+/* Native Dialog Modal */
+dialog {
+  border: 1px solid var(--line-strong); border-radius: 16px;
+  padding: 26px; width: min(580px, 94vw); max-height: 90vh; overflow: auto;
+  box-shadow: 0 24px 70px rgba(10, 34, 62, 0.35);
+}
+dialog::backdrop { background: rgba(10, 34, 62, 0.62); backdrop-filter: blur(4px); }
+
+/* Print Sheets (A4 Official Rate Board OR A4 Itemised Estimate) */
+.print-only, .print-estimate-sheet { display: none; }
+
+@media (max-width: 1080px) {
+  .main-nav { display: none; }
+  .hero-grid, .az-banner, .est-layout, .dev-card { grid-template-columns: 1fr; }
+  .task-grid { grid-template-columns: repeat(2, 1fr); }
+  .az-results-grid, .dept-grid, .charter-grid { grid-template-columns: repeat(2, 1fr); }
+  .footer-grid { grid-template-columns: 1fr 1fr; }
+  .est-panel { position: static; }
+}
+@media (max-width: 640px) {
+  .task-grid, .az-results-grid, .dept-grid, .charter-grid, .doc-grid, .two-col, .form-row, .footer-grid {
+    grid-template-columns: 1fr;
+  }
+  .doc-card { grid-template-columns: 1fr; }
+  .hero { padding: 42px 0 64px; }
+}
+@media print {
+  body { background: #ffffff !important; color: #000000 !important; font-size: 12px; }
+  .no-print, .preview-ribbon, .utility-bar, .site-header, .hero, .task-strip, #az-care, #departments, #appointment, .dev-band, .site-footer, dialog, .scroll-bar {
+    display: none !important;
+  }
+  .print-only { display: block !important; }
+  body.printing-estimate .print-only, body.printing-estimate main { display: none !important; }
+  body.printing-estimate .print-estimate-sheet { display: block !important; }
+  table { min-width: 0 !important; }
+  th, td { padding: 7px 8px !important; border-bottom: 1px solid #cbd5e1 !important; color: #000 !important; }
+}

@@ -14,7 +14,7 @@
   const FORMSUBMIT_AJAX = `https://formsubmit.co/ajax/${EMAIL}`;
   const WHATSAPP_NUM = '917030079638';
   const LIVE_ORIGIN = 'https://priyeshskulkarni.github.io';
-  const DEMO_REL_PATH = 'hospital-demo.html';
+  const DEMO_REL_PATH = 'sevatirth/';
   const HC_REL_PATH = 'healthcare.html';
   const HOME_REL_PATH = 'index.html';
 
@@ -380,7 +380,7 @@
     const target = extractPreviewTarget(raw);
     if (target) {
       const qs = new URLSearchParams({ name: target.name, city: target.city, lang: lang === 'en' ? 'mr' : lang });
-      const liveUrl = `${LIVE_ORIGIN}/hospital-demo.html?${qs.toString()}`;
+      const liveUrl = `${LIVE_ORIGIN}/sevatirth/?${qs.toString()}`;
       const localUrl = `${DEMO_REL_PATH}?${qs.toString()}`;
       return {
         text: L(
@@ -624,17 +624,17 @@
     }
 
     // 14. Site Map & Navigation Helper
-    if (/\b(sitemap|site map|navigate|pages|where|home|portfolio|links)\b/i.test(raw) || /(साइटमॅप|साइटमैप|पेज|मुख्य पृष्ठ)/i.test(raw)) {
+    if (/\b(sitemap|site map|navigate|pages|where|home|portfolio|links|sevatirth)\b/i.test(raw) || /(साइटमॅप|साइटमैप|पेज|मुख्य पृष्ठ|सेवातीर्थ)/i.test(raw)) {
       return {
         text: L(
-          'Complete Site Map:\n• Home Portfolio & 3 Live Engineering Demos (shipcheck, Voice AI, Drilling ROP)\n• Maharashtra Healthcare Compliance (Readiness Quiz, Penalty Checker & Preview Builder)\n• Live Trilingual Hospital Demo (Admin Rate Editor, Clause 11 Estimator & Doctor QR)',
-          'आमच्या वेबसाइटची संपूर्ण रचना (Site Map):\n• मुख्य पोर्टफोलिओ आणि ३ लाइव्ह इंजिनिअरिंग डेमो\n• महाराष्ट्र हॉस्पिटल कंप्लायन्स (स्व-तपासणी, दंड कॅल्क्युलेटर आणि प्रिव्ह्यू बिल्डर)\n• थेट त्रिभाषिक हॉस्पिटल डेमो (अॅडमिन दर संपादक, कलम ११ बिल अंदाज आणि डॉक्टर QR)',
-          'हमारी वेबसाइट का संपूर्ण साइट मैप:\n• मुख्य पोर्टफोलियो और 3 लाइव इंजीनियरिंग डेमो\n• महाराष्ट्र अस्पताल अनुपालन (रेडीनेस क्विज़, जुर्माना कैलकुलेटर और प्रीव्यू बिल्डर)\n• लाइव त्रिभाषी अस्पताल डेमो (एडमिन रेट एडिटर, धारा 11 बिल अनुमानक और डॉक्टर QR)'
+          'Complete Site Map:\n• Home Portfolio & 3 Live Engineering Demos (shipcheck, Voice AI, Drilling ROP)\n• Maharashtra Healthcare Compliance (Readiness Quiz, Penalty Checker & Preview Builder)\n• SevaTirth Polyclinic — Independent A–Z Clinic Preview (Mayo A–Z Finder, Marathi/Hindi/English Rates, Doctor QR & DPDP Booking)',
+          'आमच्या वेबसाइटची संपूर्ण रचना (Site Map):\n• मुख्य पोर्टफोलिओ आणि ३ लाइव्ह इंजिनिअरिंग डेमो\n• महाराष्ट्र हॉस्पिटल कंप्लायन्स (स्व-तपासणी, दंड कॅल्क्युलेटर आणि प्रिव्ह्यू बिल्डर)\n• सेवातीर्थ पॉलीक्लिनिक — स्वतंत्र A–Z क्लिनिक डेमो (मराठी/हिंदी/इंग्रजी दरपत्रक, कलम ११ बिल अंदाज आणि डॉक्टर QR)',
+          'हमारी वेबसाइट का संपूर्ण साइट मैप:\n• मुख्य पोर्टफोलियो और 3 लाइव इंजीनियरिंग डेमो\n• महाराष्ट्र अस्पताल अनुपालन (रेडीनेस क्विज़, जुर्माना कैलकुलेटर और प्रीव्यू बिल्डर)\n• सेवातीर्थ पॉलीक्लिनिक — स्वतंत्र A–Z क्लिनिक प्रीव्यू (मराठी/हिंदी/अंग्रेज़ी दर सूची, धारा 11 अनुमानक और डॉक्टर QR)'
         ),
         actions: [
           { label: L('Home Portfolio', 'मुख्य पोर्टफोलिओ', 'मुख्य पोर्टफोलियो'), href: HOME_REL_PATH },
-          { label: L('Healthcare Compliance', 'हॉस्पिटल नियम', 'अस्पताल नियम'), href: HC_REL_PATH, primary: true },
-          { label: L('Live Hospital Demo', 'हॉस्पिटल डेमो', 'अस्पताल डेमो'), href: DEMO_REL_PATH },
+          { label: L('Healthcare Compliance', 'हॉस्पिटल नियम', 'अस्पताल नियम'), href: HC_REL_PATH },
+          { label: L('SevaTirth Polyclinic ->', 'सेवातीर्थ डेमो ->', 'सेवातीर्थ डेमो ->'), href: DEMO_REL_PATH, primary: true },
         ],
       };
     }
