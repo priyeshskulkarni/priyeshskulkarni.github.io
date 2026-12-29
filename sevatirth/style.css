@@ -77,6 +77,150 @@ html.a11y-contrast .queue-card {
   border-width: 2px;
 }
 
+/* Calm Deep Slate & Muted Teal Night Mode (Eye-Friendly Evening OPD / Night Reading) */
+html[data-theme="night"] {
+  --bg: #11181b;
+  --surface: #192328;
+  --tint: #151e22;
+  --tint-2: #1f2d33;
+  --mist: #4c7378;
+  --mist-soft: #1d2f34;
+  --ochre: #d6ac75;
+  --ochre-soft: #241f18;
+  --crimson: #c25252;
+  --crimson-hover: #a84242;
+  --navy: #e8eff1;
+  --slate-deep: #0c1215;
+  --blue: #4a878f;
+  --blue-hover: #3b6e75;
+  --sky: #5c9aa2;
+  --sky-soft: #1d2f34;
+  --green: #5fb399;
+  --green-soft: #182b26;
+  --amber-bg: #272118;
+  --amber-ink: #e5c390;
+  --amber-line: #4b3d29;
+  --ink: #dde6e9;
+  --muted: #a1b1b8;
+  --faint: #81939b;
+  --line: #28363d;
+  --line-strong: #394b54;
+  --shadow-soft: 0 2px 14px rgba(0, 0, 0, 0.28);
+  --shadow-hover: 0 10px 28px rgba(0, 0, 0, 0.42);
+}
+html[data-theme="night"] .site-header {
+  background: rgba(17, 24, 27, 0.94);
+}
+html[data-theme="night"] .hero {
+  background: linear-gradient(135deg, #11181b 0%, #17262b 56%, #11181b 100%);
+}
+html[data-theme="night"] section.band.tinted {
+  background: var(--tint);
+}
+html[data-theme="night"] .lang-switch,
+html[data-theme="night"] .a11y-btn,
+html[data-theme="night"] .btn,
+html[data-theme="night"] .hero-pill,
+html[data-theme="night"] .global-search-box,
+html[data-theme="night"] .global-search-results,
+html[data-theme="night"] .live-queue-banner,
+html[data-theme="night"] .hero-visual-card,
+html[data-theme="night"] .task-card,
+html[data-theme="night"] .az-banner,
+html[data-theme="night"] .az-card,
+html[data-theme="night"] .dept-card:hover,
+html[data-theme="night"] .doc-card:hover,
+html[data-theme="night"] .table-wrap,
+html[data-theme="night"] .card,
+html[data-theme="night"] .charter-card,
+html[data-theme="night"] .kpi-card,
+html[data-theme="night"] .staff-tabs,
+html[data-theme="night"] .queue-card,
+html[data-theme="night"] .toolbar input,
+html[data-theme="night"] .toolbar select,
+html[data-theme="night"] .field input,
+html[data-theme="night"] .field select,
+html[data-theme="night"] .field textarea,
+html[data-theme="night"] .vital-box input,
+html[data-theme="night"] dialog {
+  background: var(--surface);
+  color: var(--ink);
+}
+html[data-theme="night"] .btn-primary,
+html[data-theme="night"] .btn-green {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+}
+html[data-theme="night"] .btn-primary:hover,
+html[data-theme="night"] .btn-green:hover {
+  background: var(--blue-hover);
+  border-color: var(--blue-hover);
+  color: #ffffff;
+}
+html[data-theme="night"] .btn-added {
+  background: var(--mist-soft);
+  border-color: var(--mist);
+  color: #cfe3e6;
+}
+html[data-theme="night"] .portal-count {
+  background: var(--surface);
+  color: #b8cfd1;
+}
+html[data-theme="night"] .portal-tab.active .portal-count {
+  background: rgba(255, 255, 255, 0.22);
+  color: #ffffff;
+}
+html[data-theme="night"] .brand-emblem::after {
+  border-color: var(--surface);
+}
+html[data-theme="night"] tbody tr:hover,
+html[data-theme="night"] .queue-card:hover {
+  background: #1f2b31;
+}
+html[data-theme="night"] .queue-card.selected {
+  background: var(--mist-soft);
+}
+html[data-theme="night"] .badge-green,
+html[data-theme="night"] .status-consulting,
+html[data-theme="night"] .live-queue-banner button,
+html[data-theme="night"] .search-hit-tag {
+  color: #cbe0e2;
+}
+html[data-theme="night"] .dev-band {
+  background: #0e1518;
+  border-top: 1px solid var(--line);
+}
+html[data-theme="night"] .dev-card .btn-sky {
+  background: #b8cfd1;
+  border-color: #b8cfd1;
+  color: #162226;
+}
+/* Keep QR frames crisp white in Night Mode so phone cameras scan reliably */
+html[data-theme="night"] .qr-frame {
+  background: #ffffff;
+  border-color: #394b54;
+}
+html[data-theme="night"] .qr-frame small {
+  color: #455a64;
+}
+html[data-theme="night"] .hero-photo {
+  filter: saturate(0.8) brightness(0.84);
+}
+html[data-theme="night"] .a11y-btn[aria-pressed="true"] {
+  background: var(--blue);
+  border-color: var(--blue);
+  color: #ffffff;
+}
+html[data-theme="night"] .dpdp-notice {
+  background: var(--ochre-soft);
+  border-color: var(--amber-line);
+}
+html[data-theme="night"] #locCardPhone {
+  background: var(--surface) !important;
+  border-color: var(--line) !important;
+}
+
 .sr-only {
   position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px;
   overflow: hidden; clip: rect(0, 0, 0, 0); white-space: nowrap; border: 0;
@@ -778,7 +922,7 @@ dialog::backdrop { background: rgba(38, 50, 56, 0.48); backdrop-filter: blur(4px
   .header-inner { flex-wrap: wrap; padding: 10px 0; }
 }
 @media print {
-  body { background: #ffffff !important; color: #000000 !important; font-size: 12px; }
+  html[data-theme="night"], body { background: #ffffff !important; color: #000000 !important; font-size: 12px; }
   .no-print, .utility-bar, .site-header, .hero, .task-strip, #az-care, #departments, #appointment, .dev-band, .site-footer, dialog, .scroll-bar, #staffPortal, .skip-link {
     display: none !important;
   }

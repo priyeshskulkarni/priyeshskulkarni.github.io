@@ -1,5 +1,5 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-theme="day">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width,initial-scale=1" />
@@ -82,7 +82,6 @@
       <div class="utility-left">
         <a class="utility-link" href="../index.html">← Priyesh Portfolio</a>
         <span class="status-dot" data-i18n="status_open">OPD 8 AM – 9 PM</span>
-        <span id="utilAddress">Navjeevan Nagar, Pune (Demo)</span>
         <a class="emergency-pill" href="#appointment" title="24/7 Emergency Demo Helpline">24/7 Emergency (Demo): +91 20-0000-2026</a>
       </div>
       <div class="utility-right">
@@ -91,7 +90,8 @@
           <button type="button" data-lang="mr">मराठी</button>
           <button type="button" data-lang="hi">हिंदी</button>
         </div>
-        <div class="a11y-group" role="group" aria-label="Accessibility controls">
+        <div class="a11y-group" role="group" aria-label="Accessibility and theme controls">
+          <button type="button" id="btnThemeToggle" class="a11y-btn" aria-pressed="false" title="Switch between Day and Night theme">Night</button>
           <button type="button" id="btnA11yText" class="a11y-btn" aria-pressed="false" title="Toggle larger readable text">A+</button>
           <button type="button" id="btnA11yContrast" class="a11y-btn" aria-pressed="false" title="Toggle high contrast">Contrast</button>
         </div>
@@ -502,7 +502,7 @@
                 <strong style="display:block;color:var(--navy)" data-i18n="loc_hours_h">OPD &amp; Lab Timings</strong>
                 Mon–Sat: 8:00 AM – 9:00 PM<br />Sun: 9:00 AM – 2:00 PM
               </div>
-              <div class="dpdp-notice" style="background:#ffffff;border-color:var(--line)">
+              <div id="locCardPhone" class="dpdp-notice" style="background:#ffffff;border-color:var(--line)">
                 <strong style="display:block;color:var(--navy)" data-i18n="loc_phone_h">24/7 Emergency &amp; Demo Desk</strong>
                 <span style="color:var(--crimson);font-weight:700">Emergency: +91 20-0000-2026</span><br />Email: care@sevatirth-demo.example
               </div>

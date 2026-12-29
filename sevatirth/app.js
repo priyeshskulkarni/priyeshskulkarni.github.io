@@ -359,7 +359,8 @@
   function syncClinicMeta() {
     document.getElementById('navClinicName').textContent = state.name;
     document.getElementById('navClinicSub').textContent = `${state.city.toUpperCase()} · ${state.reg.toUpperCase()}`;
-    document.getElementById('utilAddress').textContent = `${state.city} (Fictional Demo)`;
+    const utilAddrEl = document.getElementById('utilAddress');
+    if (utilAddrEl) utilAddrEl.textContent = `${state.city} (Fictional Demo)`;
     document.getElementById('printClinicName').textContent = state.name;
     document.getElementById('estPrintClinic').textContent = state.name;
     document.getElementById('locClinicName').textContent = state.name;
@@ -789,6 +790,33 @@
     const live = document.getElementById('a11yLive');
     if (live) { live.textContent = ''; setTimeout(() => { live.textContent = String(msg || ''); }, 20); }
   }
+
+  /* ── Day / Night Theme Toggle (Soft Slate Day ↔ Deep Slate Night) ─────── */
+  const btnThemeToggle = document.getElementById('btnThemeToggle');
+  function applyTheme(mode) {
+    const next = mode === 'night' ? 'night' : 'day';
+    document.documentElement.setAttribute('data-theme', next);
+    const metaTheme = document.querySelector('meta[name="theme-color"]');
+    if (metaTheme) metaTheme.setAttribute('content', next === 'night' ? '#11181b' : '#3b6e75');
+    if (btnThemeToggle) {
+      btnThemeToggle.textContent = next === 'night' ? 'Day' : 'Night';
+      btnThemeToggle.setAttribute('aria-pressed', String(next === 'night'));
+      btnThemeToggle.setAttribute('aria-label', next === 'night' ? 'Switch to Day theme' : 'Switch to Night theme');
+    }
+    try { localStorage.setItem('sevatirth_theme', next); } catch (_) {}
+  }
+  try {
+    const savedTheme = localStorage.getItem('sevatirth_theme');
+    applyTheme(savedTheme === 'night' ? 'night' : 'day');
+  } catch (_) {
+    applyTheme('day');
+  }
+  btnThemeToggle?.addEventListener('click', () => {
+    const cur = document.documentElement.getAttribute('data-theme') === 'night' ? 'night' : 'day';
+    const next = cur === 'night' ? 'day' : 'night';
+    applyTheme(next);
+    announce(next === 'night' ? 'Night theme enabled.' : 'Day theme enabled.');
+  });
 
   /* ── Accessibility Toggles (Large Text A+ & High Contrast) ────────────── */
   const btnA11yText = document.getElementById('btnA11yText');
