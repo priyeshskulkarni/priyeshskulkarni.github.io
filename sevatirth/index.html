@@ -132,19 +132,31 @@
 
       <div class="header-acts" id="patientHeaderActs">
         <a class="btn btn-primary btn-sm" href="#appointment" data-i18n="nav_book">Book OPD</a>
+        <button type="button" id="btnSevaMobMenu" class="btn btn-sm seva-mob-btn" aria-expanded="false" aria-controls="sevaMobDrawer" aria-label="Open section menu">Menu</button>
       </div>
 
       <div class="header-acts hidden" id="staffHeaderActs">
-        <button type="button" id="btnHeaderWalkIn" class="btn btn-primary btn-sm">+ Walk-In</button>
+        <button type="button" id="btnHeaderWalkIn" class="btn btn-primary btn-sm" data-i18n="btn_walkin_short">+ Walk-In</button>
       </div>
     </div>
+    <nav id="sevaMobDrawer" class="seva-mob-drawer" aria-label="Mobile quick sections" hidden>
+      <a href="#az-care" data-i18n="nav_az">Care A–Z</a>
+      <a href="#departments" data-i18n="nav_depts">Departments</a>
+      <a href="#rates" data-i18n="nav_rates">Official Rates</a>
+      <a href="#doctors" data-i18n="nav_doctors">Doctors &amp; QR</a>
+      <a href="#charter" data-i18n="nav_charter">Patients' Rights</a>
+      <a href="#appointment" data-i18n="nav_book">Book OPD</a>
+      <a href="../index.html">← Priyesh Portfolio</a>
+    </nav>
   </header>
+
+  <div id="toastBar" class="toast-bar no-print" role="status" aria-live="polite" hidden></div>
 
   <!-- Printable A4 Official Reception Rate Board Header -->
   <div class="print-only wrap" style="padding:14px 0;border-bottom:2px solid #0a223e;margin-bottom:14px">
     <div style="display:flex;justify-content:space-between;align-items:center;gap:16px">
       <div>
-        <h1 id="printClinicName" style="margin:0;font-size:22px;font-family:var(--serif)">SevaTirth Polyclinic</h1>
+        <div id="printClinicName" class="print-title">SevaTirth Polyclinic</div>
         <div style="font-size:12px;color:#334155">Official Public Rate Schedule &amp; Patients' Rights Notice (Maharashtra Clinical Establishments Bill, 2026)</div>
         <div id="printClinicMeta" style="font-size:11px;color:#475569;margin-top:4px">Plot 42, Shanti Arcade, Navjeevan Nagar, Pune – 411099 (Demo) · MH-PNQ-2026-DEMO-042 · Single-Source Synced Schedule</div>
       </div>
@@ -156,7 +168,7 @@
   <div class="print-estimate-sheet wrap" id="printEstimateSheet" style="padding:18px 0">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0a223e;padding-bottom:12px;margin-bottom:16px">
       <div>
-        <h1 id="estPrintClinic" style="margin:0;font-size:21px;font-family:var(--serif)">SevaTirth Polyclinic</h1>
+        <div id="estPrintClinic" class="print-title">SevaTirth Polyclinic</div>
         <div style="font-size:12px;color:#334155">Clause 11 Transparent Pre-Treatment Itemised Cost Estimate</div>
         <div id="estPrintMeta" style="font-size:11px;color:#475569;margin-top:4px"></div>
       </div>
@@ -191,7 +203,7 @@
   <div class="print-rx-sheet wrap" id="printRxSheet" style="padding:18px 0">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0a223e;padding-bottom:12px;margin-bottom:16px">
       <div>
-        <h1 id="rxPrintClinic" style="margin:0;font-size:21px;font-family:var(--serif)">SevaTirth Polyclinic</h1>
+        <div id="rxPrintClinic" class="print-title">SevaTirth Polyclinic</div>
         <div style="font-size:12px;color:#334155">Clinical Consultation Summary &amp; Prescription (Demo)</div>
         <div id="rxPrintClinicMeta" style="font-size:11px;color:#475569;margin-top:4px"></div>
       </div>
@@ -210,7 +222,7 @@
   <div class="print-bill-sheet wrap" id="printBillSheet" style="padding:18px 0">
     <div style="display:flex;justify-content:space-between;align-items:flex-start;border-bottom:2px solid #0a223e;padding-bottom:12px;margin-bottom:16px">
       <div>
-        <h1 id="billPrintClinic" style="margin:0;font-size:21px;font-family:var(--serif)">SevaTirth Polyclinic</h1>
+        <div id="billPrintClinic" class="print-title">SevaTirth Polyclinic</div>
         <div style="font-size:12px;color:#334155">Official Itemised Bill · Maharashtra Clinical Establishments Bill, 2026 (Clause 11)</div>
         <div id="billPrintMeta" style="font-size:11px;color:#475569;margin-top:4px"></div>
       </div>
@@ -257,12 +269,14 @@
 
           <div class="live-queue-banner">
             <span id="heroQueueSummary">Live Clinic Queue: 3 Waiting · 1 In Consultation</span>
-            <button type="button" id="btnHeroOpenStaff">Staff &amp; Doctor Desk →</button>
+            <button type="button" id="btnHeroOpenStaff" data-i18n="btn_hero_staff">Staff &amp; Doctor Desk →</button>
           </div>
         </div>
 
         <aside class="hero-visual-card" aria-label="SevaTirth clinic preview and live rate QR">
-          <img class="hero-photo" src="hero-clinic.webp" alt="Sunlit calm polyclinic reception interior" />
+          <div class="img-skeleton" style="height:176px">
+            <img class="hero-photo" src="hero-clinic.webp" alt="Sunlit calm polyclinic reception interior" width="600" height="352" fetchpriority="high" decoding="async" />
+          </div>
           <div class="hero-qr-body">
             <div class="qr-frame" id="heroQrBox"></div>
             <div>
@@ -367,6 +381,7 @@
 
         <div class="est-layout">
           <div>
+            <p class="table-swipe-hint">Swipe table horizontally to see all columns →</p>
             <div class="table-wrap">
               <table>
                 <thead>
@@ -529,7 +544,7 @@
         <div class="staff-top">
           <div>
             <span class="eyebrow" data-i18n="st_eyebrow">SIDE 2 · CLINIC MANAGEMENT &amp; DOCTOR WORKSPACE (INTERACTIVE DEMO)</span>
-            <h1 data-i18n="st_title">Staff, Reception &amp; Doctor Desk</h1>
+            <h2 class="staff-heading" data-i18n="st_title">Staff, Reception &amp; Doctor Desk</h2>
             <p data-i18n="st_sub">Track every patient live from online booking or walk-in through vitals, consultation notes, prescription, and Clause 11 itemised billing.</p>
           </div>
           <div class="staff-top-acts">
@@ -543,22 +558,22 @@
           <div class="kpi-card kpi-wait">
             <span data-i18n="kpi_wait">Waiting in Queue</span>
             <strong id="kpiWaiting">0</strong>
-            <small>OPD tokens ready to call</small>
+            <small data-i18n="kpi_wait_sub">OPD tokens ready to call</small>
           </div>
           <div class="kpi-card kpi-consult">
             <span data-i18n="kpi_consult">In Consultation</span>
             <strong id="kpiConsulting">0</strong>
-            <small>Active in Doctor Window</small>
+            <small data-i18n="kpi_consult_sub">Active in Doctor Window</small>
           </div>
           <div class="kpi-card kpi-done">
             <span data-i18n="kpi_done">Completed Today</span>
             <strong id="kpiCompleted">0</strong>
-            <small>Consulted &amp; discharged</small>
+            <small data-i18n="kpi_done_sub">Consulted &amp; discharged</small>
           </div>
           <div class="kpi-card kpi-bill">
             <span data-i18n="kpi_bill">Billed Today (INR)</span>
             <strong id="kpiBilled">₹0</strong>
-            <small>Clause 11 synced receipts</small>
+            <small data-i18n="kpi_bill_sub">Clause 11 synced receipts</small>
           </div>
         </div>
 
@@ -607,8 +622,8 @@
                   <div id="dwMeta" class="muted small"></div>
                 </div>
                 <div style="display:flex;gap:6px;flex-wrap:wrap">
-                  <button type="button" id="btnDwStart" class="btn btn-sm btn-rect btn-primary">Start Consult</button>
-                  <button type="button" id="btnDwComplete" class="btn btn-sm btn-rect btn-green">Complete &amp; Bill →</button>
+                  <button type="button" id="btnDwStart" class="btn btn-sm btn-rect btn-primary" data-i18n="btn_start_consult">Start Consult</button>
+                  <button type="button" id="btnDwComplete" class="btn btn-sm btn-rect btn-green" data-i18n="btn_complete_bill">Complete &amp; Bill →</button>
                 </div>
               </div>
 
@@ -625,13 +640,13 @@
 
               <!-- Clinical Notes, Diagnosis & Prescription -->
               <div style="display:grid;gap:12px">
-                <label class="field">Chief Complaint / Reason for Visit
+                <label class="field"><span data-i18n="dw_lbl_complaint">Chief Complaint / Reason for Visit</span>
                   <input id="dwComplaint" type="text" maxlength="160" />
                 </label>
-                <label class="field">Clinical Assessment / Diagnosis
+                <label class="field"><span data-i18n="dw_lbl_diag">Clinical Assessment / Diagnosis</span>
                   <input id="dwDiagnosis" type="text" maxlength="200" placeholder="e.g. Viral URI, Mild Hypertension, Lumbar Strain" />
                 </label>
-                <label class="field">Prescription &amp; Patient Advice
+                <label class="field"><span data-i18n="dw_lbl_rx">Prescription &amp; Patient Advice</span>
                   <textarea id="dwRx" rows="3" maxlength="800" placeholder="Medicines, dosage, hydration & follow-up instructions…"></textarea>
                 </label>
                 <div class="quick-chips" aria-label="Quick prescription inserts">
@@ -643,21 +658,21 @@
                 <!-- Recommended Services -> Syncs Directly to Clause 11 Billing -->
                 <div class="dpdp-notice">
                   <div style="display:flex;justify-content:space-between;align-items:center;gap:8px;flex-wrap:wrap;margin-bottom:8px">
-                    <strong style="color:var(--navy)">Link Consultation / Lab Orders to Patient's Clause 11 Bill:</strong>
+                    <strong style="color:var(--navy)" data-i18n="dw_lbl_orders">Link Consultation / Lab Orders to Patient's Clause 11 Bill:</strong>
                     <span class="mono mini" id="dwBillPreview" style="color:var(--blue);font-weight:700">Est. ₹0</span>
                   </div>
                   <div style="display:flex;gap:8px;flex-wrap:wrap">
                     <select id="dwOrderSelect" aria-label="Add lab or procedure order" style="flex:1;min-width:210px;padding:7px 10px;border:1px solid var(--line-strong);border-radius:7px;background:#ffffff"></select>
-                    <button type="button" id="btnDwAddOrder" class="btn btn-sm btn-rect">+ Add to Patient Bill</button>
+                    <button type="button" id="btnDwAddOrder" class="btn btn-sm btn-rect" data-i18n="btn_add_bill">+ Add to Patient Bill</button>
                   </div>
                   <div id="dwOrderChips" class="quick-chips" style="margin-top:8px"></div>
                 </div>
 
                 <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;padding-top:6px">
-                  <span id="dwSaveNotice" class="muted mini">All edits save automatically to this patient's live record.</span>
+                  <span id="dwSaveNotice" class="muted mini" data-i18n="dw_autosave">All edits save automatically to this patient's live record.</span>
                   <div style="display:flex;gap:8px;flex-wrap:wrap">
-                    <button type="button" id="btnDwSave" class="btn btn-sm btn-rect btn-primary">Save Notes</button>
-                    <button type="button" id="btnDwPrintRx" class="btn btn-sm btn-rect">Print A4 Prescription</button>
+                    <button type="button" id="btnDwSave" class="btn btn-sm btn-rect btn-primary" data-i18n="btn_save_notes">Save Notes</button>
+                    <button type="button" id="btnDwPrintRx" class="btn btn-sm btn-rect" data-i18n="btn_print_rx">Print A4 Prescription</button>
                   </div>
                 </div>
               </div>
@@ -670,39 +685,39 @@
           <div class="two-col" style="margin-bottom:22px">
             <form id="walkInForm" class="card" style="display:grid;gap:12px">
               <div>
-                <span class="eyebrow">FRONT-DESK REGISTRATION</span>
-                <h3 style="margin:4px 0 0;font-size:18px;color:var(--navy)">Register Walk-In / Phone Patient</h3>
+                <span class="eyebrow" data-i18n="q_eyebrow">FRONT-DESK REGISTRATION</span>
+                <h3 style="margin:4px 0 0;font-size:18px;color:var(--navy)" data-i18n="q_form_title">Register Walk-In / Phone Patient</h3>
               </div>
               <div class="form-row">
-                <label class="field">Patient Full Name
+                <label class="field"><span data-i18n="lbl_name">Patient Full Name</span>
                   <input id="wiName" required maxlength="80" placeholder="e.g. Sunita Sawant" />
                 </label>
-                <label class="field">Age &amp; Gender
+                <label class="field"><span data-i18n="q_lbl_agesex">Age &amp; Gender</span>
                   <input id="wiAgeSex" required maxlength="24" placeholder="e.g. 42 F" />
                 </label>
               </div>
               <div class="form-row">
-                <label class="field">Mobile Number (Demo)
+                <label class="field"><span data-i18n="lbl_phone">Mobile Number (Demo)</span>
                   <input id="wiPhone" required maxlength="16" placeholder="+91 98XXXXXXXX" />
                 </label>
-                <label class="field">Department &amp; Specialist
+                <label class="field"><span data-i18n="lbl_dept">Department &amp; Specialist</span>
                   <select id="wiDept"></select>
                 </label>
               </div>
-              <label class="field">Chief Complaint / Visit Purpose
+              <label class="field"><span data-i18n="dw_lbl_complaint">Chief Complaint / Visit Purpose</span>
                 <input id="wiComplaint" required maxlength="140" placeholder="e.g. Fever since 2 days / Routine BP check" />
               </label>
               <label class="consent-row">
                 <input id="wiConsent" type="checkbox" checked required />
-                <span>DPDP Act, 2023 reception registration consent confirmed by patient.</span>
+                <span data-i18n="q_dpdp_chk">DPDP Act, 2023 reception registration consent confirmed by patient.</span>
               </label>
-              <button type="submit" class="btn btn-primary btn-rect" style="min-height:44px">+ Issue Token &amp; Add to Live Queue</button>
+              <button type="submit" class="btn btn-primary btn-rect" style="min-height:44px" data-i18n="q_btn_add">+ Issue Token &amp; Add to Live Queue</button>
             </form>
 
             <div class="card" style="display:grid;gap:12px">
-              <span class="eyebrow">REAL-TIME 2-SIDE SYNC GUIDE</span>
-              <h3 style="margin:0;font-size:18px;color:var(--navy)">How Patient Side &amp; Staff Side Work Together</h3>
-              <p class="muted small" style="margin:0">This demo proves you receive both a compliant public website and a streamlined clinic operations desk:</p>
+              <span class="eyebrow" data-i18n="q_sync_eyebrow">REAL-TIME 2-SIDE SYNC GUIDE</span>
+              <h3 style="margin:0;font-size:18px;color:var(--navy)" data-i18n="q_sync_title">How Patient Side &amp; Staff Side Work Together</h3>
+              <p class="muted small" style="margin:0" data-i18n="q_sync_p">This demo proves you receive both a compliant public website and a streamlined clinic operations desk:</p>
               <ul style="margin:0;padding-left:18px;display:grid;gap:8px;font-size:13.5px;color:var(--muted)">
                 <li><strong>Online Booking → Live Queue:</strong> Any appointment submitted on the Patient Side instantly appears below with a Token and DPDP Consent ID.</li>
                 <li><strong>Reception → Doctor Window:</strong> Front desk checks in walk-ins and records vitals; doctors filter by their own name and call the next patient in one click.</li>
@@ -714,14 +729,15 @@
 
           <div class="card">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
-              <h3 style="margin:0;font-size:18px;color:var(--navy)">Today's Live OPD Queue</h3>
+              <h3 style="margin:0;font-size:18px;color:var(--navy)" data-i18n="q_table_title">Today's Live OPD Queue</h3>
               <div class="quick-chips" role="group" aria-label="Filter queue status">
-                <button type="button" class="chip-btn active" data-q-filter="all">All</button>
-                <button type="button" class="chip-btn" data-q-filter="waiting">Waiting</button>
-                <button type="button" class="chip-btn" data-q-filter="consulting">In Consultation</button>
-                <button type="button" class="chip-btn" data-q-filter="completed">Completed</button>
+                <button type="button" class="chip-btn active" data-q-filter="all" data-i18n="qf_all">All</button>
+                <button type="button" class="chip-btn" data-q-filter="waiting" data-i18n="st_waiting">Waiting</button>
+                <button type="button" class="chip-btn" data-q-filter="consulting" data-i18n="st_consulting">In Consultation</button>
+                <button type="button" class="chip-btn" data-q-filter="completed" data-i18n="st_completed">Completed</button>
               </div>
             </div>
+            <p class="table-swipe-hint">Swipe table horizontally to see status &amp; actions →</p>
             <div class="table-wrap">
               <table>
                 <thead>
@@ -745,27 +761,27 @@
           <div class="bill-grid">
             <div class="card" style="display:grid;gap:14px">
               <div>
-                <span class="eyebrow">SELECT PATIENT TO BILL</span>
-                <h3 style="margin:4px 0 0;font-size:18px;color:var(--navy)">Clause 11 Transparent Billing</h3>
+                <span class="eyebrow" data-i18n="b_eyebrow">SELECT PATIENT TO BILL</span>
+                <h3 style="margin:4px 0 0;font-size:18px;color:var(--navy)" data-i18n="b_title">Clause 11 Transparent Billing</h3>
               </div>
-              <label class="field">Patient Record
+              <label class="field"><span data-i18n="b_lbl_patient">Patient Record</span>
                 <select id="billPatientSelect"></select>
               </label>
               <div id="billPatientSummary" class="dpdp-notice"></div>
 
-              <label class="field">Add Service from Official Published Rate Card
+              <label class="field"><span data-i18n="b_lbl_add">Add Service from Official Published Rate Card</span>
                 <div style="display:flex;gap:8px;flex-wrap:wrap">
                   <select id="billRateAddSelect" style="flex:1;min-width:200px"></select>
-                  <button type="button" id="btnBillAddItem" class="btn btn-sm btn-rect btn-primary">+ Add</button>
+                  <button type="button" id="btnBillAddItem" class="btn btn-sm btn-rect btn-primary" data-i18n="btn_add">+ Add</button>
                 </div>
               </label>
 
               <label class="consent-row">
                 <input id="billConsentCheck" type="checkbox" checked />
-                <span>Prior written patient consent recorded for any non-emergency optional services (MH Bill 2026 Clause 11).</span>
+                <span data-i18n="b_consent">Prior written patient consent recorded for any non-emergency optional services (MH Bill 2026 Clause 11).</span>
               </label>
 
-              <label class="field">Payment Mode
+              <label class="field"><span data-i18n="b_paymode">Payment Mode</span>
                 <select id="billPayMode">
                   <option value="UPI">UPI (QR / GPay / PhonePe)</option>
                   <option value="Cash">Cash</option>
@@ -777,7 +793,7 @@
             <div class="card" style="display:grid;gap:12px">
               <div style="display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap">
                 <div>
-                  <span class="eyebrow">SINGLE-SOURCE ITEMISED INVOICE</span>
+                  <span class="eyebrow" data-i18n="b_inv_eyebrow">SINGLE-SOURCE ITEMISED INVOICE</span>
                   <h3 style="margin:4px 0 0;font-size:18px;color:var(--navy)" id="billInvTitle">Invoice Preview</h3>
                 </div>
                 <span id="billPaidBadge" class="status-pill status-waiting">Pending Payment</span>
@@ -786,13 +802,13 @@
               <div id="billItemsList"></div>
 
               <div class="est-total">
-                <span>Itemised Grand Total</span>
+                <span data-i18n="b_total">Itemised Grand Total</span>
                 <span class="mono" id="billGrandTotal">₹0</span>
               </div>
 
               <div style="display:flex;gap:8px;flex-wrap:wrap;margin-top:4px">
-                <button type="button" id="btnMarkPaid" class="btn btn-green btn-rect" style="flex:1;min-height:44px">Mark Paid &amp; Issue Receipt</button>
-                <button type="button" id="btnPrintOfficialBill" class="btn btn-primary btn-rect" style="min-height:44px">Print A4 Itemised Bill</button>
+                <button type="button" id="btnMarkPaid" class="btn btn-green btn-rect" style="flex:1;min-height:44px" data-i18n="b_mark_paid">Mark Paid &amp; Issue Receipt</button>
+                <button type="button" id="btnPrintOfficialBill" class="btn btn-primary btn-rect" style="min-height:44px" data-i18n="b_print_inv">Print A4 Itemised Bill</button>
               </div>
               <div id="billNotice" class="receipt-box" hidden></div>
             </div>
@@ -804,19 +820,19 @@
           <div class="card" style="margin-bottom:18px">
             <div style="display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:14px">
               <div>
-                <span class="eyebrow">SINGLE-SOURCE MH BILL 2026 MANAGER</span>
-                <h3 style="margin:4px 0 0;font-size:18px;color:var(--navy)">Edit Clinic Details or Fees Once — Syncs Patient Website, Billing &amp; A4 Print Instantly</h3>
+                <span class="eyebrow" data-i18n="r_eyebrow">SINGLE-SOURCE MH BILL 2026 MANAGER</span>
+                <h3 style="margin:4px 0 0;font-size:18px;color:var(--navy)" data-i18n="r_title">Edit Clinic Details or Fees Once — Syncs Patient Website, Billing &amp; A4 Print Instantly</h3>
               </div>
-              <button type="button" id="btnPrintRatesStaff" class="btn btn-sm btn-rect btn-primary">Print A4 Reception Rate Board</button>
+              <button type="button" id="btnPrintRatesStaff" class="btn btn-sm btn-rect btn-primary" data-i18n="btn_print">Print A4 Rates</button>
             </div>
             <div class="toolbar" style="margin-bottom:0">
-              <label class="field" style="flex:1.3;min-width:200px">Polyclinic / Hospital Name
+              <label class="field" style="flex:1.3;min-width:200px"><span data-i18n="r_lbl_name">Polyclinic / Hospital Name</span>
                 <input id="adminName" type="text" maxlength="80" />
               </label>
-              <label class="field" style="flex:1;min-width:180px">Area &amp; City
+              <label class="field" style="flex:1;min-width:180px"><span data-i18n="r_lbl_city">Area &amp; City</span>
                 <input id="adminCity" type="text" maxlength="60" />
               </label>
-              <label class="field" style="flex:1;min-width:170px">MH Registration ID
+              <label class="field" style="flex:1;min-width:170px"><span data-i18n="r_lbl_reg">MH Registration ID</span>
                 <input id="adminReg" type="text" maxlength="40" />
               </label>
             </div>
@@ -824,32 +840,32 @@
 
           <div class="two-col">
             <div class="card">
-              <span class="eyebrow">LIVE STANDARD FEE SCHEDULE (INR)</span>
+              <span class="eyebrow" data-i18n="r_fees_eyebrow">LIVE STANDARD FEE SCHEDULE (INR)</span>
               <div class="admin-rate-list" id="adminRateList" style="max-height:360px"></div>
             </div>
             <form id="adminAddServiceForm" class="card" style="display:grid;gap:10px">
-              <span class="eyebrow">ADD NEW SERVICE ROW LIVE</span>
-              <h3 style="margin:0;font-size:17px;color:var(--navy)">Publish a New Test or Procedure</h3>
+              <span class="eyebrow" data-i18n="r_add_eyebrow">ADD NEW SERVICE ROW LIVE</span>
+              <h3 style="margin:0;font-size:17px;color:var(--navy)" data-i18n="r_add_title">Publish a New Test or Procedure</h3>
               <div class="form-row">
-                <label class="field">Code
+                <label class="field"><span data-i18n="th_code">Code</span>
                   <input id="newSvcCode" required maxlength="12" placeholder="e.g. LAB-09" />
                 </label>
-                <label class="field">Category
+                <label class="field"><span data-i18n="th_cat">Category</span>
                   <select id="newSvcCat">
-                    <option value="opd">OPD Consultation</option>
-                    <option value="diag" selected>Pathology &amp; Imaging</option>
-                    <option value="proc">Dental &amp; Procedures</option>
-                    <option value="daycare">Day-Care &amp; Observation</option>
+                    <option value="opd" data-i18n="cat_opd">OPD Consultation</option>
+                    <option value="diag" selected data-i18n="cat_diag">Pathology &amp; Imaging</option>
+                    <option value="proc" data-i18n="cat_proc">Dental &amp; Procedures</option>
+                    <option value="daycare" data-i18n="cat_daycare">Day-Care &amp; Observation</option>
                   </select>
                 </label>
               </div>
-              <label class="field">Service / Investigation Name
+              <label class="field"><span data-i18n="th_service">Service / Investigation Name</span>
                 <input id="newSvcName" required maxlength="80" placeholder="e.g. Vitamin B12 Test" />
               </label>
-              <label class="field">Standard Fee (INR)
+              <label class="field"><span data-i18n="th_rate">Standard Fee (INR)</span>
                 <input id="newSvcFee" type="number" min="50" max="500000" required placeholder="e.g. 600" />
               </label>
-              <button type="submit" class="btn btn-primary btn-rect" style="min-height:44px">+ Publish Service to Patient &amp; Billing Rates</button>
+              <button type="submit" class="btn btn-primary btn-rect" style="min-height:44px" data-i18n="r_add_btn">+ Publish Service to Patient &amp; Billing Rates</button>
             </form>
           </div>
         </div>
@@ -921,28 +937,28 @@
           <div style="color:#b8cfd1;font-weight:600">24/7 Demo Helpline: +91 20-0000-2026</div>
         </div>
         <div>
-          <h4>Patient Care</h4>
+          <h4 data-i18n="ft_care">Patient Care</h4>
           <ul>
-            <li><a href="#az-care">Conditions &amp; Symptoms A–Z</a></li>
-            <li><a href="#departments">Clinical Departments</a></li>
-            <li><a href="#doctors">Doctors &amp; QR Verification</a></li>
-            <li><a href="#appointment">Online Appointment (DPDP)</a></li>
+            <li><a href="#az-care" data-i18n="nav_az">Conditions &amp; Symptoms A–Z</a></li>
+            <li><a href="#departments" data-i18n="nav_depts">Clinical Departments</a></li>
+            <li><a href="#doctors" data-i18n="nav_doctors">Doctors &amp; QR Verification</a></li>
+            <li><a href="#appointment" data-i18n="nav_book">Online Appointment (DPDP)</a></li>
           </ul>
         </div>
         <div>
-          <h4>MH Bill 2026 Norms</h4>
+          <h4 data-i18n="ft_norms">MH Bill 2026 Norms</h4>
           <ul>
-            <li><a href="#rates">Clause 11 HTML Rate Card</a></li>
-            <li><a href="#rates">Itemised Bill Estimator</a></li>
-            <li><a href="#charter">Patients' Rights Charter</a></li>
-            <li><a href="../healthcare.html">Full Compliance Guide ↗</a></li>
+            <li><a href="#rates" data-i18n="nav_rates">Clause 11 HTML Rate Card</a></li>
+            <li><a href="#rates" data-i18n="est_title">Itemised Bill Estimator</a></li>
+            <li><a href="#charter" data-i18n="nav_charter">Patients' Rights Charter</a></li>
+            <li><a href="../healthcare.html" data-i18n="ft_guide">Full Compliance Guide ↗</a></li>
           </ul>
         </div>
         <div>
-          <h4>Developer Profile</h4>
+          <h4 data-i18n="ft_dev">Developer Profile</h4>
           <ul>
-            <li><a href="../index.html">Priyesh Kulkarni Portfolio</a></li>
-            <li><a href="../healthcare.html">Hospital Website Pricing</a></li>
+            <li><a href="../index.html" data-i18n="ft_port">Priyesh Kulkarni Portfolio</a></li>
+            <li><a href="../healthcare.html" data-i18n="ft_pricing">Hospital Website Pricing</a></li>
             <li><a href="https://wa.me/917030079638" target="_blank" rel="noopener noreferrer">WhatsApp +91 7030079638</a></li>
             <li><a href="mailto:te.priyesh@gmail.com">te.priyesh@gmail.com</a></li>
           </ul>

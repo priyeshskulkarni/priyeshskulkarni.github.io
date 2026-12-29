@@ -98,7 +98,8 @@
   </script>
 </head>
 <body class="is-loading">
-  <!-- 20-Language Kinetic Welcome Loading Screen (10 Foreign + 10 Indian Regional) -->
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
+  <!-- 20-Language Kinetic Welcome Loading Screen (Plays Once Per Session, Instant Skip) -->
   <div id="loadingContainer" class="loading-container" aria-hidden="true">
     <div id="loadingScreen" class="loading-screen">
       <div id="loadingWords" class="loading-words">
@@ -123,8 +124,7 @@
     <div class="landing-circle2"></div>
   </div>
 
-  <!-- Fixed 3-Zone Top Header + Edge Fade -->
-  <div class="nav-fade" aria-hidden="true"></div>
+  <!-- Fixed 3-Zone Frosted Top Header + Mobile Drawer -->
   <header class="header">
     <a class="navbar-title" href="#hero">PK</a>
     <a class="navbar-connect" href="mailto:te.priyesh@gmail.com">te.priyesh@gmail.com</a>
@@ -137,7 +137,17 @@
         <li><a class="kinetic-link" href="#contact"><span>CONTACT</span><span>CONTACT</span></a></li>
       </ul>
     </nav>
+    <button type="button" id="btnHomeMobMenu" class="mob-menu-btn" aria-expanded="false" aria-controls="homeMobDrawer" aria-label="Open navigation menu">Menu</button>
   </header>
+  <nav id="homeMobDrawer" class="mob-drawer" aria-label="Mobile navigation" hidden>
+    <a href="#about">About Me <span>→</span></a>
+    <a href="#work">Live Demos &amp; Work <span>→</span></a>
+    <a href="sevatirth/">SevaTirth Polyclinic (2-Side Demo) <span>↗</span></a>
+    <a href="healthcare.html">Maharashtra Hospitals (Bill 2026) <span>↗</span></a>
+    <a href="#packages">Fixed-Price Packages <span>→</span></a>
+    <a href="#contact">Contact <span>→</span></a>
+    <a href="assets/resume.pdf" download>Download Resume PDF <span>↓</span></a>
+  </nav>
 
   <!-- Fixed Bottom-Left Magnetic Social Rail -->
   <div class="social-icons" role="navigation" aria-label="Social links">
@@ -161,12 +171,12 @@
     <svg viewBox="0 0 24 24"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="16" y1="13" x2="8" y2="13"/><line x1="16" y1="17" x2="8" y2="17"/></svg>
   </a>
 
-  <main class="page-content">
+  <main id="mainContent" class="page-content">
     <!-- 1. MINIMALIST SPLIT HERO + ANIMATED 5-STREAM REAL VISUAL STAGE -->
     <section class="landing-section" id="hero">
       <div class="landing-container">
         <div class="landing-intro">
-          <h2>Hello! I'm</h2>
+          <p class="eyebrow" style="font-size:16px;letter-spacing:2px;margin:0">Hello! I'm</p>
           <h1>PRIYESH<br />KULKARNI</h1>
           <div class="role-rotator" id="roleRotator">
             <p class="landing-info-h2" id="roleMain">MAHARASHTRA HEALTHCARE WEB &amp; AI</p>
@@ -194,26 +204,26 @@
     <!-- 2. ABOUT ME + 2x2 REAL VISUAL GLIMPSE MOSAIC -->
     <section class="about-section" id="about">
       <div class="about-mosaic" aria-label="Glimpses across engineering domains">
-        <a class="mosaic-tile" href="https://github.com/priyeshskulkarni?tab=repositories" target="_blank" rel="noopener noreferrer">
-          <img src="assets/streams/petroleum.webp" alt="Offshore petroleum engineering analytics" loading="lazy" />
+        <a class="mosaic-tile img-skeleton" href="https://github.com/priyeshskulkarni?tab=repositories" target="_blank" rel="noopener noreferrer">
+          <img src="assets/streams/petroleum.webp" alt="Offshore petroleum engineering analytics" loading="lazy" decoding="async" />
           <span>Petroleum &amp; Energy</span>
         </a>
-        <a class="mosaic-tile" href="#work">
-          <img src="assets/streams/ai.webp" alt="AI multi-agent workspace and automation" loading="lazy" />
+        <a class="mosaic-tile img-skeleton" href="#work">
+          <img src="assets/streams/ai.webp" alt="AI multi-agent workspace and automation" loading="lazy" decoding="async" />
           <span>AI &amp; Agents</span>
         </a>
-        <a class="mosaic-tile" href="https://github.com/priyeshskulkarni/shipcheck" target="_blank" rel="noopener noreferrer">
-          <img src="assets/streams/software.webp" alt="Software engineering and static code audits" loading="lazy" />
+        <a class="mosaic-tile img-skeleton" href="https://github.com/priyeshskulkarni/shipcheck" target="_blank" rel="noopener noreferrer">
+          <img src="assets/streams/software.webp" alt="Software engineering and static code audits" loading="lazy" decoding="async" />
           <span>Software &amp; Audits</span>
         </a>
-        <a class="mosaic-tile" href="sevatirth/">
-          <img src="assets/streams/healthcare.webp" alt="SevaTirth Polyclinic Maharashtra Bill 2026 preview" loading="lazy" />
+        <a class="mosaic-tile img-skeleton" href="sevatirth/">
+          <img src="assets/streams/healthcare.webp" alt="SevaTirth Polyclinic Maharashtra Bill 2026 preview" loading="lazy" decoding="async" />
           <span>SevaTirth Polyclinic</span>
         </a>
       </div>
 
       <div class="about-me">
-        <h3>ABOUT ME</h3>
+        <h2 class="about-kicker">ABOUT ME</h2>
         <p>Doctoral Researcher in Computer Science at MIT-WPU, Pune and AWS-certified Full-Stack Systems Engineer working across Energy, AI, Software, and Web.</p>
         <p class="about-sub">Whether you are a Maharashtra hospital needing a Bill-2026 trilingual compliance website in 48 hours, a startup shipping an AI/SaaS product, or an energy team building scientific ML pipelines — I deliver clean, tested, documented production software directly.</p>
         <div class="about-pills">
@@ -430,7 +440,7 @@
 
           <div class="contact-credit">
             <h2>Designed and Developed<br />by <span>Priyesh Kulkarni</span></h2>
-            <h5>© 2026 Priyesh Shailesh Kulkarni</h5>
+            <p class="copy-note">© 2026 Priyesh Shailesh Kulkarni</p>
             
           </div>
         </div>

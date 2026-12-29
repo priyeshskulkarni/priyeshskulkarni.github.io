@@ -47,6 +47,8 @@
 
     const reducedMotion = window.matchMedia && window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const skipParam = new URLSearchParams(window.location.search).get('no-intro') === '1';
+    let alreadySeen = false;
+    try { alreadySeen = sessionStorage.getItem('pk_intro_seen') === '1'; } catch (_) {}
 
     let finished = false;
     let exiting = false;
@@ -58,6 +60,7 @@
       finished = true;
       clearTimeout(stepTimer);
       clearTimeout(swapTimer);
+      try { sessionStorage.setItem('pk_intro_seen', '1'); } catch (_) {}
       container.classList.add('is-done');
       document.body.classList.remove('is-loading');
       if (heroContainer) {
@@ -67,7 +70,7 @@
       }
     }
 
-    if (reducedMotion || skipParam) {
+    if (reducedMotion || skipParam || alreadySeen) {
       finishLoader();
       return;
     }
@@ -171,6 +174,32 @@
     setTimeout(finishLoader, 24000);
     showWord(0);
   })();
+
+  // Mobile Menu Drawer Toggle (Home)
+  (function initHomeMobileMenu() {
+    const btn = document.getElementById('btnHomeMobMenu');
+    const drawer = document.getElementById('homeMobDrawer');
+    if (!btn || !drawer) return;
+    const setOpen = open => {
+      drawer.hidden = !open;
+      btn.setAttribute('aria-expanded', String(open));
+      btn.textContent = open ? 'Close' : 'Menu';
+    };
+    btn.addEventListener('click', () => setOpen(drawer.hidden));
+    drawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setOpen(false)));
+    window.addEventListener('keydown', e => { if (e.key === 'Escape' && !drawer.hidden) setOpen(false); });
+  })();
+
+  // Skeleton Shimmer Fade-In for Lazy-Loaded Images
+  function wireImageSkeletons(root) {
+    (root || document).querySelectorAll('.img-skeleton img').forEach(img => {
+      const box = img.closest('.img-skeleton');
+      const mark = () => box && box.classList.add('loaded');
+      if (img.complete && img.naturalWidth > 0) mark();
+      else { img.addEventListener('load', mark, { once: true }); img.addEventListener('error', mark, { once: true }); }
+    });
+  }
+  wireImageSkeletons(document);
 
   // Subtle interactive 3D tilt on Hero 5-stream stage (desktop pointer)
   const stageCard = document.querySelector('.stream-stage');
@@ -313,10 +342,11 @@
   if (stageEl && tabsEl) {
     STREAMS.forEach((s, idx) => {
       const slide = document.createElement('div');
-      slide.className = `stream-slide${idx === 0 ? ' active' : ''}`;
+      slide.className = `stream-slide img-skeleton${idx === 0 ? ' active' : ''}`;
       const extAttr = s.external ? 'target="_blank" rel="noopener noreferrer"' : '';
+      const loadAttr = idx === 0 ? 'fetchpriority="high" decoding="async"' : 'loading="lazy" decoding="async"';
       slide.innerHTML = `
-        <img src="${s.img}" alt="${s.title}" />
+        <img src="${s.img}" alt="${s.title}" ${loadAttr} />
         <div class="stream-scrim"></div>
         <div class="stream-caption">
           <div>
@@ -328,6 +358,7 @@
         </div>
       `;
       stageEl.insertBefore(slide, stageEl.querySelector('.stream-progress'));
+      wireImageSkeletons(slide);
 
       const tab = document.createElement('button');
       tab.type = 'button';
@@ -472,13 +503,14 @@
           </div>
           <div class="work-tools"><strong>Architecture &amp; Proof</strong>${p.tools}</div>
         </div>
-        <a class="work-image" href="${p.href}" ${targetAttr} ${p.prefill ? `data-prefill="${p.prefill}"` : ''} aria-label="Open ${p.title}">
-          <img class="work-photo" src="${p.img}" alt="${p.title}" loading="lazy" />
+        <a class="work-image img-skeleton" href="${p.href}" ${targetAttr} ${p.prefill ? `data-prefill="${p.prefill}"` : ''} aria-label="Open ${p.title}">
+          <img class="work-photo" src="${p.img}" alt="${p.title}" loading="lazy" decoding="async" />
           <div class="work-img-chips">${p.chips.map(c => `<span class="work-img-chip">${c}</span>`).join('')}</div>
           <span class="work-link-badge" aria-hidden="true">↗</span>
         </a>
       `;
       workFlex.appendChild(box);
+      wireImageSkeletons(box);
     });
 
     const ctaBox = document.createElement('div');

@@ -103,6 +103,7 @@
   </script>
 </head>
 <body>
+  <a class="skip-link" href="#mainContent">Skip to main content</a>
   <div class="scroll-progress" id="scrollProgress" aria-hidden="true"></div>
   <div class="ambient-orbs" aria-hidden="true">
     <div class="landing-circle1"></div>
@@ -114,25 +115,36 @@
     <div class="wrap nav-inner">
       <a class="brand" href="index.html">
         <span class="mark">PK</span>
-        <span>Priyesh Kulkarni<small>HEALTHCARE COMPLIANCE · MAHARASHTRA</small></span>
+        <span>Priyesh Kulkarni<small>HEALTHCARE · MAHARASHTRA</small></span>
       </a>
       <nav class="navlinks" aria-label="Healthcare navigation">
         <a href="index.html">← Portfolio</a>
-        <a href="#readiness">Readiness Quiz</a>
-        <a href="#calculator">Penalty Checker</a>
-        <a href="#preview-gen">Preview Builder</a>
-        <a href="#requirements">Specification</a>
+        <a href="#readiness">Quiz</a>
+        <a href="#calculator">Penalties</a>
+        <a href="#preview-gen">Preview</a>
+        <a href="#requirements">Specs</a>
         <a href="#packages">Pricing</a>
-        <a href="sevatirth/" class="nav-accent">SevaTirth Preview ↗</a>
+        <a href="sevatirth/" class="nav-accent">SevaTirth ↗</a>
       </nav>
       <div class="actions">
         <button data-theme-toggle type="button">Light</button>
         <a class="button primary" href="https://wa.me/917030079638?text=Hi%20Priyesh%2C%20I%20would%20like%20a%20Maharashtra%20Bill%202026%20compliant%20website%20for%20our%20clinic%2Fhospital." target="_blank" rel="noopener noreferrer">WhatsApp</a>
+        <button type="button" id="btnHcMobMenu" class="mob-menu-btn" aria-expanded="false" aria-controls="hcMobDrawer" aria-label="Open menu">Menu</button>
       </div>
     </div>
   </header>
+  <nav id="hcMobDrawer" class="mob-drawer" aria-label="Mobile healthcare navigation" hidden>
+    <a href="index.html">← Back to Priyesh Portfolio</a>
+    <a href="sevatirth/">SevaTirth Polyclinic (Live 2-Side Demo) <span>↗</span></a>
+    <a href="#readiness">30-Second Readiness Quiz <span>→</span></a>
+    <a href="#calculator">Bed-Count Penalty Checker <span>→</span></a>
+    <a href="#preview-gen">Personalized Preview Builder <span>→</span></a>
+    <a href="#requirements">Bill 2026 &amp; DPDP Specification <span>→</span></a>
+    <a href="#packages">Fixed-Price Packages <span>→</span></a>
+    <a href="#direct-enquiry">Direct Email Enquiry <span>→</span></a>
+  </nav>
 
-  <main style="position:relative;z-index:2">
+  <main id="mainContent" style="position:relative;z-index:2">
     <section class="page-head">
       <div class="wrap">
         <nav class="breadcrumbs" aria-label="Breadcrumb">

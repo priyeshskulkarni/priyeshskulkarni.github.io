@@ -46,6 +46,62 @@
       btn_call_next: 'Call Next Patient →',
       doc_q_head: 'Live Patient Queue',
       dw_vitals: 'Vitals',
+      btn_hero_staff: 'Staff & Doctor Desk →',
+      btn_walkin_short: '+ Walk-In',
+      kpi_wait_sub: 'OPD tokens ready to call',
+      kpi_consult_sub: 'Active in Doctor Window',
+      kpi_done_sub: 'Consulted & discharged',
+      kpi_bill_sub: 'Clause 11 synced receipts',
+      btn_start_consult: 'Start Consult',
+      btn_complete_bill: 'Complete & Bill →',
+      dw_lbl_complaint: 'Chief Complaint / Reason for Visit',
+      dw_lbl_diag: 'Clinical Assessment / Diagnosis',
+      dw_lbl_rx: 'Prescription & Patient Advice',
+      dw_lbl_orders: 'Link Consultation / Lab Orders to Clause 11 Bill:',
+      btn_add_bill: '+ Add to Patient Bill',
+      dw_autosave: 'All edits save automatically to this patient’s live record.',
+      btn_save_notes: 'Save Notes',
+      btn_print_rx: 'Print A4 Prescription',
+      q_eyebrow: 'FRONT-DESK REGISTRATION',
+      q_form_title: 'Register Walk-In / Phone Patient',
+      q_lbl_agesex: 'Age & Gender',
+      q_dpdp_chk: 'DPDP Act, 2023 reception registration consent confirmed by patient.',
+      q_btn_add: '+ Issue Token & Add to Live Queue',
+      q_sync_eyebrow: 'REAL-TIME 2-SIDE SYNC GUIDE',
+      q_sync_title: 'How Patient Side & Staff Side Work Together',
+      q_sync_p: 'Both a compliant public website and a streamlined clinic operations desk synced in real time:',
+      q_table_title: 'Today’s Live OPD Queue',
+      qf_all: 'All',
+      st_waiting: 'Waiting',
+      st_consulting: 'In Consultation',
+      st_completed: 'Completed',
+      b_eyebrow: 'SELECT PATIENT TO BILL',
+      b_title: 'Clause 11 Transparent Billing',
+      b_lbl_patient: 'Patient Record',
+      b_lbl_add: 'Add Service from Official Published Rate Card',
+      b_consent: 'Prior written patient consent recorded for any non-emergency optional services (MH Bill 2026 Clause 11).',
+      b_paymode: 'Payment Mode',
+      b_inv_eyebrow: 'SINGLE-SOURCE ITEMISED INVOICE',
+      b_total: 'Itemised Grand Total',
+      b_mark_paid: 'Mark Paid & Issue Receipt',
+      b_print_inv: 'Print A4 Itemised Bill',
+      r_eyebrow: 'SINGLE-SOURCE MH BILL 2026 MANAGER',
+      r_title: 'Edit Clinic Details or Fees Once — Syncs Patient Website, Billing & A4 Print Instantly',
+      r_lbl_name: 'Polyclinic / Hospital Name',
+      r_lbl_city: 'Area & City',
+      r_lbl_reg: 'MH Registration ID',
+      r_fees_eyebrow: 'LIVE STANDARD FEE SCHEDULE (INR)',
+      r_add_eyebrow: 'ADD NEW SERVICE ROW LIVE',
+      r_add_title: 'Publish a New Test or Procedure',
+      r_add_btn: '+ Publish Service to Patient & Billing Rates',
+      az_show_all: 'Show All 26 Conditions (A–Z)',
+      az_all_btn: 'All A–Z',
+      ft_care: 'Patient Care',
+      ft_norms: 'MH Bill 2026 Norms',
+      ft_dev: 'Developer Profile',
+      ft_guide: 'Full Compliance Guide ↗',
+      ft_port: 'Priyesh Kulkarni Portfolio',
+      ft_pricing: 'Hospital Website Pricing',
       nav_az: 'Care A–Z',
       nav_depts: 'Departments',
       nav_rates: 'Rates',
@@ -125,6 +181,62 @@
       btn_call_next: 'पुढील रुग्ण बोलवा →',
       doc_q_head: 'थेट रुग्ण रांग (Queue)',
       dw_vitals: 'नर्स / डॉक्टर व्हायटल्स',
+      btn_hero_staff: 'स्टाफ व डॉक्टर डेस्क →',
+      btn_walkin_short: '+ वॉक-इन',
+      kpi_wait_sub: 'बोलवण्यासाठी सज्ज टोकन',
+      kpi_consult_sub: 'डॉक्टर विंडोमध्ये सुरू',
+      kpi_done_sub: 'तपासणी पूर्ण झालेले रुग्ण',
+      kpi_bill_sub: 'कलम ११ समक्रमित पावत्या',
+      btn_start_consult: 'तपासणी सुरू करा',
+      btn_complete_bill: 'पूर्ण करा व बिल →',
+      dw_lbl_complaint: 'प्रमुख तक्रार / आजाराचे कारण',
+      dw_lbl_diag: 'वैद्यकीय निदान (Diagnosis)',
+      dw_lbl_rx: 'प्रिस्क्रिप्शन व रुग्णासाठी सल्ला',
+      dw_lbl_orders: 'ओपीडी / लॅब चाचण्या कलम ११ बिलात जोडा:',
+      btn_add_bill: '+ बिलात जोडा',
+      dw_autosave: 'सर्व नोंदी रुग्णाच्या लाइव्ह रेकॉर्डमध्ये आपोआप जतन होतात.',
+      btn_save_notes: 'नोंदी जतन करा',
+      btn_print_rx: 'A4 प्रिस्क्रिप्शन प्रिंट',
+      q_eyebrow: 'रिसेप्शन नोंदणी',
+      q_form_title: 'वॉक-इन / फोन रुग्ण नोंदणी',
+      q_lbl_agesex: 'वय व लिंग',
+      q_dpdp_chk: 'DPDP कायदा २०२३ अंतर्गत रुग्णाची नोंदणी संमती प्राप्त.',
+      q_btn_add: '+ टोकन द्या व रांगेत जोडा',
+      q_sync_eyebrow: 'थेट दुहेरी सिंक मार्गदर्शक',
+      q_sync_title: 'रुग्ण विभाग आणि स्टाफ डेस्क एकत्र कसे काम करतात',
+      q_sync_p: 'सुसंगत सार्वजनिक वेबसाइट आणि सोपे क्लिनिक व्यवस्थापन एकाच वेळी:',
+      q_table_title: 'आजची थेट ओपीडी रांग',
+      qf_all: 'सर्व',
+      st_waiting: 'प्रतीक्षेत',
+      st_consulting: 'तपासणी सुरू',
+      st_completed: 'पूर्ण',
+      b_eyebrow: 'बिलिंगसाठी रुग्ण निवडा',
+      b_title: 'कलम ११ पारदर्शक बिलिंग',
+      b_lbl_patient: 'रुग्णाचे रेकॉर्ड',
+      b_lbl_add: 'अधिकृत दरपत्रकातून सेवा जोडा',
+      b_consent: 'तातडीच्या नसलेल्या अतिरिक्त सेवेसाठी पूर्व लेखी संमती नोंदवली आहे (कलम ११).',
+      b_paymode: 'पेमेंट पद्धत',
+      b_inv_eyebrow: 'तपशीलवार अधिकृत बिल',
+      b_total: 'एकूण बिल रक्कम',
+      b_mark_paid: 'पैसे जमा करा व पावती द्या',
+      b_print_inv: 'A4 तपशीलवार बिल प्रिंट',
+      r_eyebrow: 'सिंगल-सोर्स बिल २०२६ व्यवस्थापक',
+      r_title: 'क्लिनिक तपशील किंवा शुल्क एकदा बदला — वेबसाइट, बिलिंग व A4 प्रिंट लगेच अपडेट',
+      r_lbl_name: 'पॉलिक्लिनिक / हॉस्पिटलचे नाव',
+      r_lbl_city: 'परिसर व शहर',
+      r_lbl_reg: 'महाराष्ट्र नोंदणी क्रमांक',
+      r_fees_eyebrow: 'लाइव्ह मानक दरपत्रक (₹)',
+      r_add_eyebrow: 'नवीन सेवा थेट जोडा',
+      r_add_title: 'नवीन चाचणी किंवा उपचार प्रकाशित करा',
+      r_add_btn: '+ रुग्ण व बिलिंग दरपत्रकात जोडा',
+      az_show_all: 'सर्व २६ आजार व तपासण्या पाहा (A–Z)',
+      az_all_btn: 'सर्व A–Z',
+      ft_care: 'रुग्ण सेवा',
+      ft_norms: 'महाराष्ट्र बिल २०२६ नियम',
+      ft_dev: 'डेव्हलपर प्रोफाइल',
+      ft_guide: 'संपूर्ण अनुपालन मार्गदर्शक ↗',
+      ft_port: 'प्रियेश कुलकर्णी पोर्टफोलिओ',
+      ft_pricing: 'हॉस्पिटल वेबसाइट दर',
       nav_az: 'आजार A–Z',
       nav_depts: 'विभाग',
       nav_rates: 'दरपत्रक',
@@ -204,6 +316,62 @@
       btn_call_next: 'अगला रोगी बुलाएँ →',
       doc_q_head: 'लाइव रोगी कतार',
       dw_vitals: 'नर्स / डॉक्टर वाइटल्स',
+      btn_hero_staff: 'स्टाफ व डॉक्टर डेस्क →',
+      btn_walkin_short: '+ वॉक-इन',
+      kpi_wait_sub: 'बुलाने हेतु तैयार टोकन',
+      kpi_consult_sub: 'डॉक्टर विंडो में सक्रिय',
+      kpi_done_sub: 'परामर्श पूर्ण रोगी',
+      kpi_bill_sub: 'धारा 11 सिंक रसीदें',
+      btn_start_consult: 'परामर्श शुरू करें',
+      btn_complete_bill: 'पूर्ण करें व बिल →',
+      dw_lbl_complaint: 'मुख्य शिकायत / विजिट का कारण',
+      dw_lbl_diag: 'चिकित्सीय निदान (Diagnosis)',
+      dw_lbl_rx: 'प्रिस्क्रिप्शन एवं रोगी सलाह',
+      dw_lbl_orders: 'परामर्श / लैब जांच धारा 11 बिल में जोड़ें:',
+      btn_add_bill: '+ बिल में जोड़ें',
+      dw_autosave: 'सभी बदलाव रोगी के लाइव रिकॉर्ड में स्वतः सेव होते हैं।',
+      btn_save_notes: 'नोट्स सेव करें',
+      btn_print_rx: 'A4 प्रिस्क्रिप्शन प्रिंट',
+      q_eyebrow: 'फ्रंट-डेस्क पंजीकरण',
+      q_form_title: 'वॉक-इन / फोन रोगी पंजीकरण',
+      q_lbl_agesex: 'उम्र व लिंग',
+      q_dpdp_chk: 'DPDP अधिनियम 2023 पंजीकरण सहमति रोगी द्वारा पुष्ट।',
+      q_btn_add: '+ टोकन जारी करें व कतार में जोड़ें',
+      q_sync_eyebrow: 'रियल-टाइम 2-साइड सिंक गाइड',
+      q_sync_title: 'रोगी पोर्टल और स्टाफ डेस्क साथ कैसे काम करते हैं',
+      q_sync_p: 'अनुपालन वेबसाइट और सरल क्लिनिक प्रबंधन एक साथ सिंक:',
+      q_table_title: 'आज की लाइव ओपीडी कतार',
+      qf_all: 'सभी',
+      st_waiting: 'प्रतीक्षारत',
+      st_consulting: 'परामर्श जारी',
+      st_completed: 'पूर्ण',
+      b_eyebrow: 'बिलिंग हेतु रोगी चुनें',
+      b_title: 'धारा 11 पारदर्शी बिलिंग',
+      b_lbl_patient: 'रोगी रिकॉर्ड',
+      b_lbl_add: 'आधिकारिक दर सूची से सेवा जोड़ें',
+      b_consent: 'गैर-आपातकालीन अतिरिक्त सेवा हेतु पूर्व लिखित सहमति दर्ज (धारा 11)।',
+      b_paymode: 'भुगतान माध्यम',
+      b_inv_eyebrow: 'विस्तृत आधिकारिक बिल',
+      b_total: 'कुल बिल राशि',
+      b_mark_paid: 'भुगतान दर्ज करें व रसीद दें',
+      b_print_inv: 'A4 विस्तृत बिल प्रिंट',
+      r_eyebrow: 'सिंगल-सोर्स बिल 2026 मैनेजर',
+      r_title: 'क्लिनिक विवरण या शुल्क एक बार बदलें — वेबसाइट, बिलिंग व A4 प्रिंट तुरंत अपडेट',
+      r_lbl_name: 'पॉलीक्लिनिक / अस्पताल का नाम',
+      r_lbl_city: 'क्षेत्र व शहर',
+      r_lbl_reg: 'महाराष्ट्र पंजीकरण आईडी',
+      r_fees_eyebrow: 'लाइव मानक शुल्क सूची (₹)',
+      r_add_eyebrow: 'नई सेवा लाइव जोड़ें',
+      r_add_title: 'नई जांच या प्रक्रिया प्रकाशित करें',
+      r_add_btn: '+ रोगी व बिलिंग दर सूची में जोड़ें',
+      az_show_all: 'सभी 26 रोग व जांच देखें (A–Z)',
+      az_all_btn: 'सभी A–Z',
+      ft_care: 'रोगी देखभाल',
+      ft_norms: 'महाराष्ट्र बिल 2026 नियम',
+      ft_dev: 'डेवलपर प्रोफाइल',
+      ft_guide: 'पूर्ण अनुपालन गाइड ↗',
+      ft_port: 'प्रियेश कुलकर्णी पोर्टफोलियो',
+      ft_pricing: 'अस्पताल वेबसाइट मूल्य',
       nav_az: 'रोग A–Z',
       nav_depts: 'विभाग',
       nav_rates: 'दरें',
@@ -480,7 +648,7 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = `az-btn${ch === 'ALL' ? ' az-all' : ''}${activeAZ === ch ? ' active' : ''}`;
-      btn.textContent = ch === 'ALL' ? 'All A–Z' : ch;
+      btn.textContent = ch === 'ALL' ? (I18N[lang].az_all_btn || 'All A–Z') : ch;
       btn.addEventListener('click', () => {
         activeAZ = ch;
         renderAZBar();
@@ -550,7 +718,7 @@
       const btn = document.createElement('button');
       btn.type = 'button';
       btn.className = 'btn btn-primary';
-      btn.textContent = `Show All 26 Conditions (A–Z)`;
+      btn.textContent = I18N[lang].az_show_all || 'Show All 26 Conditions (A–Z)';
       btn.addEventListener('click', () => {
         document.getElementById('azFilterInput').value = ' ';
         renderAZGrid();
@@ -790,6 +958,35 @@
     const live = document.getElementById('a11yLive');
     if (live) { live.textContent = ''; setTimeout(() => { live.textContent = String(msg || ''); }, 20); }
   }
+  let toastTimer = null;
+  function showToast(msg) {
+    const el = document.getElementById('toastBar');
+    if (!el || !msg) return;
+    el.textContent = String(msg);
+    el.hidden = false;
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(() => { el.hidden = true; }, 3200);
+  }
+
+  /* ── Mobile Section Drawer & Lazy Image Skeletons ─────────────────────── */
+  const mobBtn = document.getElementById('btnSevaMobMenu');
+  const mobDrawer = document.getElementById('sevaMobDrawer');
+  if (mobBtn && mobDrawer) {
+    const setMob = open => {
+      mobDrawer.hidden = !open;
+      mobBtn.setAttribute('aria-expanded', String(open));
+      mobBtn.textContent = open ? 'Close' : 'Menu';
+    };
+    mobBtn.addEventListener('click', () => setMob(mobDrawer.hidden));
+    mobDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMob(false)));
+    window.addEventListener('keydown', e => { if (e.key === 'Escape' && !mobDrawer.hidden) setMob(false); });
+  }
+  document.querySelectorAll('.img-skeleton img').forEach(img => {
+    const box = img.closest('.img-skeleton');
+    const done = () => box && box.classList.add('loaded');
+    if (img.complete && img.naturalWidth > 0) done();
+    else { img.addEventListener('load', done, { once: true }); img.addEventListener('error', done, { once: true }); }
+  });
 
   /* ── Day / Night Theme Toggle (Soft Slate Day ↔ Deep Slate Night) ─────── */
   const btnThemeToggle = document.getElementById('btnThemeToggle');
@@ -815,6 +1012,7 @@
     const cur = document.documentElement.getAttribute('data-theme') === 'night' ? 'night' : 'day';
     const next = cur === 'night' ? 'day' : 'night';
     applyTheme(next);
+    showToast(next === 'night' ? 'Night theme enabled' : 'Day theme enabled');
     announce(next === 'night' ? 'Night theme enabled.' : 'Day theme enabled.');
   });
 
@@ -907,6 +1105,7 @@
     renderRates();
     renderEstimator();
     emit('ratesChanged', rates);
+    showToast(`Published ${code} (${name}) · ₹${fee}`);
     announce(`Added service ${code} ${name} at ₹${fee}.`);
   });
 
@@ -1077,6 +1276,7 @@
     document.getElementById('bookingReceiptText').textContent = lastReceipt;
     document.getElementById('bookingReceipt').hidden = false;
     emit('bookingCreated', { token, name: pname, phone, dept, slot, consentId: rcpt });
+    showToast(`Booked ${token} for ${pname} — synced live to Staff & Doctor Desk`);
     announce(`Appointment token ${token} booked for ${pname} and added to live Staff and Doctor queue.`);
   });
 
@@ -1093,8 +1293,10 @@
     getDepartments: () => DEPARTMENTS,
     getState: () => state,
     getLang: () => lang,
+    t: k => (I18N[lang] && I18N[lang][k]) || (I18N.en && I18N.en[k]) || k,
     resetRatesAndMeta,
     renderAdminRates,
+    showToast,
     announce,
     on,
     emit,

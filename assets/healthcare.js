@@ -5,7 +5,20 @@
   const DEMO_REL_PATH = 'sevatirth/';
   const LIVE_DEMO_ORIGIN = 'https://priyeshskulkarni.github.io/sevatirth/';
 
-  /* ── 1. Scroll Progress + Glowing Lavender Cursor ──────────────────────── */
+  /* ── 1. Mobile Drawer + Scroll Progress + Glowing Cursor ───────────────── */
+  const hcMobBtn = document.getElementById('btnHcMobMenu');
+  const hcMobDrawer = document.getElementById('hcMobDrawer');
+  if (hcMobBtn && hcMobDrawer) {
+    const setMenu = open => {
+      hcMobDrawer.hidden = !open;
+      hcMobBtn.setAttribute('aria-expanded', String(open));
+      hcMobBtn.textContent = open ? 'Close' : 'Menu';
+    };
+    hcMobBtn.addEventListener('click', () => setMenu(hcMobDrawer.hidden));
+    hcMobDrawer.querySelectorAll('a').forEach(a => a.addEventListener('click', () => setMenu(false)));
+    window.addEventListener('keydown', e => { if (e.key === 'Escape' && !hcMobDrawer.hidden) setMenu(false); });
+  }
+
   const progressBar = document.getElementById('scrollProgress');
   function updateScrollProgress() {
     if (!progressBar) return;

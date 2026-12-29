@@ -177,9 +177,9 @@
   }
 
   function statusLabel(st) {
-    if (st === 'consulting') return 'In Consultation';
-    if (st === 'completed') return 'Completed';
-    return 'Waiting';
+    if (st === 'consulting') return App.t ? App.t('st_consulting') : 'In Consultation';
+    if (st === 'completed') return App.t ? App.t('st_completed') : 'Completed';
+    return App.t ? App.t('st_waiting') : 'Waiting';
   }
 
   /* ── Portal Mode Switcher (Patient Side vs Staff & Doctor Desk) ───────── */
@@ -194,8 +194,16 @@
   function setPortalMode(mode, staffTab, focusPatientId) {
     activeMode = mode === 'staff' ? 'staff' : 'patient';
     const isStaff = activeMode === 'staff';
-    if (patientPortal) patientPortal.hidden = isStaff;
-    if (staffPortal) staffPortal.hidden = !isStaff;
+    if (patientPortal) {
+      patientPortal.hidden = isStaff;
+      if (!isStaff) { patientPortal.classList.remove('panel-enter'); void patientPortal.offsetWidth; patientPortal.classList.add('panel-enter'); }
+    }
+    if (staffPortal) {
+      staffPortal.hidden = !isStaff;
+      if (isStaff) { staffPortal.classList.remove('panel-enter'); void staffPortal.offsetWidth; staffPortal.classList.add('panel-enter'); }
+    }
+    const mobDrawer = document.getElementById('sevaMobDrawer');
+    if (mobDrawer) mobDrawer.hidden = true;
     if (patientNav) patientNav.classList.toggle('hidden', isStaff);
     if (patientActs) patientActs.classList.toggle('hidden', isStaff);
     if (staffActs) staffActs.classList.toggle('hidden', !isStaff);
@@ -263,7 +271,11 @@
     });
     Object.entries(STAFF_PANES).forEach(([key, paneId]) => {
       const el = document.getElementById(paneId);
-      if (el) el.hidden = key !== activeStaffTab;
+      if (el) {
+        const show = key === activeStaffTab;
+        el.hidden = !show;
+        if (show) { el.classList.remove('panel-enter'); void el.offsetWidth; el.classList.add('panel-enter'); }
+      }
     });
     if (activeStaffTab === 'rates') App.renderAdminRates();
     if (activeStaffTab === 'billing') renderBilling();
@@ -288,7 +300,13 @@
     setTxt('kpiCompleted', completed);
     setTxt('kpiBilled', `₹${billed.toLocaleString('en-IN')}`);
     setTxt('navQueueCount', waiting + consulting);
-    setTxt('heroQueueSummary', `Live Clinic Queue: ${waiting} Waiting · ${consulting} In Consultation · ${completed} Completed`);
+    const l = App.getLang ? App.getLang() : 'en';
+    const qSummary = l === 'mr'
+      ? `थेट क्लिनिक रांग: ${waiting} प्रतीक्षेत · ${consulting} तपासणी सुरू · ${completed} पूर्ण`
+      : l === 'hi'
+        ? `लाइव क्लिनिक कतार: ${waiting} प्रतीक्षारत · ${consulting} परामर्श जारी · ${completed} पूर्ण`
+        : `Live Clinic Queue: ${waiting} Waiting · ${consulting} In Consultation · ${completed} Completed`;
+    setTxt('heroQueueSummary', qSummary);
   }
 
   /* ── Populate Select Dropdowns (Doctors, Departments, Rate Items) ─────── */
@@ -492,6 +510,7 @@
         n.style.color = 'var(--green)';
         n.textContent = `Saved clinical notes & vitals for ${p.name} at ${new Date().toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}.`;
       }
+      App.showToast && App.showToast(`Saved clinical notes for ${p.name}`);
       App.announce(`Clinical notes saved for ${p.name}.`);
     }
   }
@@ -525,6 +544,7 @@
     renderDoctorOrderChips(p);
     renderDoctorDesk();
     renderKPIs();
+    App.showToast && App.showToast(`Added ${code} to ${p.name}'s Clause 11 bill`);
     App.announce(`Added ${code} to ${p.name}'s bill.`);
   });
 
@@ -534,6 +554,7 @@
     p.status = 'consulting';
     savePatients();
     renderAllStaff();
+    App.showToast && App.showToast(`${p.name} marked In Consultation`);
     App.announce(`${p.name} marked In Consultation.`);
   });
 
@@ -546,6 +567,7 @@
     savePatients();
     renderAllStaff();
     setStaffTab('billing');
+    App.showToast && App.showToast(`Completed consult for ${p.name} — Billing ready`);
     App.announce(`${p.name} consultation completed. Opened Clause 11 Billing.`);
   });
 
@@ -559,6 +581,7 @@
     selectedPatientId = waiting.id;
     savePatients();
     renderAllStaff();
+    App.showToast && App.showToast(`Called ${waiting.name} (${waiting.token})`);
     App.announce(`Called next patient ${waiting.name}, token ${waiting.token}.`);
   });
 
@@ -653,6 +676,7 @@
       conf.textContent = `Issued ${token} for ${name} → Assigned to ${doc.name_en} (${dept}). Ready in Doctor Window.`;
     }
     renderAllStaff();
+    App.showToast && App.showToast(`Issued ${token} for ${name} — added to Doctor Window`);
     App.announce(`Walk-in patient ${name} registered with token ${token}.`);
   });
 
@@ -709,7 +733,7 @@
       sel.style.padding = '5px 8px';
       sel.style.borderRadius = '6px';
       sel.style.border = '1px solid var(--line-strong)';
-      [['waiting', 'Waiting'], ['consulting', 'In Consultation'], ['completed', 'Completed']].forEach(([val, lbl]) => {
+      [['waiting', statusLabel('waiting')], ['consulting', statusLabel('consulting')], ['completed', statusLabel('completed')]].forEach(([val, lbl]) => {
         const o = document.createElement('option');
         o.value = val;
         o.textContent = lbl;
@@ -862,6 +886,7 @@
       bn.hidden = false;
       bn.textContent = `Receipt ${p.invoiceNo} settled via ${p.payMode} for ₹${calcPatientTotal(p).toLocaleString('en-IN')} · Matched 100% with Clause 11 published rates.`;
     }
+    App.showToast && App.showToast(`Paid ₹${calcPatientTotal(p).toLocaleString('en-IN')} (${p.payMode}) · ${p.invoiceNo}`);
     App.announce(`Invoice ${p.invoiceNo} marked paid for ₹${calcPatientTotal(p)}.`);
   });
 
@@ -943,6 +968,10 @@
     renderAllStaff();
   });
 
+  App.on('langChanged', () => {
+    renderAllStaff();
+  });
+
   document.getElementById('btnResetAllStaff')?.addEventListener('click', () => {
     patients = makeSeedPatients();
     selectedPatientId = patients[0].id;
@@ -951,6 +980,7 @@
     App.resetRatesAndMeta();
     populateRateDropdowns();
     renderAllStaff();
+    App.showToast && App.showToast('Demo patients and clinic rates reset');
     App.announce('Demo patients and clinic rates reset to defaults.');
   });
 

@@ -709,12 +709,19 @@
       }
 
       const res = buildReply(clean);
+      const typing = document.createElement('div');
+      typing.className = 'pk-ai-msg bot pk-ai-typing';
+      typing.setAttribute('aria-label', 'Nova is typing');
+      typing.innerHTML = '<span></span><span></span><span></span>';
+      msgsEl.appendChild(typing);
+      msgsEl.scrollTop = msgsEl.scrollHeight;
       setTimeout(() => {
         try {
+          typing.remove();
           addBotMsg(res.text, res.actions);
           if (res.showForm) appendInlineEnquiryForm();
         } catch (_) {}
-      }, 120);
+      }, 180);
     } catch (_) {
       addBotMsg('Please try rephrasing your question, or contact Priyesh directly at te.priyesh@gmail.com / +91 7030079638.');
     }
