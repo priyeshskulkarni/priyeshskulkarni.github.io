@@ -633,10 +633,10 @@
     }
 
     // 15. Qualifications, About Priyesh, Software, shipcheck, Web & Mobile Stack
-    if (/\b(shipcheck|audit|bug|rescue|python|fastapi|typescript|react|next|kotlin|android|aws|docker|kubernetes|stack|software|web|saas|mobile|app|resume|cv|who is|about|priyesh|phd|mit-wpu|education|experience|certification|orcid|hospital)\b/i.test(raw) || /(सॉफ्टवेअर|सॉफ्टवेयर|ऑडिट|वेबसाइट|प्रियेश|शिक्षण|अनुभव|अॅप|ऐप)/i.test(raw)) {
+    if (/\b(shipcheck|audit|bug|rescue|python|fastapi|typescript|react|next|kotlin|android|aws|docker|kubernetes|terraform|devops|nexidex|ugc|net|cgpa|degree|stack|software|web|saas|mobile|app|resume|cv|who is|about|priyesh|phd|mit-wpu|education|experience|certification|orcid|hospital)\b/i.test(raw) || /(सॉफ्टवेअर|सॉफ्टवेयर|ऑडिट|वेबसाइट|प्रियेश|शिक्षण|अनुभव|अॅप|ऐप)/i.test(raw)) {
       const actions = [
         { label: 'shipcheck Repo ->', href: 'https://github.com/priyeshskulkarni/shipcheck', external: true },
-        { label: L('Download Resume', 'रिझ्युमे PDF', 'रिज्यूमे PDF'), href: pageKind === 'home' ? (document.querySelector('.resume-button')?.getAttribute('href') || 'assets/resume.pdf') : 'assets/resume.pdf' },
+        { label: L('Download Resume PDF', 'रिझ्युमे PDF', 'रिज्यूमे PDF'), href: pageKind === 'home' ? (document.querySelector('.resume-button')?.getAttribute('href') || 'assets/resume.pdf') : 'assets/resume.pdf' },
         { label: L('Send Enquiry', 'थेट ईमेल पाठवा', 'सीधा ईमेल भेजें'), onClick: () => appendInlineEnquiryForm('Software / Web / Security Audit') },
       ];
       if (document.getElementById('demoShipcheckModal')) {
@@ -644,9 +644,9 @@
       }
       return {
         text: L(
-          'Priyesh Shailesh Kulkarni (Pune, Maharashtra) is an AWS-Certified Full-Stack & AI Engineer and Ph.D. Computer Science researcher (MIT-WPU, ORCID 0009-0008-4571-3844).\n• Core stack: Python, FastAPI, TypeScript, React, Next.js, Kotlin Android, PyTorch, Docker, Kubernetes, Terraform, PostgreSQL & AWS.\n• Open-source creator of shipcheck (27/27 tests, green CI) and turnkey Maharashtra Bill 2026 Hospital Portals.',
-          'प्रियेश शैलेश कुलकर्णी (पुणे) हे AWS-प्रमाणित फुल-स्टॅक व AI इंजिनिअर आणि MIT-WPU मध्ये संगणक शास्त्र Ph.D. संशोधक आहेत.\n• मुख्य तंत्रज्ञान: Python, FastAPI, TypeScript, React, Next.js, Kotlin Android, PyTorch, Docker, AWS.\n• ओपन-सोर्स shipcheck सिक्युरिटी ऑडिटर आणि महाराष्ट्र बिल २०२६ त्रिभाषिक हॉस्पिटल वेबसाइट्सचे निर्माते.',
-          'प्रियेश शैलेश कुलकर्णी (पुणे) एक AWS-सर्टिफाइड फुल-स्टैक व AI इंजीनियर और MIT-WPU में कंप्यूटर साइंस के Ph.D. शोधकर्ता हैं।\n• मुख्य तकनीक: Python, FastAPI, TypeScript, React, Next.js, Kotlin Android, PyTorch, Docker, AWS।\n• ओपन-सोर्स shipcheck सिक्योरिटी ऑडिटर और महाराष्ट्र बिल 2026 त्रिभाषी अस्पताल वेबसाइट्स के निर्माता।'
+          'Priyesh Shailesh Kulkarni (Pune, Maharashtra) is an AI/ML & Agentic Systems Engineer, Full-Stack & Cloud/DevOps Developer, and UGC-NET qualified (76.66 %ile) Ph.D. Scholar & JRF in Computer Science at MIT-WPU (ORCID 0009-0008-4571-3844).\n• Experience (4+ yrs): JRF MIT-WPU, DevOps Engineer at Nexidex Info-Designs (GitHub Actions, Jenkins, Docker, K8s, AWS, Terraform), Asst. Prof. (AI & ML) MIT-WPU, Visiting Faculty Bharati Vidyapeeth, Senior Teacher ICSE, and Cloud Support at FORSTU.CO.\n• Education & Certs: Ph.D. CS (Pursuing), M.Sc. CS (8.43/10), B.Sc. CS (7.85/10), AWS Certified Cloud Practitioner & Google IT Support.',
+          'प्रियेश शैलेश कुलकर्णी (पुणे) हे AI/ML व एजेंटिक सिस्टम्स इंजिनिअर, फुल-स्टॅक व Cloud/DevOps डेव्हलपर आणि UGC-NET पात्र (76.66 %ile) Ph.D. संशोधक (MIT-WPU) आहेत.\n• ४+ वर्षांचा अनुभव: JRF MIT-WPU, DevOps इंजिनिअर (Nexidex — AWS, Docker, K8s, Terraform), सहाय्यक प्राध्यापक AI & ML (MIT-WPU), व्हिजिटिंग फॅकल्टी (भारती विद्यापीठ), ICSE शिक्षक आणि क्लाउड सपोर्ट (FORSTU.CO).\n• शिक्षण: Ph.D. CS (सुरू), M.Sc. CS (8.43/10), B.Sc. CS (7.85/10), AWS प्रमाणित.',
+          'प्रियेश शैलेश कुलकर्णी (पुणे) एक AI/ML और एजेंटिक सिस्टम्स इंजीनियर, फुल-स्टैक व Cloud/DevOps डेवलपर और UGC-NET क्वालिफाइड (76.66 %ile) Ph.D. शोधकर्ता (MIT-WPU) हैं।\n• 4+ वर्ष का अनुभव: JRF MIT-WPU, DevOps इंजीनियर (Nexidex — AWS, Docker, K8s, Terraform), असिस्टेंट प्रोफेसर AI & ML (MIT-WPU), विजिटिंग फैकल्टी (भारती विद्यापीठ), ICSE शिक्षक और क्लाउड सपोर्ट (FORSTU.CO)।\n• शिक्षा: Ph.D. CS (जारी), M.Sc. CS (8.43/10), B.Sc. CS (7.85/10), AWS सर्टिफाइड।'
         ),
         actions,
       };
