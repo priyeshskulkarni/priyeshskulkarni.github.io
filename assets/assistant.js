@@ -595,25 +595,22 @@
       };
     }
 
-    // 13. AI Agents, Voice Receptionists & Interactive Demos
-    if (/\b(voice|twilio|receptionist|agent|multi-agent|chatbot|llm|ai|automation|barge|revenue_os|demo|demos)\b/i.test(raw) || /(व्हॉइस|वॉइस|रिसेप्शनिस्ट|एआय|डेमो)/i.test(raw)) {
+    // 13. AI Agents, Multi-Agent Platforms, Voice Receptionists & Interactive Demos
+    if (/\b(nexus|agentops|langgraph|mcp|foundry|copilot|agent\s*365|agentic|opentelemetry|rbac|hitl|voice|twilio|receptionist|agent|multi-agent|chatbot|llm|ai|automation|barge|revenue[-_]?os|demo|demos)\b/i.test(raw) || /(व्हॉइस|वॉइस|रिसेप्शनिस्ट|एआय|डेमो)/i.test(raw)) {
       const actions = [
-        { label: L('Scope AI Build', 'AI प्रकल्प विचारा', 'AI प्रोजेक्ट पूछें'), onClick: () => appendInlineEnquiryForm('AI Agent / Voice AI System') },
+        { label: 'NEXUS-AgentOps Repo ->', href: 'https://github.com/priyeshskulkarni/NEXUS-AgentOps', external: true, primary: true },
+        { label: 'Revenue-OS Repo ->', href: 'https://github.com/priyeshskulkarni/Revenue-OS', external: true },
+        { label: 'Voice AI Repo ->', href: 'https://github.com/priyeshskulkarni/voice-receptionist-ai', external: true },
+        { label: L('Scope AI Build', 'AI प्रकल्प विचारा', 'AI प्रोजेक्ट पूछें'), onClick: () => appendInlineEnquiryForm('Enterprise Multi-Agent / Voice AI System') },
       ];
       if (document.getElementById('demoVoiceModal')) {
-        actions.unshift({ label: L('Launch Voice AI Simulator', 'व्हॉइस AI सिम्युलेटर', 'वॉइस AI सिम्युलेटर'), primary: true, onClick: () => { setOpen(false); document.querySelector('[data-open-demo="voice"]')?.click(); } });
-      }
-      if (document.getElementById('demoShipcheckModal')) {
-        actions.push({ label: 'shipcheck Demo', onClick: () => { setOpen(false); document.querySelector('[data-open-demo="shipcheck"]')?.click(); } });
-      }
-      if (document.getElementById('demoPetroModal')) {
-        actions.push({ label: 'Drilling ROP Demo', onClick: () => { setOpen(false); document.querySelector('[data-open-demo="petroleum"]')?.click(); } });
+        actions.push({ label: L('Launch Voice AI Simulator', 'व्हॉइस AI सिम्युलेटर', 'वॉइस AI सिम्युलेटर'), onClick: () => { setOpen(false); document.querySelector('[data-open-demo="voice"]')?.click(); } });
       }
       return {
         text: L(
-          'Priyesh engineers production AI systems including 24/7 Twilio ConversationRelay Voice Receptionists (sub-second streaming replies, natural barge-in interrupts, grounded FAQs, atomic SQLite booking locks, 96/96 tests) and multi-agent automation software (Revenue_OS).',
-          'प्रियेश २४×७ AI फोन रिसेप्शनिस्ट (Twilio ConversationRelay — त्वरित उत्तर, संभाषणादरम्यान मध्येच थांबवण्याची सोय आणि सुरक्षित अपॉइंटमेंट बुकिंग) आणि मल्टी-एजंट ऑटोमेशन सॉफ्टवेअर (Revenue_OS) तयार करतात.',
-          'प्रियेश 24x7 AI फोन रिसेप्शनिस्ट (Twilio ConversationRelay — तुरंत जवाब, बीच में बात काटने की सुविधा और सुरक्षित SQLite अपॉइंटमेंट बुकिंग) तथा मल्टी-एजेंट ऑटोमेशन सॉफ्टवेयर (Revenue_OS) बनाते हैं।'
+          'Priyesh engineers governed multi-agent & Voice AI systems:\n• NEXUS-AgentOps: 5-agent LangGraph control plane with MCP JSON-RPC 2.0, RBAC, HITL approvals, OpenTelemetry, Ollama, and Microsoft Foundry / Copilot Studio / Agent 365 adapters (16/16 tests, 100/100 shipcheck).\n• Revenue-OS: 9-agent workflow office with n8n-style DAG canvas, embedded shipcheck firewall & SQLite WAL CRM (10/10 tests).\n• voice-receptionist-ai: 24/7 Twilio ConversationRelay phone agent with barge-in & atomic SQLite booking (96/96 tests, 100/100 shipcheck).',
+          'प्रियेश सुरक्षित मल्टी-एजंट आणि व्हॉइस AI सिस्टम्स तयार करतात:\n• NEXUS-AgentOps: LangGraph, MCP, RBAC, HITL, OpenTelemetry आणि Microsoft Foundry / Copilot Studio / Agent 365 इंटिग्रेशन असलेला ५-एजंट एंटरप्राइझ प्लॅटफॉर्म.\n• Revenue-OS: ९-एजंट ऑटोमेशन ऑफिस व n8n वर्कफ्लो कॅनव्हास.\n• voice-receptionist-ai: २४×७ Twilio ConversationRelay फोन रिसेप्शनिस्ट (96/96 टेस्ट्स).',
+          'प्रियेश सुरक्षित मल्टी-एजेंट और वॉइस AI सिस्टम बनाते हैं:\n• NEXUS-AgentOps: LangGraph, MCP, RBAC, HITL, OpenTelemetry और Microsoft Foundry / Copilot Studio / Agent 365 एडॉप्टर्स वाला 5-एजेंट एंटरप्राइज़ प्लेटफ़ॉर्म।\n• Revenue-OS: 9-एजेंट वर्कफ़्लो ऑफिस और n8n कैनवास।\n• voice-receptionist-ai: 24x7 Twilio ConversationRelay फोन रिसेप्शनिस्ट (96/96 टेस्ट्स)।'
         ),
         actions,
       };
